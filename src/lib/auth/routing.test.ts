@@ -29,6 +29,9 @@ describe("homePathFor : page d'arrivée selon le rôle et l'état", () => {
 
 describe("isPublicPath : routes accessibles sans session", () => {
   it.each([
+    "/",
+    "/confidentialite",
+    "/mentions-legales",
     "/health",
     "/connexion",
     "/demo/login",
@@ -39,7 +42,7 @@ describe("isPublicPath : routes accessibles sans session", () => {
     expect(isPublicPath(path)).toBe(true);
   });
 
-  it.each(["/", "/accueil", "/manager", "/admin/config", "/connexions", "/healthcheck", "/api/missions"])(
+  it.each(["/accueil", "/manager", "/admin/config", "/connexions", "/healthcheck", "/api/missions"])(
     "protège %s",
     (path) => {
       expect(isPublicPath(path)).toBe(false);
