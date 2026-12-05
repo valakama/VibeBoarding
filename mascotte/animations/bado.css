@@ -1,0 +1,171 @@
+/*
+ * Bado — animations CSS. Source unique de vérité du mouvement.
+ *
+ * S'applique au SVG produit par src/bado.py :
+ *   <svg class="bado s-<état>"> … <g class="root"> … <g class="eye blink"> <g class="pupil"> …
+ *
+ * Principe : l'énergie suit l'émotion.
+ *   - élastique (squash & stretch, rebonds) : accueil, bravo, montre
+ *   - calme (lent, sans rebond)              : encouragement, réflexion, repos
+ *
+ * Pivot : .root s'anime depuis le bas-centre (Bado est posé au sol).
+ * Ne jamais animer le <g transform="…"> statique sous .root (inclinaison de l'état).
+ */
+
+/* ---------- Réglages communs ---------- */
+.bado .root,
+.bado .eye,
+.bado .nub,
+.bado .rays,
+.bado .pupil,
+.morph,
+.drop { transform-box: fill-box; }
+.bado .root, .morph, .drop { transform-origin: 50% 100%; }
+.bado .eye, .bado .rays { transform-origin: 50% 50%; }
+
+/* ---------- Clignement (tous les états aux yeux ouverts) ---------- */
+.blink { animation: bado-blink 4.6s infinite; }
+@keyframes bado-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  93%           { transform: scaleY(.08); }
+}
+
+/* ---------- 1. Accueil : entre en sautillant, s'écrase, se balance ---------- */
+.s-accueil .root { animation: bado-hello 3.4s infinite cubic-bezier(.3,.7,.4,1); }
+@keyframes bado-hello {
+  0%       { transform: translateY(-60px) scale(.9,1.12); opacity: 0; }
+  8%       { opacity: 1; }
+  16%      { transform: translateY(0) scale(1.18,.82); }
+  26%      { transform: scale(.94,1.06); }
+  34%      { transform: none; }
+  50%      { transform: rotate(-6deg); }
+  66%      { transform: rotate(4deg); }
+  80%      { transform: rotate(-2deg); }
+  90%,100% { transform: none; }
+}
+
+/* ---------- 2. Montre : la bosse "main" pointe deux fois ---------- */
+.s-pointe .nub { animation: bado-poke 2.4s infinite ease-in-out; }
+@keyframes bado-poke {
+  0%, 50%, 100% { transform: none; }
+  12%, 32%      { transform: translate(8px,-3px); }
+  22%, 42%      { transform: none; }
+}
+
+/* ---------- 3. Bravo : s'écrase, saute étiré, retombe en gelée ---------- */
+.s-bravo .root { animation: bado-jump 1.8s infinite; }
+@keyframes bado-jump {
+  0%, 74%, 100% { transform: none; }
+  12%           { transform: scale(1.16,.8); }
+  32%           { transform: translateY(-38px) scale(.88,1.16); }
+  52%           { transform: scale(1.16,.84); }
+  64%           { transform: scale(.95,1.05); }
+}
+.s-bravo .rays { animation: bado-rays 1.8s infinite; }
+@keyframes bado-rays {
+  0%, 20%   { opacity: 0; transform: scale(.6); }
+  36%       { opacity: 1; transform: scale(1.1); }
+  60%, 100% { opacity: 0; transform: scale(1.25); }
+}
+
+/* ---------- 4. Encouragement : lent hochement, pas de rebond ---------- */
+.s-encouragement .root { animation: bado-nod 3.4s infinite ease-in-out; }
+@keyframes bado-nod {
+  0%, 50%, 100% { transform: none; }
+  25%           { transform: rotate(-4deg) translateY(2px); }
+  75%           { transform: rotate(3deg) translateY(2px); }
+}
+
+/* ---------- 5. Réflexion (loader) : respire, yeux qui balaient, points ---------- */
+.s-reflexion .root { animation: bado-breathe 2.6s infinite ease-in-out; }
+.s-reflexion .pupil { animation: bado-scan 2.6s infinite ease-in-out; }
+@keyframes bado-scan {
+  0%, 100% { transform: translateX(-7px); }
+  50%      { transform: translateX(1px); }
+}
+.dots circle { animation: bado-dot 1.2s infinite; }
+.dots circle:nth-child(2) { animation-delay: .2s; }
+.dots circle:nth-child(3) { animation-delay: .4s; }
+@keyframes bado-dot {
+  0%, 100% { opacity: .25; transform: none; }
+  50%      { opacity: 1; transform: translateY(-4px); }
+}
+
+/* ---------- 6. Repos : respiration lente ---------- */
+.s-repos .root { animation: bado-breathe 4.2s infinite ease-in-out; }
+@keyframes bado-breathe {
+  0%, 100% { transform: none; }
+  50%      { transform: scale(1.04,.96); }
+}
+
+/* ---------- Bonus : 404 / perdu ---------- */
+.s-lost .root { animation: bado-lost 3s infinite ease-in-out; }
+@keyframes bado-lost { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.s-lost .pupil { animation: bado-scan2 3s infinite ease-in-out; }
+@keyframes bado-scan2 { 0%, 100% { transform: none; } 50% { transform: translateX(8px); } }
+
+/* ================= Interface ================= */
+
+/* Transition entre états : appliquer .on au calque qui devient visible */
+.morph { position: absolute; inset: 0; opacity: 0; }
+.morph.on { opacity: 1; animation: bado-jelly .6s; }
+@keyframes bado-jelly {
+  0%   { transform: scale(1.15,.85); }
+  30%  { transform: scale(.92,1.08); }
+  55%  { transform: scale(1.04,.97); }
+  100% { transform: none; }
+}
+
+/* Jauge dans la fente (rect.gauge, voir body(gauge=True)) */
+.gauge { transform-box: fill-box; transform-origin: 0 50%; animation: bado-fill 5s infinite ease-in-out; }
+@keyframes bado-fill { 0% { transform: scaleX(0); } 80%, 100% { transform: scaleX(1); } }
+
+/* Coucou depuis le bord droit (sur le conteneur HTML qui dépasse, overflow:hidden sur le parent) */
+.peek { animation: bado-peek 4.5s infinite ease-in-out; }
+@keyframes bado-peek {
+  0%, 100% { transform: translateX(130px) rotate(-14deg); }
+  25%, 70% { transform: translateX(0) rotate(-14deg); }
+  45%      { transform: translateX(-6px) rotate(-18deg); }
+}
+
+/* ================= Site et com ================= */
+
+/* Logo : Bado tombe (.drop) puis le mot apparaît (.word) */
+.drop { animation: bado-drop 4s infinite; }
+@keyframes bado-drop {
+  0%      { transform: translateY(-150px); opacity: 0; }
+  8%      { opacity: 1; }
+  20%     { transform: translateY(0) scale(1.18,.82); }
+  28%     { transform: scale(.94,1.06); }
+  36%,88% { transform: none; opacity: 1; }
+  96%,100%{ transform: none; opacity: 0; }
+}
+.word { animation: bado-word 4s infinite; }
+@keyframes bado-word {
+  0%, 22%  { opacity: 0; transform: translateX(-14px); }
+  34%, 88% { opacity: 1; transform: none; }
+  96%,100% { opacity: 0; }
+}
+
+/* Suspendu au cordon : pivot en haut du SVG lanyard (coordonnées du viewBox) */
+.swing { transform-origin: 100px 0; animation: bado-swing 2.8s infinite ease-in-out alternate; }
+@keyframes bado-swing { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+
+/* Le nouvel arrivant : Bado arrive en sautillant, les autres tournent la tête */
+.newcomer { animation: bado-arrive 6s infinite; }
+@keyframes bado-arrive {
+  0%       { transform: translateX(220px); opacity: 0; }
+  6%       { opacity: 1; }
+  12%      { transform: translate(160px,-16px); }
+  20%      { transform: translate(100px,0); }
+  28%      { transform: translate(50px,-16px); }
+  36%,88%  { transform: none; opacity: 1; }
+  96%,100% { transform: none; opacity: 0; }
+}
+.look { animation: bado-look 6s infinite; }
+@keyframes bado-look { 0%,30%,96%,100% { transform: none; } 40%,90% { transform: translateX(6px); } }
+
+/* ---------- Accessibilité ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bado *, .morph, .peek, .drop, .word, .swing, .newcomer, .look, .gauge { animation: none !important; }
+}
