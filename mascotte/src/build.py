@@ -9,6 +9,7 @@ Sorties :
     assets/animated/  SVG animés autonomes (CSS embarqué) : utilisables directement dans <img>
     assets/png/       exports PNG (nécessite `rsvg-convert`, sinon étape ignorée)
     animations/demo.html  page de démo de toutes les animations (ouvrir dans un navigateur)
+    ../src/app/       icon.svg, favicon.ico (16/32/48), apple-icon.png : icônes de l'app Next
 """
 import os
 import shutil
@@ -46,6 +47,9 @@ for st in ("accueil", "bravo"):
         'xmlns="http://www.w3.org/2000/svg">', f'xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="{B.NIGHT}"/>', 1)
 static["bado-avatar.svg"] = B.bado("accueil", shadow=False, viewbox=B.TIGHT_VIEWBOX, size=512)
 static["bado-silhouette.svg"] = B.silhouette(size=512)
+static["bado-icon.svg"] = B.icon(size=512)
+static["bado-apple-icon.svg"] = B.icon(background=B.WHITE, viewbox=B.APPLE_VIEWBOX, size=180)
+static["bado-logo.svg"] = B.logo(size=146)
 static["bado-lanyard.svg"] = B.lanyard(size=400)
 static["bado-crowd.svg"] = B.crowd(width=1320)
 for name, svg in static.items():
@@ -77,9 +81,34 @@ if rsvg:
         png("bado-avatar.svg", f"bado-avatar-{size}.png", size)
     png("bado-silhouette.svg", "bado-silhouette.png", 512)
     png("bado-crowd.svg", "bado-crowd.png", 1320, 400)
+    for size in (16, 32, 48):
+        png("bado-icon.svg", f"bado-icon-{size}.png", size)
+    png("bado-apple-icon.svg", "bado-apple-icon.png", 180)
     print("PNG : ok")
 else:
     print("PNG ignorés : installer librsvg (brew install librsvg) pour rsvg-convert")
+
+
+# ---------- Icônes de l'app Next (src/app/) ----------
+def ico(pngs, out):
+    """Fichier .ico multi-tailles à PNG embarqués (format accepté par tous les navigateurs actuels)."""
+    import struct
+    datas = [(sz, open(path, "rb").read()) for sz, path in pngs]
+    head = struct.pack("<HHH", 0, 1, len(datas))
+    offset, entries = 6 + 16 * len(datas), b""
+    for sz, data in datas:
+        entries += struct.pack("<BBBBHHII", sz % 256, sz % 256, 0, 0, 1, 32, len(data), offset)
+        offset += len(data)
+    with open(out, "wb") as f:
+        f.write(head + entries + b"".join(d for _, d in datas))
+
+
+APP_DIR = os.path.join(os.path.dirname(ROOT), "src", "app")
+if rsvg and os.path.isdir(APP_DIR):
+    shutil.copy(os.path.join(SVG_DIR, "bado-icon.svg"), os.path.join(APP_DIR, "icon.svg"))
+    shutil.copy(os.path.join(PNG_DIR, "bado-apple-icon.png"), os.path.join(APP_DIR, "apple-icon.png"))
+    ico([(sz, os.path.join(PNG_DIR, f"bado-icon-{sz}.png")) for sz in (16, 32, 48)], os.path.join(APP_DIR, "favicon.ico"))
+    print("Icônes de l'app (src/app/icon.svg, favicon.ico, apple-icon.png) : ok")
 
 
 # ---------- Page de démo ----------

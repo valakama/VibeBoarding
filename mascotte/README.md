@@ -24,7 +24,7 @@ mascotte/
 ├── docs/                     documentation (identité, anatomie, animations, guide LLM, historique)
 ├── src/
 │   ├── bado.py               SOURCE DU DESSIN : géométrie, palette, états, compositions
-│   ├── build.py              régénère assets/ et animations/demo.html
+│   ├── build.py              régénère assets/, animations/demo.html et les icônes de l'app (../src/app/)
 │   └── video/                pipeline de la vidéo de démo (scènes HTML → images → MP4/GIF)
 ├── animations/
 │   ├── bado.css              SOURCE DU MOUVEMENT : toutes les animations CSS
@@ -72,3 +72,32 @@ swiftc -O src/video/encode.swift -o src/video/build/encode && src/video/build/en
 - **Animation pilotée** (changer d'état, suivre le curseur) : SVG inline produit par `bado()` + `animations/bado.css`, avec la classe `s-<état>` sur le `<svg>`. Voir le script en bas de `animations/demo.html`.
 
 États : `accueil`, `pointe` (Montre), `bravo`, `encouragement`, `reflexion`, `repos`, et `lost` pour la page 404.
+
+## Icônes et logo
+
+Deux marques distinctes, avec une règle simple : **le visage de Bado pour l'icône (hors de l'interface), jamais de visage dans l'interface**. Dans l'app, Bado n'apparaît qu'aux moments clés (voir [docs/IDENTITE.md](docs/IDENTITE.md)) ; le logo affiché en permanence est donc sa silhouette, sans yeux ni bouche.
+
+| Usage | Fichier | Rendu |
+|---|---|---|
+| Favicon (onglet du navigateur) | `src/app/icon.svg` + `src/app/favicon.ico` (16/32/48) | Bado Accueil entier, fente percée, fond transparent |
+| Icône iOS (écran d'accueil) | `src/app/apple-icon.png` (180 px) | Bado Accueil sur fond blanc |
+| Logo dans l'interface (en-tête, sidebar, écran de connexion) | [`assets/svg/bado-logo.svg`](assets/svg/bado-logo.svg) | Silhouette corail, fente percée, sans visage |
+
+Les fichiers de `src/app/` sont écrits par `python3 src/build.py` : Next les détecte seul et génère les balises `<link rel="icon">` et `<link rel="apple-touch-icon">`. Rien à ajouter dans `layout.tsx`. Les sources sont `icon()` et `logo()` dans [`src/bado.py`](src/bado.py).
+
+La fente est un vrai trou (`fill-rule="evenodd"`) : elle prend la couleur de ce qu'il y a derrière, donc le même fichier marche sur fond clair et sur fond sombre.
+
+### Utiliser le logo dans l'app
+
+Copier `assets/svg/bado-logo.svg` dans `public/` (ou importer le SVG), puis :
+
+```tsx
+<a href="/" className="flex items-center gap-2">
+  <img src="/bado-logo.svg" alt="" className="h-6 w-auto" />
+  <span className="font-semibold tracking-tight">VibeBoarding</span>
+</a>
+```
+
+- Hauteur conseillée : 20 à 32 px (en dessous, la fente ne se lit plus).
+- `alt=""` quand le nom « VibeBoarding » est écrit à côté ; sinon `alt="VibeBoarding"`.
+- Toujours en corail `#EC5638`, ne pas recolorer ni ajouter de visage.

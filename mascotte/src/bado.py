@@ -152,6 +152,35 @@ def silhouette(fill=INK, slot=WHITE, size=None):
 
 
 # --------------------------------------------------------------------------
+# Icônes (favicon, icône iOS) et logo d'interface
+# --------------------------------------------------------------------------
+# La fente est ici un vrai trou (fill-rule evenodd) : elle prend la couleur de ce qui est
+# derrière (onglet clair ou sombre), sans rectangle blanc ajouté.
+SLOT_HOLE = (f'M{SLOT["x"] + 4} {SLOT["y"]} H{SLOT["x"] + SLOT["width"] - 4} '
+             f'A4 4 0 0 1 {SLOT["x"] + SLOT["width"] - 4} {SLOT["y"] + 8} H{SLOT["x"] + 4} '
+             f'A4 4 0 0 1 {SLOT["x"] + 4} {SLOT["y"]} Z')
+# Le corps occupe x 53,5 → 146,5 et y 42 → 179. Carré centré, ~1 px de marge à 32 px.
+ICON_VIEWBOX = "27.5 38 145 145"
+# Icône iOS : plus de marge, iOS arrondit les coins.
+APPLE_VIEWBOX = "10 20.5 180 180"
+
+
+def icon(state="accueil", background=None, viewbox=ICON_VIEWBOX, size=None):
+    """Favicon : Bado entier, statique, sans ombre, fente percée. `background` = fond plein (icône iOS)."""
+    dims = f'width="{size}" height="{size}"' if size else 'width="100%" height="100%"'
+    bg = f'<rect x="-100" y="-100" width="400" height="400" fill="{background}"/>' if background else ""
+    return (f'<svg viewBox="{viewbox}" {dims} role="img" aria-label="VibeBoarding" xmlns="http://www.w3.org/2000/svg">{bg}'
+            f'<path d="{BODY_PATH} {SLOT_HOLE}" fill="{CORAL}" fill-rule="evenodd"/>{face(state)}</svg>')
+
+
+def logo(fill=CORAL, size=None):
+    """Logo d'interface : silhouette sans visage, fente percée. Bado n'est jamais un avatar permanent."""
+    dims = f'width="{size * 104 / 146:.0f}" height="{size}"' if size else 'width="100%" height="100%"'
+    return (f'<svg viewBox="{TIGHT_VIEWBOX}" {dims} role="img" aria-label="VibeBoarding" xmlns="http://www.w3.org/2000/svg">'
+            f'<path d="{BODY_PATH} {SLOT_HOLE}" fill="{fill}" fill-rule="evenodd"/></svg>')
+
+
+# --------------------------------------------------------------------------
 # Compositions (site et com)
 # --------------------------------------------------------------------------
 def mini(x, y, s, fill=PALE, slot=WHITE, pupil_cls="", look=0):

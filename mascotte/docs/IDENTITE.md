@@ -57,6 +57,7 @@ Les phrases sont des exemples de ton : tutoiement, phrases courtes, aucune culpa
 - Toujours la fente du cordon en haut.
 - Étirer ou tasser de 10 % maximum dans les poses fixes (les animations vont jusqu'à ±18 % le temps d'un rebond).
 - Lisible dès 24 px : utiliser `bado-avatar` (recadré serré) pour les petites tailles.
+- Favicon et icône iOS : Bado avec son visage (hors de l'interface). Logo dans l'interface : la silhouette `bado-logo`, **sans visage**, pour qu'il ne devienne pas un avatar permanent. Détails dans le [README](../README.md#icônes-et-logo).
 
 **Non**
 - Pas de bras, de jambes, ni d'accessoire (mug, clés…).
