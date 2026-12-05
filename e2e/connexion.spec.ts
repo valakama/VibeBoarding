@@ -27,7 +27,16 @@ test.describe("Connexion de démo : page d'arrivée de chaque persona", () => {
 
   test("la déconnexion ferme la session", async ({ page }) => {
     await loginAs(page, PERSONAS.michel);
-    await page.goto("/deconnexion");
+    await expect(page).toHaveURL(/\/accueil$/);
+
+    // GET ne déconnecte plus (#74) : 405, et la session reste ouverte.
+    const get = await page.request.get("/deconnexion", { maxRedirects: 0 });
+    expect(get.status()).toBe(405);
+    await page.goto("/accueil");
+    await expect(page).toHaveURL(/\/accueil$/);
+
+    await page.getByRole("button", { name: /Michel Durand/ }).click();
+    await page.getByRole("menuitem", { name: "Se déconnecter" }).click();
     await expect(page).toHaveURL(/\/connexion$/);
     await page.goto("/accueil");
     await expect(page).toHaveURL(/\/connexion$/);

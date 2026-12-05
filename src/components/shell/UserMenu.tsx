@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useSyncExternalStore } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { ChevronsUpDown, LogOut, Palette as PaletteIcon } from "lucide-react";
 
 import {
@@ -43,42 +42,48 @@ type UserMenuProps = {
 export function UserMenu({ user }: UserMenuProps) {
   const router = useRouter();
   const palette = useSyncExternalStore(subscribeToPalette, currentPalette, serverPalette);
+  const logoutForm = useRef<HTMLFormElement>(null);
 
   function handlePaletteChange(value: string) {
     setPalette(parsePalette(value));
     router.refresh();
   }
 
+  // Déconnexion en POST seulement (#74). Le formulaire vit hors du portail du menu, que Base UI
+  // démonte à la fermeture, au moment même du clic : l'envoi ne dépend pas de ce démontage.
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger className="mt-auto flex w-full items-center gap-3 rounded-[14px] bg-card p-3 text-left transition-colors hover:bg-card/80 focus-visible:outline-2 focus-visible:outline-ring">
-        <InitialsAvatar name={user.name} tone="neutral" />
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate font-semibold text-foreground">{user.name}</span>
-          <span className="truncate text-[13px] text-muted-foreground">{ROLE_SUBTITLE[user.role]}</span>
-        </span>
-        <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent side="top" align="start" className="w-60">
-        <DropdownMenuGroup>
-          <DropdownMenuLabel className="flex items-center gap-2">
-            <PaletteIcon className="size-3.5" aria-hidden="true" />
-            Palette de couleurs
-          </DropdownMenuLabel>
-          <DropdownMenuRadioGroup value={palette} onValueChange={handlePaletteChange}>
-            {PALETTES.map((id) => (
-              <DropdownMenuRadioItem key={id} value={id}>
-                {PALETTE_LABELS[id]}
-              </DropdownMenuRadioItem>
-            ))}
-          </DropdownMenuRadioGroup>
-        </DropdownMenuGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem render={<Link href="/deconnexion" className="flex items-center gap-2" />}>
-          <LogOut className="size-4" aria-hidden="true" />
-          Se déconnecter
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <>
+      <form ref={logoutForm} action="/deconnexion" method="post" hidden />
+      <DropdownMenu>
+        <DropdownMenuTrigger className="mt-auto flex w-full items-center gap-3 rounded-[14px] bg-card p-3 text-left transition-colors hover:bg-card/80 focus-visible:outline-2 focus-visible:outline-ring">
+          <InitialsAvatar name={user.name} tone="neutral" />
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="truncate font-semibold text-foreground">{user.name}</span>
+            <span className="truncate text-[13px] text-muted-foreground">{ROLE_SUBTITLE[user.role]}</span>
+          </span>
+          <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent side="top" align="start" className="w-60">
+          <DropdownMenuGroup>
+            <DropdownMenuLabel className="flex items-center gap-2">
+              <PaletteIcon className="size-3.5" aria-hidden="true" />
+              Palette de couleurs
+            </DropdownMenuLabel>
+            <DropdownMenuRadioGroup value={palette} onValueChange={handlePaletteChange}>
+              {PALETTES.map((id) => (
+                <DropdownMenuRadioItem key={id} value={id}>
+                  {PALETTE_LABELS[id]}
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+          </DropdownMenuGroup>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem className="flex items-center gap-2" onClick={() => logoutForm.current?.requestSubmit()}>
+            <LogOut className="size-4" aria-hidden="true" />
+            Se déconnecter
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </>
   );
 }
