@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>VibeBoarding — Vue globale admin</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button,select{font:inherit}
+button{cursor:pointer}
+a{color:#7A2E5A}a:hover{color:#5E1F45}
+th{font-weight:600}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F4F0; color: #16161D; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px">
+
+<aside style="flex: 1 1 240px; background: #FBDDD4; color: #16161D; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<span style="width: 30px; height: 30px; border-radius: 9px; background: #7A2E5A; display: grid; place-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FFFFFF"></span></span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.01em">vibeboarding</span>
+</div>
+<span style="align-self: flex-start; margin-left: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; background: #7A2E5A; padding: 4px 10px; border-radius: 999px">Admin</span>
+<nav aria-label="Navigation principale" style="display: flex; flex-direction: column; gap: 4px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; background: #F7CBBE; color: #16161D; text-decoration: none; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Vue globale<span style="margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: #7A2E5A"></span></a>
+<a href="AdminConfig.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; color: #6B4A3E; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg>Configuration du parcours</a>
+<a href="AdminConfig.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; color: #6B4A3E; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg>Sources connectées</a>
+<a href="AdminConfig.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; color: #6B4A3E; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/></svg>Organigramme</a>
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; color: #6B4A3E; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/></svg>Comptes</a>
+</nav>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: #FDEEE8">
+<span style="width: 38px; height: 38px; border-radius: 50%; background: #FFFFFF; color: #16161D; display: grid; place-items: center; font-weight: 700; font-size: 14px">JM</span>
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600">Jeanne Morel</span><span style="font-size: 13px; color: #6B4A3E">CEO · Nébula</span></span>
+</div>
+</aside>
+
+<main id="top" style="flex: 999 1 560px; min-width: 0; padding: 40px 48px 64px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700">Vue globale des onboardings</h1>
+<p style="margin: 0; color: #5E5E6B">Toutes les équipes de Nébula · mis à jour il y a 10 min</p>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 6px 0 16px; border-radius: 999px; border: 1px solid #D9D8D0; background: #FFFFFF; font-size: 14px; font-weight: 600">Période<select style="height: 36px; border: 0; background: transparent; font-weight: 600; color: #16161D"><option>Ce trimestre</option><option>Ce mois-ci</option><option>Cette année</option></select></label>
+<button style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; border: 0; background: #7A2E5A; color: #FFFFFF; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Créer un compte</button>
+</div>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<div style="background: #FBDDD4; color: #16161D; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #4A2E24; font-weight: 600">Onboardings en cours</span><span style="font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -0.02em; color: #7A2E5A">14</span><span style="font-size: 13px; color: #4A2E24">dans 5 équipes</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E3DC; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E5E6B; font-weight: 600">Avancement moyen</span><span style="font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -0.02em">62 %</span><span style="font-size: 13px; color: #1B6B43; font-weight: 600">+8 pts vs trimestre précédent</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E3DC; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E5E6B; font-weight: 600">Missions en retard</span><span style="font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -0.02em; color: #B42318">9</span><span style="font-size: 13px; color: #5E5E6B">sur 218 missions</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E3DC; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E5E6B; font-weight: 600">Délai moyen d'autonomie</span><span style="font-family: Unbounded, sans-serif; font-size: 34px; font-weight: 700; letter-spacing: -0.02em">38 j</span><span style="font-size: 13px; color: #5E5E6B">objectif : 45 jours</span></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<section aria-labelledby="team-chart" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E3DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 id="team-chart" style="margin: 0; font-family: Unbounded, sans-serif; font-size: 20px; letter-spacing: -0.01em">Avancement par équipe</h2><p style="margin: 0; font-size: 13px; color: #5E5E6B">Part moyenne du parcours réalisée</p></div>
+<div role="img" aria-label="Avancement moyen par équipe : Marketing 80 %, Data 71 %, Ops 66 %, Produit 53 %, Sales 48 %" style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 48px; align-items: center; gap: 12px"><span style="display: flex; flex-direction: column"><strong style="font-weight: 600; font-size: 14px">Marketing</strong><span style="font-size: 12px; color: #5E5E6B">2 onboardés</span></span><span style="height: 22px; border-radius: 6px; background: #F4F4F0"><span style="display: block; width: 80%; height: 100%; border-radius: 6px; background: #7A2E5A"></span></span><strong style="text-align: right; font-size: 14px">80 %</strong></div>
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 48px; align-items: center; gap: 12px"><span style="display: flex; flex-direction: column"><strong style="font-weight: 600; font-size: 14px">Data</strong><span style="font-size: 12px; color: #5E5E6B">2 onboardés</span></span><span style="height: 22px; border-radius: 6px; background: #F4F4F0"><span style="display: block; width: 71%; height: 100%; border-radius: 6px; background: #7A2E5A"></span></span><strong style="text-align: right; font-size: 14px">71 %</strong></div>
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 48px; align-items: center; gap: 12px"><span style="display: flex; flex-direction: column"><strong style="font-weight: 600; font-size: 14px">Ops</strong><span style="font-size: 12px; color: #5E5E6B">2 onboardés</span></span><span style="height: 22px; border-radius: 6px; background: #F4F4F0"><span style="display: block; width: 66%; height: 100%; border-radius: 6px; background: #7A2E5A"></span></span><strong style="text-align: right; font-size: 14px">66 %</strong></div>
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 48px; align-items: center; gap: 12px"><span style="display: flex; flex-direction: column"><strong style="font-weight: 600; font-size: 14px">Produit</strong><span style="font-size: 12px; color: #5E5E6B">4 onboardés</span></span><span style="height: 22px; border-radius: 6px; background: #F4F4F0"><span style="display: block; width: 53%; height: 100%; border-radius: 6px; background: #7A2E5A"></span></span><strong style="text-align: right; font-size: 14px">53 %</strong></div>
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 48px; align-items: center; gap: 12px"><span style="display: flex; flex-direction: column"><strong style="font-weight: 600; font-size: 14px">Sales</strong><span style="font-size: 12px; color: #5E5E6B">4 onboardés</span></span><span style="height: 22px; border-radius: 6px; background: #F4F4F0"><span style="display: block; width: 48%; height: 100%; border-radius: 6px; background: #7A2E5A"></span></span><strong style="text-align: right; font-size: 14px">48 %</strong></div>
+</div>
+</section>
+
+<section aria-labelledby="arrivals-chart" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E3DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 id="arrivals-chart" style="margin: 0; font-family: Unbounded, sans-serif; font-size: 20px; letter-spacing: -0.01em">Arrivées par mois</h2><p style="margin: 0; font-size: 13px; color: #5E5E6B">Décembre : arrivées prévues</p></div>
+<div role="img" aria-label="Arrivées par mois : juillet 2, août 3, septembre 5, octobre 4, novembre 6, décembre 3 prévues" style="flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; align-items: end; min-height: 220px; border-bottom: 1px solid #D9D8D0">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><strong style="font-size: 14px">2</strong><span style="width: 100%; max-width: 48px; height: 53px; border-radius: 8px 8px 0 0; background: #7A2E5A"></span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><strong style="font-size: 14px">3</strong><span style="width: 100%; max-width: 48px; height: 80px; border-radius: 8px 8px 0 0; background: #7A2E5A"></span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><strong style="font-size: 14px">5</strong><span style="width: 100%; max-width: 48px; height: 133px; border-radius: 8px 8px 0 0; background: #7A2E5A"></span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><strong style="font-size: 14px">4</strong><span style="width: 100%; max-width: 48px; height: 107px; border-radius: 8px 8px 0 0; background: #7A2E5A"></span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><strong style="font-size: 14px">6</strong><span style="width: 100%; max-width: 48px; height: 160px; border-radius: 8px 8px 0 0; background: #7A2E5A"></span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><strong style="font-size: 14px">3</strong><span style="width: 100%; max-width: 48px; height: 80px; border-radius: 8px 8px 0 0; border: 2px dashed #7A2E5A; border-bottom: 0; background: #F4E4EC"></span></div>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; text-align: center; font-size: 13px; color: #5E5E6B; margin-top: -8px"><span>juil.</span><span>août</span><span>sept.</span><span>oct.</span><span>nov.</span><span>déc.</span></div>
+</section>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<section aria-labelledby="status-chart" style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E3DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 id="status-chart" style="margin: 0; font-family: Unbounded, sans-serif; font-size: 20px; letter-spacing: -0.01em">Statut des missions</h2><p style="margin: 0; font-size: 13px; color: #5E5E6B">218 missions générées ce trimestre</p></div>
+<div role="img" aria-label="Terminées 148, en cours 61, en retard 9" style="display: flex; height: 28px; border-radius: 8px; overflow: hidden; gap: 3px">
+<span style="width: 68%; background: #7A2E5A"></span><span style="width: 28%; background: #D2A6C1"></span><span style="width: 4%; background: #B42318"></span>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<li style="display: flex; align-items: center; gap: 10px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #7A2E5A"></span><span style="flex: 1">Terminées</span><strong>148</strong><span style="width: 44px; text-align: right; color: #5E5E6B; font-size: 14px">68 %</span></li>
+<li style="display: flex; align-items: center; gap: 10px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #D2A6C1"></span><span style="flex: 1">En cours</span><strong>61</strong><span style="width: 44px; text-align: right; color: #5E5E6B; font-size: 14px">28 %</span></li>
+<li style="display: flex; align-items: center; gap: 10px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #B42318"></span><span style="flex: 1">En retard</span><strong>9</strong><span style="width: 44px; text-align: right; color: #5E5E6B; font-size: 14px">4 %</span></li>
+</ul>
+<div style="display: flex; gap: 12px; padding: 14px; border-radius: 14px; background: #F4F4F0; font-size: 14px; line-height: 1.45"><span style="flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: #7A2E5A"></span><span>Missions d'équipe : 71 % terminées. Missions personnelles : 66 %.</span></div>
+</section>
+
+<section aria-labelledby="watch-title" style="flex: 2 1 520px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E3DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h2 id="watch-title" style="margin: 0; font-family: Unbounded, sans-serif; font-size: 20px; letter-spacing: -0.01em">À surveiller</h2><a href="#" style="font-weight: 600; font-size: 14px">Tous les onboardings</a></div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #5E5E6B; font-size: 13px"><th style="padding: 8px 12px 8px 0">Onboardé</th><th style="padding: 8px 12px">Équipe</th><th style="padding: 8px 12px">Manager</th><th style="padding: 8px 12px">Avancement</th><th style="padding: 8px 0 8px 12px">Retards</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #EEEDE7"><td style="padding: 14px 12px 14px 0; font-weight: 600">Amina Diallo</td><td style="padding: 14px 12px">Produit</td><td style="padding: 14px 12px">Claire Petit</td><td style="padding: 14px 12px">41 %</td><td style="padding: 14px 0 14px 12px"><span style="padding: 3px 9px; border-radius: 999px; background: #FCE8E6; color: #B42318; font-weight: 700; font-size: 12px">3 missions</span></td></tr>
+<tr style="border-top: 1px solid #EEEDE7"><td style="padding: 14px 12px 14px 0; font-weight: 600">Hugo Martin</td><td style="padding: 14px 12px">Sales</td><td style="padding: 14px 12px">Marc Leroy</td><td style="padding: 14px 12px">22 %</td><td style="padding: 14px 0 14px 12px"><span style="padding: 3px 9px; border-radius: 999px; background: #FCE8E6; color: #B42318; font-weight: 700; font-size: 12px">2 missions</span></td></tr>
+<tr style="border-top: 1px solid #EEEDE7"><td style="padding: 14px 12px 14px 0; font-weight: 600">Léa Fontaine</td><td style="padding: 14px 12px">Ops</td><td style="padding: 14px 12px">Karim Haddad</td><td style="padding: 14px 12px">35 %</td><td style="padding: 14px 0 14px 12px"><span style="padding: 3px 9px; border-radius: 999px; background: #FCE8E6; color: #B42318; font-weight: 700; font-size: 12px">1 mission</span></td></tr>
+<tr style="border-top: 1px solid #EEEDE7"><td style="padding: 14px 12px 14px 0; font-weight: 600">Michel Durand</td><td style="padding: 14px 12px">Produit</td><td style="padding: 14px 12px">Claire Petit</td><td style="padding: 14px 12px">33 %</td><td style="padding: 14px 0 14px 12px"><span style="padding: 3px 9px; border-radius: 999px; background: #FCE8E6; color: #B42318; font-weight: 700; font-size: 12px">1 mission</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>VibeBoarding — Tableau de bord manager</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:#7A2E5A}a:hover{color:#5E1F45}
+th{font-weight:600}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; display: flex; flex-wrap: wrap; background: #F4F4F0; color: #16161D; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px">
+
+<aside style="flex: 1 1 240px; background: #FBDDD4; color: #16161D; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+<span style="width: 30px; height: 30px; border-radius: 9px; background: #7A2E5A; display: grid; place-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FFFFFF"></span></span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.01em">vibeboarding</span>
+</div>
+<span style="align-self: flex-start; margin-left: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #16161D; background: #FFFFFF; padding: 4px 10px; border-radius: 999px">Manager</span>
+<nav aria-label="Navigation principale" style="display: flex; flex-direction: column; gap: 4px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; background: #F7CBBE; color: #16161D; text-decoration: none; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Tableau de bord<span style="margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: #7A2E5A"></span></a>
+<a href="#onboardes" style="display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; color: #6B4A3E; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/></svg>Mes onboardés</a>
+<a href="#retards" style="display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; color: #6B4A3E; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Missions</a>
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; color: #6B4A3E; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/></svg>Organigramme</a>
+<a href="#" style="display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; color: #6B4A3E; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
+</nav>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: #FDEEE8">
+<span style="width: 38px; height: 38px; border-radius: 50%; background: #7A2E5A; color: #FFFFFF; display: grid; place-items: center; font-weight: 700; font-size: 14px">CP</span>
+<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600">Claire Petit</span><span style="font-size: 13px; color: #6B4A3E">Responsable Produit</span></span>
+</div>
+</aside>
+
+<main id="top" style="flex: 999 1 560px; min-width: 0; padding: 40px 48px 64px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700">Tableau de bord</h1>
+<p style="margin: 0; color: #5E5E6B">4 onboardés dans l'équipe Produit · semaine du 30 novembre</p>
+</div>
+<button onClick="{{ openModal }}" style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: #7A2E5A; color: #FFFFFF; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Créer un compte onboardé</button>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E4E3DC; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E5E6B; font-weight: 600">Onboardés actifs</span><span style="font-family: Unbounded, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.02em">4</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E3DC; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E5E6B; font-weight: 600">Missions terminées</span><span style="font-family: Unbounded, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; color: #1B6B43">23<span style="font-size: 16px; color: #5E5E6B"> / 41</span></span></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E3DC; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #5E5E6B; font-weight: 600">En cours</span><span style="font-family: Unbounded, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; color: #6B2550">12</span></div>
+<div style="background: #FCE8E6; border: 1px solid #F4C7C3; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #8F1D14; font-weight: 600">En retard</span><span style="font-family: Unbounded, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; color: #B42318">6</span></div>
+</div>
+
+<section id="onboardes" aria-labelledby="ob-title" style="background: #FFFFFF; border: 1px solid #E4E3DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<h2 id="ob-title" style="margin: 0; font-family: Unbounded, sans-serif; font-size: 21px; letter-spacing: -0.01em">Mes onboardés</h2>
+<label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9D8D0; color: #5E5E6B; min-width: 240px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Rechercher un onboardé</span><input placeholder="Rechercher" style="border: 0; outline: none; background: transparent; flex: 1; color: #16161D"></label>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px">
+<thead>
+<tr style="text-align: left; color: #5E5E6B; font-size: 13px">
+<th style="padding: 10px 12px 10px 0">Onboardé</th><th style="padding: 10px 12px">Arrivée</th><th style="padding: 10px 12px">Étape du parcours</th><th style="padding: 10px 12px; width: 180px">Avancement</th><th style="padding: 10px 12px">Missions</th><th style="padding: 10px 0 10px 12px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-top: 1px solid #EEEDE7">
+<td style="padding: 14px 12px 14px 0"><span style="display: flex; align-items: center; gap: 12px"><span style="width: 38px; height: 38px; border-radius: 50%; background: #FBDDD4; display: grid; place-items: center; font-weight: 700; font-size: 13px">MD</span><span style="display: flex; flex-direction: column"><strong style="font-weight: 600">Michel Durand</strong><span style="color: #5E5E6B; font-size: 13px">Développeur front-end</span></span></span></td>
+<td style="padding: 14px 12px">1 déc.</td>
+<td style="padding: 14px 12px">Découvrir Nébula</td>
+<td style="padding: 14px 12px"><span style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; height: 8px; border-radius: 999px; background: #EEEDE7; overflow: hidden"><span style="display: block; width: 33%; height: 100%; background: #7A2E5A"></span></span><strong>33 %</strong></span></td>
+<td style="padding: 14px 12px"><span style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 3px 9px; border-radius: 999px; background: #E3F4EA; color: #1B6B43; font-weight: 700; font-size: 12px">2 terminées</span><span style="padding: 3px 9px; border-radius: 999px; background: #F4E4EC; color: #6B2550; font-weight: 700; font-size: 12px">3 en cours</span><span style="padding: 3px 9px; border-radius: 999px; background: #FCE8E6; color: #B42318; font-weight: 700; font-size: 12px">1 en retard</span></span></td>
+<td style="padding: 14px 0 14px 12px; text-align: right"><a href="Main.dc.html" style="font-weight: 600">Voir</a></td>
+</tr>
+<tr style="border-top: 1px solid #EEEDE7">
+<td style="padding: 14px 12px 14px 0"><span style="display: flex; align-items: center; gap: 12px"><span style="width: 38px; height: 38px; border-radius: 50%; background: #F4E4EC; color: #6B2550; display: grid; place-items: center; font-weight: 700; font-size: 13px">AD</span><span style="display: flex; flex-direction: column"><strong style="font-weight: 600">Amina Diallo</strong><span style="color: #5E5E6B; font-size: 13px">Product manager</span></span></span></td>
+<td style="padding: 14px 12px">24 nov.</td>
+<td style="padding: 14px 12px">Découvrir Nébula</td>
+<td style="padding: 14px 12px"><span style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; height: 8px; border-radius: 999px; background: #EEEDE7; overflow: hidden"><span style="display: block; width: 41%; height: 100%; background: #7A2E5A"></span></span><strong>41 %</strong></span></td>
+<td style="padding: 14px 12px"><span style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 3px 9px; border-radius: 999px; background: #E3F4EA; color: #1B6B43; font-weight: 700; font-size: 12px">4 terminées</span><span style="padding: 3px 9px; border-radius: 999px; background: #F4E4EC; color: #6B2550; font-weight: 700; font-size: 12px">2 en cours</span><span style="padding: 3px 9px; border-radius: 999px; background: #FCE8E6; color: #B42318; font-weight: 700; font-size: 12px">3 en retard</span></span></td>
+<td style="padding: 14px 0 14px 12px; text-align: right"><a href="#" style="font-weight: 600">Voir</a></td>
+</tr>
+<tr style="border-top: 1px solid #EEEDE7">
+<td style="padding: 14px 12px 14px 0"><span style="display: flex; align-items: center; gap: 12px"><span style="width: 38px; height: 38px; border-radius: 50%; background: #7A2E5A; color: #FFFFFF; display: grid; place-items: center; font-weight: 700; font-size: 13px">IL</span><span style="display: flex; flex-direction: column"><strong style="font-weight: 600">Inès Lambert</strong><span style="color: #5E5E6B; font-size: 13px">Data analyst</span></span></span></td>
+<td style="padding: 14px 12px">16 nov.</td>
+<td style="padding: 14px 12px">Première contribution</td>
+<td style="padding: 14px 12px"><span style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; height: 8px; border-radius: 999px; background: #EEEDE7; overflow: hidden"><span style="display: block; width: 58%; height: 100%; background: #7A2E5A"></span></span><strong>58 %</strong></span></td>
+<td style="padding: 14px 12px"><span style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 3px 9px; border-radius: 999px; background: #E3F4EA; color: #1B6B43; font-weight: 700; font-size: 12px">7 terminées</span><span style="padding: 3px 9px; border-radius: 999px; background: #F4E4EC; color: #6B2550; font-weight: 700; font-size: 12px">4 en cours</span><span style="padding: 3px 9px; border-radius: 999px; background: #FCE8E6; color: #B42318; font-weight: 700; font-size: 12px">1 en retard</span></span></td>
+<td style="padding: 14px 0 14px 12px; text-align: right"><a href="#" style="font-weight: 600">Voir</a></td>
+</tr>
+<tr style="border-top: 1px solid #EEEDE7">
+<td style="padding: 14px 12px 14px 0"><span style="display: flex; align-items: center; gap: 12px"><span style="width: 38px; height: 38px; border-radius: 50%; background: #E9E8E2; display: grid; place-items: center; font-weight: 700; font-size: 13px">TG</span><span style="display: flex; flex-direction: column"><strong style="font-weight: 600">Thomas Girard</strong><span style="color: #5E5E6B; font-size: 13px">Développeur back-end</span></span></span></td>
+<td style="padding: 14px 12px">3 nov.</td>
+<td style="padding: 14px 12px">Autonomie</td>
+<td style="padding: 14px 12px"><span style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; height: 8px; border-radius: 999px; background: #EEEDE7; overflow: hidden"><span style="display: block; width: 81%; height: 100%; background: #7A2E5A"></span></span><strong>81 %</strong></span></td>
+<td style="padding: 14px 12px"><span style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 3px 9px; border-radius: 999px; background: #E3F4EA; color: #1B6B43; font-weight: 700; font-size: 12px">10 terminées</span><span style="padding: 3px 9px; border-radius: 999px; background: #F4E4EC; color: #6B2550; font-weight: 700; font-size: 12px">3 en cours</span><span style="padding: 3px 9px; border-radius: 999px; background: #FCE8E6; color: #B42318; font-weight: 700; font-size: 12px">1 en retard</span></span></td>
+<td style="padding: 14px 0 14px 12px; text-align: right"><a href="#" style="font-weight: 600">Voir</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<section id="retards" aria-labelledby="late-title" style="flex: 3 1 440px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E3DC; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="late-title" style="margin: 0; font-family: Unbounded, sans-serif; font-size: 20px; letter-spacing: -0.01em">Missions en retard</h2>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid #EEEDE7"><span style="flex: none; padding: 4px 10px; border-radius: 999px; background: #FCE8E6; color: #B42318; font-weight: 700; font-size: 12px">+5 j</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><strong style="font-weight: 600">Atelier roadmap avec les Sales</strong><span style="font-size: 13px; color: #5E5E6B">Amina Diallo · mission d'équipe</span></span><button style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9D8D0; background: #FFFFFF; font-weight: 600; font-size: 14px">Relancer</button></div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid #EEEDE7"><span style="flex: none; padding: 4px 10px; border-radius: 999px; background: #FCE8E6; color: #B42318; font-weight: 700; font-size: 12px">+3 j</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><strong style="font-weight: 600">Lire les 10 derniers retours clients</strong><span style="font-size: 13px; color: #5E5E6B">Amina Diallo · mission personnelle</span></span><button style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9D8D0; background: #FFFFFF; font-weight: 600; font-size: 14px">Relancer</button></div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid #EEEDE7"><span style="flex: none; padding: 4px 10px; border-radius: 999px; background: #FCE8E6; color: #B42318; font-weight: 700; font-size: 12px">+1 j</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><strong style="font-weight: 600">Compléter le dossier RH et la mutuelle</strong><span style="font-size: 13px; color: #5E5E6B">Michel Durand · mission personnelle</span></span><button style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9D8D0; background: #FFFFFF; font-weight: 600; font-size: 14px">Relancer</button></div>
+<a href="#retards" style="font-weight: 600; font-size: 14px">Voir les 6 missions en retard</a>
+</section>
+
+<section aria-labelledby="team-title" style="flex: 2 1 320px; min-width: 0; background: #FBDDD4; color: #16161D; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<h2 id="team-title" style="margin: 0; font-family: Unbounded, sans-serif; font-size: 20px; letter-spacing: -0.01em">Objectifs d'équipe</h2>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between; gap: 10px"><span>Livrer la v2 du tableau de bord</span><strong style="color: #7A2E5A">3/4</strong></span><span style="height: 8px; border-radius: 999px; background: #FDEEE8; overflow: hidden"><span style="display: block; width: 75%; height: 100%; background: #7A2E5A"></span></span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between; gap: 10px"><span>Maîtriser le cycle de release</span><strong style="color: #7A2E5A">2/4</strong></span><span style="height: 8px; border-radius: 999px; background: #FDEEE8; overflow: hidden"><span style="display: block; width: 50%; height: 100%; background: #7A2E5A"></span></span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between; gap: 10px"><span>Rencontrer chaque équipe métier</span><strong style="color: #7A2E5A">1/4</strong></span><span style="height: 8px; border-radius: 999px; background: #FDEEE8; overflow: hidden"><span style="display: block; width: 25%; height: 100%; background: #7A2E5A"></span></span></div>
+<p style="margin: auto 0 0; font-size: 13px; color: #6B4A3E">Nombre d'onboardés ayant atteint l'objectif.</p>
+</section>
+</div>
+</div>
+</main>
+
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 10; background: rgba(48,22,14,0.55); display: flex; justify-content: center; align-items: flex-start; padding: 72px 24px">
+<div role="dialog" aria-labelledby="modal-title" style="width: 100%; max-width: 600px; background: #FFFFFF; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 30px 80px rgba(48,22,14,0.35)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><h2 id="modal-title" style="margin: 0; font-family: Unbounded, sans-serif; font-size: 22px; letter-spacing: -0.01em">Créer un compte onboardé</h2><p style="margin: 0; color: #5E5E6B; font-size: 14px">La personne recevra un e-mail d'invitation pour se connecter en SSO.</p></div>
+<button onClick="{{ closeModal }}" aria-label="Fermer" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #D9D8D0; background: #FFFFFF; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="n-prenom" style="font-size: 13px; font-weight: 600">Prénom</label><input id="n-prenom" placeholder="Prénom" style="height: 48px; border-radius: 12px; border: 1px solid #D9D8D0; padding: 0 14px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="n-nom" style="font-size: 13px; font-weight: 600">Nom</label><input id="n-nom" placeholder="Nom" style="height: 48px; border-radius: 12px; border: 1px solid #D9D8D0; padding: 0 14px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px; grid-column: span 2"><label for="n-mail" style="font-size: 13px; font-weight: 600">E-mail professionnel</label><input id="n-mail" type="email" placeholder="prenom.nom@nebula.fr" style="height: 48px; border-radius: 12px; border: 1px solid #D9D8D0; padding: 0 14px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="n-poste" style="font-size: 13px; font-weight: 600">Poste</label><input id="n-poste" placeholder="Ex. : Data analyst" style="height: 48px; border-radius: 12px; border: 1px solid #D9D8D0; padding: 0 14px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="n-date" style="font-size: 13px; font-weight: 600">Date d'arrivée</label><input id="n-date" type="date" style="height: 48px; border-radius: 12px; border: 1px solid #D9D8D0; padding: 0 14px"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="n-equipe" style="font-size: 13px; font-weight: 600">Équipe</label><select id="n-equipe" style="height: 48px; border-radius: 12px; border: 1px solid #D9D8D0; padding: 0 12px; background: #FFFFFF"><option>Produit</option><option>Data</option><option>Sales</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="n-manager" style="font-size: 13px; font-weight: 600">Manager</label><input id="n-manager" defaultValue="Claire Petit (toi)" readOnly style="height: 48px; border-radius: 12px; border: 1px solid #E4E3DC; padding: 0 14px; background: #F4F4F0; color: #4A4A55"></div>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; border: 1px dashed #C48AAE; background: #FBF3F7">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #F4E4EC; color: #6B2550; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 14px"><strong style="font-weight: 600">Joindre son CV (facultatif)</strong><span style="color: #5E5E6B">Il servira à préremplir son profil.</span></span>
+<button style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9D8D0; background: #FFFFFF; font-weight: 600; font-size: 14px">Parcourir</button>
+</div>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px"><input type="checkbox" defaultChecked style="width: 20px; height: 20px; accent-color: #7A2E5A">Envoyer l'invitation par e-mail dès la création</label>
+<div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap">
+<button onClick="{{ closeModal }}" style="height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid #D9D8D0; background: #FFFFFF; font-weight: 600">Annuler</button>
+<button style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: #7A2E5A; color: #FFFFFF; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Créer et envoyer l'invitation</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showCreateModal":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: null };
+  }
+  renderVals() {
+    var self = this;
+    var open = this.state.open === null ? !!(this.props.showCreateModal ?? false) : this.state.open;
+    return {
+      modalOpen: open,
+      openModal: function () { self.setState({ open: true }); },
+      closeModal: function () { self.setState({ open: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
