@@ -83,7 +83,7 @@ function MissionRow({
     <li className="flex flex-wrap items-start gap-3.5 border-t border-separator py-4 first:border-t-0 first:pt-1">
       <MissionCheckbox item={item} disabled={disabled} onToggle={() => onToggle(item)} />
 
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
+      <div className="flex min-w-[200px] flex-1 flex-col gap-2">
         <Link
           href={`/missions/${item.id}`}
           className={cn(
