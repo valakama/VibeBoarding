@@ -1,10 +1,12 @@
 import { connection } from "next/server";
+import type { ReactNode } from "react";
 
 import { isDemoMode } from "@/lib/auth/demo-mode";
+import { cn } from "@/lib/utils";
 
-const BASE =
-  "flex h-14 items-center justify-center gap-3 rounded-2xl font-semibold no-underline transition-colors";
-const SECONDARY = `${BASE} border border-[#D9D8D0] bg-white text-[#16161D] hover:border-[#7A2E5A]`;
+const BASE = "flex h-14 items-center justify-center gap-3 rounded-2xl font-semibold transition-colors";
+const PRIMARY = cn(BASE, "bg-primary text-primary-foreground hover:bg-primary-hover");
+const SECONDARY = cn(BASE, "border border-input bg-card text-card-foreground hover:border-primary");
 
 /**
  * Boutons SSO de la planche. En mode démo, ils ouvrent le sélecteur de personnages ;
@@ -15,14 +17,14 @@ export async function SsoButtons() {
   const href = isDemoMode() ? "/demo/login" : undefined;
   return (
     <div className="flex flex-col gap-3">
-      <SsoLink href={href} className={`${BASE} bg-[#7A2E5A] text-white hover:bg-[#5E1F45]`}>
-        <span aria-hidden="true" className="grid size-6 place-items-center rounded-full bg-white text-[13px] font-extrabold text-[#16161D]">
+      <SsoLink href={href} className={PRIMARY}>
+        <span aria-hidden="true" className="grid size-6 place-items-center rounded-full bg-card text-[13px] font-extrabold text-foreground">
           G
         </span>
         Continuer avec Google
       </SsoLink>
       <SsoLink href={href} className={SECONDARY}>
-        <span aria-hidden="true" className="grid size-6 place-items-center rounded-md bg-[#7A2E5A] text-[13px] font-extrabold text-white">
+        <span aria-hidden="true" className="grid size-6 place-items-center rounded-md bg-primary text-[13px] font-extrabold text-primary-foreground">
           M
         </span>
         Continuer avec Microsoft
@@ -38,10 +40,10 @@ export async function SsoButtons() {
   );
 }
 
-function SsoLink({ href, className, children }: { href?: string; className: string; children: React.ReactNode }) {
+function SsoLink({ href, className, children }: { href?: string; className: string; children: ReactNode }) {
   if (!href) {
     return (
-      <button type="button" disabled title="Bientôt disponible" className={`${className} cursor-not-allowed opacity-60`}>
+      <button type="button" disabled title="Bientôt disponible" className={cn(className, "cursor-not-allowed opacity-60")}>
         {children}
       </button>
     );

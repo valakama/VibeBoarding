@@ -1,82 +1,39 @@
-import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { listDemoAccounts, type DemoAccount } from "@/lib/auth/demo-login";
-import { isDemoMode } from "@/lib/auth/demo-mode";
+import { Bado } from "@/components/bado/bado";
+import { Skeleton } from "@/components/ui/skeleton";
 
-import type { OnboardingStatus, Role } from "@/db/schema";
+import { AccountSections } from "./account-sections";
 
-const ROLE_LABELS: Record<Role, string> = {
-  admin: "Direction",
-  manager: "Managers",
-  onboardee: "Onboardés",
-};
+export const metadata = { title: "Connexion de démo · VibeBoarding" };
 
-const STATUS_LABELS: Record<OnboardingStatus, string> = {
-  invited: "Invité, profil à faire",
-  profile_validated: "Profil validé",
-  generating: "Parcours en génération",
-  draft_ready: "Brouillon à relire",
-  active: "Parcours en cours",
-  completed: "Parcours terminé",
-};
-
+/** Sélecteur de personnages (DEMO_MODE=true) : un clic ouvre une vraie session. */
 export default function DemoLoginPage() {
   return (
-    <main className="mx-auto flex min-h-screen font-sans w-full max-w-3xl flex-col gap-8 px-6 py-12">
-      <header className="flex flex-col gap-2">
-        <p className="text-sm font-semibold uppercase tracking-wide text-[#7A2E5A]">Mode démo</p>
-        <h1 className="text-3xl font-bold tracking-tight">Choisis un personnage</h1>
-        <p className="text-[#5E5E6B]">
-          Connecte-toi en un clic avec un compte de Nébula, sans mot de passe.
-        </p>
-      </header>
-      <Suspense fallback={<p className="text-[#5E5E6B]">Chargement des comptes…</p>}>
-        <AccountList />
-      </Suspense>
-    </main>
-  );
-}
-
-async function AccountList() {
-  await connection();
-  if (!isDemoMode()) notFound();
-  const accounts = await listDemoAccounts();
-  const roles: Role[] = ["admin", "manager", "onboardee"];
-  return (
-    <div className="flex flex-col gap-8">
-      {roles.map((role) => (
-        <AccountGroup key={role} title={ROLE_LABELS[role]} accounts={accounts.filter((a) => a.role === role)} />
-      ))}
+    <div className="min-h-screen bg-background">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-10 sm:py-14">
+        <a href="/connexion" className="flex w-fit items-center gap-2.5">
+          <span className="grid size-[34px] place-items-center rounded-[10px] bg-primary">
+            <span className="size-3.5 rounded-full bg-primary-foreground" />
+          </span>
+          <span className="font-heading text-[19px] font-bold tracking-[-0.01em]">vibeboarding</span>
+        </a>
+        <header className="flex items-center justify-between gap-6 rounded-2xl bg-tint p-6 text-tint-foreground sm:p-8">
+          <div className="flex flex-col gap-2">
+            <p className="text-sm font-semibold text-tint-accent">Mode démo · Nébula</p>
+            <h1 className="font-heading text-3xl leading-[1.1] font-bold tracking-[-0.02em] sm:text-4xl">
+              Choisis un personnage
+            </h1>
+            <p className="max-w-xl text-tint-muted-foreground">
+              Un clic suffit pour te connecter, sans mot de passe. Tu arrives directement sur la page de son rôle.
+            </p>
+          </div>
+          <Bado state="pointe" animated size={120} className="hidden sm:block" />
+        </header>
+        <Suspense fallback={<Skeleton className="h-96 rounded-2xl" />}>
+          <AccountSections />
+        </Suspense>
+      </div>
     </div>
-  );
-}
-
-function AccountGroup({ title, accounts }: { title: string; accounts: DemoAccount[] }) {
-  if (accounts.length === 0) return null;
-  return (
-    <section aria-labelledby={`groupe-${title}`} className="flex flex-col gap-3">
-      <h2 id={`groupe-${title}`} className="text-lg font-semibold">
-        {title} <span className="text-sm font-normal text-[#5E5E6B]">({accounts.length})</span>
-      </h2>
-      <ul className="grid gap-2 sm:grid-cols-2">
-        {accounts.map((account) => (
-          <li key={account.email}>
-            <a
-              href={`/demo/login?as=${encodeURIComponent(account.email)}`}
-              className="flex flex-col rounded-2xl border border-[#D9D8D0] bg-white px-4 py-3 hover:border-[#7A2E5A]"
-            >
-              <span className="font-semibold">{account.name}</span>
-              <span className="text-sm text-[#5E5E6B]">
-                {[account.jobTitle, account.onboardingStatus && STATUS_LABELS[account.onboardingStatus]]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }

@@ -51,6 +51,7 @@ export type DemoAccount = {
   name: string;
   role: Role;
   jobTitle: string | null;
+  teamName: string | null;
   onboardingStatus: OnboardingStatus | null;
 };
 
@@ -61,7 +62,7 @@ export async function listDemoAccounts(): Promise<DemoAccount[]> {
   const [users, journeys] = await Promise.all([
     db.query.user.findMany({
       columns: { id: true, email: true, name: true, role: true },
-      with: { person: { columns: { jobTitle: true } } },
+      with: { person: { columns: { jobTitle: true } }, team: { columns: { name: true } } },
     }),
     db.query.onboarding.findMany({ columns: { onboardeeUserId: true, status: true } }),
   ]);
@@ -72,6 +73,7 @@ export async function listDemoAccounts(): Promise<DemoAccount[]> {
       name: u.name,
       role: u.role,
       jobTitle: u.person?.jobTitle ?? null,
+      teamName: u.team?.name ?? null,
       onboardingStatus: statusByUser.get(u.id) ?? null,
     }))
     .sort((a, b) => ROLE_ORDER[a.role] - ROLE_ORDER[b.role] || a.name.localeCompare(b.name, "fr"));

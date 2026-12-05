@@ -51,7 +51,8 @@ test.describe("Sans session", () => {
     await page.getByRole("link", { name: "Continuer avec Google" }).click();
     await expect(page).toHaveURL(/\/demo\/login$/);
     await expect(page.getByRole("heading", { name: "Choisis un personnage" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Claire Petit/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Personnages clés de la démo" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Managers" }).getByRole("link", { name: /Claire Petit/ })).toBeVisible();
   });
 
   test("un e-mail inconnu revient au sélecteur", async ({ page }) => {
