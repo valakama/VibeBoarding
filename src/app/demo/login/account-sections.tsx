@@ -52,9 +52,9 @@ function AccountGroup({ title, accounts }: { title: string; accounts: DemoAccoun
 
 function AccountGrid({ accounts }: { accounts: { account: DemoAccount; scenario?: string }[] }) {
   return (
-    <ul className="grid gap-2.5 sm:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
       {accounts.map(({ account, scenario }) => (
-        <li key={account.email}>
+        <li key={account.email} className="min-w-0">
           <AccountCard account={account} scenario={scenario} />
         </li>
       ))}

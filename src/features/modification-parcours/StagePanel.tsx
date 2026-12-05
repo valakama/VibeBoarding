@@ -60,7 +60,7 @@ export function StagePanel(props: StagePanelProps) {
           ),
         )}
       </ol>
-      <Button variant="outline" className="self-start" onClick={props.onMissionAdd}>
+      <Button variant="outline" className="h-auto max-w-full self-start py-2 text-left whitespace-normal" onClick={props.onMissionAdd}>
         <Plus /> Ajouter une mission à « {stage.title} »
       </Button>
       <div className="grid gap-4 border-t pt-5 lg:grid-cols-2">
@@ -77,7 +77,7 @@ function ShiftControl({ onShift }: { onShift: (days: number) => void }) {
   const [days, setDays] = useState("7");
   const value = Number.parseInt(days, 10);
   return (
-    <div className="flex items-end gap-2">
+    <div className="flex flex-wrap items-end gap-2">
       <FieldLabel label="Décaler l'étape de (jours)" className="w-44">
         {(id) => <Input id={id} type="number" value={days} onChange={(e) => setDays(e.target.value)} className="h-9 bg-card" />}
       </FieldLabel>

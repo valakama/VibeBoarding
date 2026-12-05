@@ -173,7 +173,7 @@ function FilterTabs({
             aria-pressed={active}
             onClick={() => onChange(tab.key)}
             className={cn(
-              "h-9 rounded-full px-3.5 text-sm font-semibold transition-colors",
+              "h-9 rounded-full px-2.5 text-sm font-semibold transition-colors sm:px-3.5",
               active
                 ? "bg-primary text-primary-foreground"
                 : "bg-transparent text-muted-foreground hover:text-foreground",

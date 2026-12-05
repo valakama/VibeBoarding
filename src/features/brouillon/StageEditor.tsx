@@ -78,7 +78,7 @@ export function StageEditor({
           />
         ))}
       </ol>
-      <Button variant="outline" className="self-start" onClick={onMissionAdd}>
+      <Button variant="outline" className="h-auto max-w-full self-start py-2 text-left whitespace-normal" onClick={onMissionAdd}>
         <Plus /> Ajouter une mission à « {stage.title || "cette étape"} »
       </Button>
     </section>
