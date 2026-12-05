@@ -20,16 +20,16 @@ describe("EmailLayout", () => {
     expect(html).toContain("VibeBoarding pour Nébula");
   });
 
-  it("affiche l'illustration de Bado demandée", async () => {
+  it.each(["accueil", "bravo", "encouragement"] as const)("affiche l'illustration de Bado demandée (%s)", async (pose) => {
     vi.stubEnv("APP_URL", "http://localhost:3000");
 
     const html = await render(
-      <EmailLayout heading="Bravo" bado="bravo">
+      <EmailLayout heading="Bravo" bado={pose}>
         <p>Mission validée.</p>
       </EmailLayout>,
     );
 
-    expect(html).toContain('src="http://localhost:3000/bado/email/bado-bravo.png"');
+    expect(html).toContain(`src="http://localhost:3000/bado/email/bado-${pose}.png"`);
   });
 
   it("n'affiche pas d'illustration par défaut", async () => {
@@ -39,8 +39,8 @@ describe("EmailLayout", () => {
       </EmailLayout>,
     );
 
-    expect(html).not.toContain("bado-accueil.png");
-    expect(html).not.toContain("bado-bravo.png");
+    expect(html.match(/<img/g)).toHaveLength(1);
+    expect(html).toContain("bado-logo.png");
   });
 });
 

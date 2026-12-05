@@ -54,7 +54,7 @@ export function isReservedAddress(address: string): boolean {
 
 /**
  * Enregistre toujours l'e-mail, puis l'envoie par Resend si possible.
- * Ne lève jamais d'erreur : un échec d'envoi est enregistré en `failed`.
+ * Un échec d'envoi ne lève pas : il est enregistré en `failed`. Une base indisponible, elle, lève.
  */
 export function createEmailSender({ store, getMailer, from }: EmailSenderDeps) {
   return async function sendEmail(message: EmailMessage): Promise<SendEmailResult> {

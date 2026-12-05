@@ -3,7 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
-import { generateStructured, type StructuredClient } from "./generate-structured";
+import { generateStructured, pdfDocument, type StructuredClient } from "./generate-structured";
 
 const schema = z.object({ answer: z.number() });
 const fallback = () => ({ answer: -1 });
@@ -30,6 +30,7 @@ function baseParams() {
 
 describe("generateStructured", () => {
   it("renvoie la sortie de l'IA quand elle est valide", async () => {
+    vi.stubEnv("ANTHROPIC_MODEL", "");
     const client = fakeClient(okResponse({ answer: 4 }));
 
     const result = await generateStructured(baseParams(), { client });
@@ -56,6 +57,16 @@ describe("generateStructured", () => {
     const [params, options] = client.messages.parse.mock.calls[0];
     expect(params).toMatchObject({ model: "claude-haiku-5-5", max_tokens: 2_000 });
     expect(options).toEqual({ timeout: 5_000, maxRetries: 1 });
+  });
+
+  it("transmet tels quels des blocs texte et PDF", async () => {
+    const client = fakeClient(okResponse({ answer: 4 }));
+    const content = [pdfDocument("JVBERi0x"), { type: "text" as const, text: "Lis ce CV." }];
+
+    await generateStructured({ ...baseParams(), content }, { client });
+
+    const [params] = client.messages.parse.mock.calls[0];
+    expect(params.messages).toEqual([{ role: "user", content }]);
   });
 
   it.each([
@@ -102,7 +113,7 @@ describe("generateStructured", () => {
 
     await generateStructured(baseParams(), { client });
 
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining("auth"), expect.anything());
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("auth : aucun identifiant"), expect.anything());
   });
 });
 

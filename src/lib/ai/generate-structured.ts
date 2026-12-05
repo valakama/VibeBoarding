@@ -51,7 +51,7 @@ export async function generateStructured<T>(
   try {
     const message = await client.messages.parse(
       {
-        model: process.env.ANTHROPIC_MODEL ?? DEFAULT_MODEL,
+        model: process.env.ANTHROPIC_MODEL || DEFAULT_MODEL,
         max_tokens: params.maxTokens ?? DEFAULT_MAX_TOKENS,
         system: params.system,
         messages: [{ role: "user", content: params.content }],

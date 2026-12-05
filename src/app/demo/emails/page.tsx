@@ -4,6 +4,8 @@ import { Suspense } from "react";
 
 import { PageHeader } from "@/components/vb/page-header";
 import { SectionCard } from "@/components/vb/section-card";
+import { isDemoMode } from "@/lib/auth/demo-mode";
+import { requireRole } from "@/lib/auth/session";
 import { getOutboxEmail, listOutboxEmails } from "@/lib/email";
 
 import { EmailList } from "./email-list";
@@ -12,8 +14,8 @@ import { TestEmailForm } from "./test-email-form";
 
 export const metadata = { title: "Boîte de réception de démo · VibeBoarding" };
 
-// Pas de requireRole : page de démo ouverte sans compte (invitation montrée à l'écran, tests e2e).
-// Elle n'existe qu'avec DEMO_MODE=true, lu à la requête derrière <Suspense> (cacheComponents).
+// N'existe qu'avec DEMO_MODE=true, lu à la requête derrière <Suspense> (cacheComponents).
+// Réservée aux admins et managers : elle montre le HTML de tous les e-mails (liens d'invitation compris).
 export default function DemoEmailsPage({ searchParams }: PageProps<"/demo/emails">) {
   return (
     <Suspense fallback={null}>
@@ -24,7 +26,8 @@ export default function DemoEmailsPage({ searchParams }: PageProps<"/demo/emails
 
 async function Inbox({ searchParams }: Pick<PageProps<"/demo/emails">, "searchParams">) {
   await connection();
-  if (process.env.DEMO_MODE !== "true") notFound();
+  if (!isDemoMode()) notFound();
+  await requireRole("admin", "manager");
 
   const { id } = await searchParams;
   const emails = await listOutboxEmails();

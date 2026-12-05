@@ -29,3 +29,11 @@ test("un e-mail de test apparaît dans la boîte de démo avec son aperçu", asy
   // Une image cassée reste « visible » : on vérifie qu'elle est vraiment chargée.
   await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });
+
+test("un onboardé n'accède pas à la boîte de démo", async ({ page }) => {
+  await loginAs(page, PERSONAS.onboardee);
+
+  await page.goto("/demo/emails");
+
+  await expect(page).not.toHaveURL(/\/demo\/emails/);
+});

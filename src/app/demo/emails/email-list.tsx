@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { StatusPill } from "@/components/vb/status-pill";
+import type { OutboxStatus } from "@/lib/email";
 import { cn } from "@/lib/utils";
 
 import { emailStatus } from "./email-status";
@@ -10,7 +11,7 @@ export type InboxEmail = {
   to: string;
   subject: string;
   kind: string;
-  status: "logged" | "sent" | "failed";
+  status: OutboxStatus;
   createdAt: Date;
 };
 
