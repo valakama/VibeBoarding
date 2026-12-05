@@ -14,11 +14,13 @@ type BadoProps = {
   animated?: boolean;
   /** Vide par défaut : Bado accompagne un texte qui porte le sens. */
   alt?: string;
+  /** "eager" quand Bado est l'image principale du haut de page (LCP) ; différé sinon. */
+  loading?: "lazy" | "eager";
   className?: string;
 };
 
 /** Bado n'apparaît qu'aux moments clés : accueil, tutoriel, bravo, retard, génération, état vide, 404. */
-export function Bado({ state, size = 120, animated = false, alt = "", className }: BadoProps) {
+export function Bado({ state, size = 120, animated = false, alt = "", loading, className }: BadoProps) {
   const src = animated ? `/bado/animated/bado-${state}.svg` : `/bado/bado-${state}.svg`;
   return (
     <Image
@@ -26,6 +28,7 @@ export function Bado({ state, size = 120, animated = false, alt = "", className 
       alt={alt}
       width={size}
       height={size}
+      loading={loading}
       data-state={state}
       className={cn("shrink-0 select-none", className)}
       draggable={false}
