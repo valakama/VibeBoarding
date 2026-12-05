@@ -1,17 +1,12 @@
-import { Bell } from "lucide-react";
+import { getCurrentUser } from "@/lib/auth/session";
 
-import { Button } from "@/components/ui/button";
+import { NotificationPanel } from "./NotificationPanel";
+import { loadNotifications } from "./queries";
 
-export function NotificationBell() {
-  return (
-    <Button
-      type="button"
-      variant="outline"
-      size="icon"
-      aria-label="Notifications"
-      className="size-11 rounded-full bg-card"
-    >
-      <Bell className="h-[18px] w-[18px]" aria-hidden="true" />
-    </Button>
-  );
+/** Emplacement de l'en-tête des trois coquilles : la cloche de l'utilisateur connecté. */
+export async function NotificationBell() {
+  const user = await getCurrentUser();
+  if (!user) return null;
+  const { items, unread } = await loadNotifications(user.id);
+  return <NotificationPanel items={items} unread={unread} now={new Date().toISOString()} />;
 }
