@@ -49,6 +49,18 @@ describe("validateOnboardeeInput", () => {
     expect(result.ok).toBe(false);
   });
 
+  it("refuse un cv.pdf dont le contenu n'est pas un PDF", () => {
+    const result = validateOnboardeeInput({
+      ...BASE_INPUT,
+      cv: {
+        fileName: "cv.pdf",
+        mimeType: "application/pdf",
+        data: Buffer.from("<html><script>alert(1)</script>"),
+      },
+    });
+    expect(result).toEqual({ ok: false, error: "Le CV doit être un fichier PDF." });
+  });
+
   it("refuse un CV dépassant 5 Mo", () => {
     const result = validateOnboardeeInput({
       ...BASE_INPUT,

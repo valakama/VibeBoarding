@@ -39,8 +39,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validateCv(cv: CvUpload | null | undefined): string | null {
   if (!cv) return null;
-  const isPdf =
-    cv.mimeType === "application/pdf" || cv.fileName.toLowerCase().endsWith(".pdf");
+  const isPdf = cv.data.subarray(0, 5).toString("latin1") === "%PDF-";
   if (!isPdf) return "Le CV doit être un fichier PDF.";
   if (cv.data.byteLength > MAX_CV_BYTES) {
     return "Le CV ne doit pas dépasser 5 Mo.";
