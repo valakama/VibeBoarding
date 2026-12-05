@@ -115,7 +115,7 @@ function normalize(text: string): string {
   return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
 }
 
-export function filterByName(rows: readonly OnboardeeRow[], query: string): OnboardeeRow[] {
+export function filterByName<R extends { name: string }>(rows: readonly R[], query: string): R[] {
   const needle = normalize(query);
   return rows.filter((row) => normalize(row.name).includes(needle));
 }
@@ -161,4 +161,57 @@ export function dashboardSubtitle(count: number, teamName: string | null, today:
 export function weekStartOf(day: IsoDate): IsoDate {
   const weekday = new Date(`${day}T00:00:00Z`).getUTCDay();
   return addDays(day, -((weekday + 6) % 7));
+}
+
+export type CompletedOnboarding = {
+  id: string;
+  name: string;
+  jobTitle: string | null;
+  arrivalDate: IsoDate | null;
+  activatedAt: Date | null;
+  completedAt: Date;
+};
+
+export type CompletedRow = {
+  id: string;
+  name: string;
+  jobTitle: string | null;
+  completedOn: IsoDate;
+  /** Durée lisible du parcours, de l'arrivée (ou de l'activation) à la fin. */
+  duration: string | null;
+};
+
+const DAY_MS = 86_400_000;
+
+/** « 12 jours », « 6 semaines », « 3 mois ». */
+export function formatJourneyDuration(days: number): string {
+  if (days < 1) return "Moins d'un jour";
+  if (days === 1) return "1 jour";
+  if (days < 28) return `${days} jours`;
+  if (days < 60) return `${Math.round(days / 7)} semaines`;
+  return `${Math.round(days / 30)} mois`;
+}
+
+function journeyStart(onboarding: CompletedOnboarding): Date | null {
+  if (onboarding.arrivalDate) return new Date(`${onboarding.arrivalDate}T00:00:00Z`);
+  return onboarding.activatedAt;
+}
+
+export function toCompletedRow(onboarding: CompletedOnboarding): CompletedRow {
+  const start = journeyStart(onboarding);
+  const days = start ? Math.max(0, Math.round((onboarding.completedAt.getTime() - start.getTime()) / DAY_MS)) : null;
+  return {
+    id: onboarding.id,
+    name: onboarding.name,
+    jobTitle: onboarding.jobTitle,
+    completedOn: onboarding.completedAt.toISOString().slice(0, 10),
+    duration: days === null ? null : formatJourneyDuration(days),
+  };
+}
+
+/** Parcours terminés, du plus récent au plus ancien. */
+export function completedRows(onboardings: readonly CompletedOnboarding[]): CompletedRow[] {
+  return [...onboardings]
+    .sort((a, b) => b.completedAt.getTime() - a.completedAt.getTime())
+    .map(toCompletedRow);
 }

@@ -5,7 +5,9 @@ import { objective, onboarding, team } from "@/db/schema";
 import type { IsoDate } from "@/lib/domain";
 
 import {
+  completedRows,
   dashboardKpis,
+  type CompletedRow,
   sortByUrgency,
   teamObjectivesProgress,
   toOnboardeeRow,
@@ -34,6 +36,22 @@ async function loadOnboardings(managerUserId: string): Promise<DashboardOnboardi
     },
   });
   return found.map(({ onboardee, ...rest }) => ({ ...rest, name: onboardee.name }));
+}
+
+/** Parcours terminés suivis par ce manager (onglet « Terminés »). */
+export async function loadCompletedOnboardings(managerUserId: string): Promise<CompletedRow[]> {
+  const found = await db.query.onboarding.findMany({
+    where: and(eq(onboarding.managerUserId, managerUserId), eq(onboarding.status, "completed")),
+    columns: { id: true, jobTitle: true, arrivalDate: true, activatedAt: true, completedAt: true },
+    with: { onboardee: { columns: { name: true } } },
+  });
+  return completedRows(
+    found.map(({ onboardee, completedAt, ...rest }) => ({
+      ...rest,
+      name: onboardee.name,
+      completedAt: completedAt ?? new Date(),
+    })),
+  );
 }
 
 async function loadTeam(teamId: string | null) {
