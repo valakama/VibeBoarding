@@ -16,13 +16,13 @@ describe("route /deconnexion", () => {
   it("POST ferme la session et renvoie vers /connexion en 303", async () => {
     const cleared = "better-auth.session_token=; Max-Age=0; Path=/; HttpOnly; SameSite=Lax";
     signOut.mockResolvedValue(new Response(null, { headers: { "set-cookie": cleared } }));
-    const request = new NextRequest("http://localhost:3000/deconnexion", { method: "POST" });
+    const request = new NextRequest("http://0.0.0.0:3000/deconnexion", { method: "POST" });
 
     const response = await route.POST(request);
 
     expect(signOut).toHaveBeenCalledWith({ headers: request.headers, asResponse: true });
     expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toMatch(/\/connexion$/);
+    expect(response.headers.get("location")).toBe("/connexion");
     expect(response.headers.getSetCookie()).toEqual([cleared]);
   });
 });
