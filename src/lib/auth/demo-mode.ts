@@ -1,4 +1,5 @@
 // Mode démo : connexion en choisissant un personnage (DEMO_MODE=true).
+import { createHash, timingSafeEqual } from "node:crypto";
 
 export function isDemoMode(): boolean {
   return process.env.DEMO_MODE === "true";
@@ -15,8 +16,18 @@ export type DemoAccessInput = {
 
 export type DemoAccessDecision = "open" | "grant" | "allow" | "deny";
 
-export function demoAccess({ configuredKey }: DemoAccessInput): DemoAccessDecision {
+function sha256(value: string): Buffer {
+  return createHash("sha256").update(value).digest();
+}
+
+/** Comparaison à temps constant : les deux empreintes ont toujours la même longueur. */
+function sameSecret(a: string, b: string): boolean {
+  return timingSafeEqual(sha256(a), sha256(b));
+}
+
+export function demoAccess({ configuredKey, providedKey }: DemoAccessInput): DemoAccessDecision {
   if (!configuredKey) return "open";
+  if (providedKey && sameSecret(providedKey, configuredKey)) return "grant";
   return "deny";
 }
 
