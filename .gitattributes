@@ -1,0 +1,4 @@
+# Les hooks Git et scripts shell doivent garder des fins de ligne LF, y compris sous Windows
+# (core.autocrlf=true), sinon sh échoue sur les retours chariot.
+.githooks/* text eol=lf
+*.sh text eol=lf

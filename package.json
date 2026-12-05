@@ -13,7 +13,14 @@
     "db:up": "docker compose up -d --wait db",
     "db:push": "drizzle-kit push",
     "db:seed": "tsx --env-file-if-exists=.env src/db/seed/index.ts",
-    "db:reset": "docker compose exec -T db psql -U vibeboarding -d vibeboarding -q -c \"DROP SCHEMA public CASCADE; CREATE SCHEMA public;\" && drizzle-kit push --force && pnpm db:seed"
+    "db:reset": "docker compose exec -T db psql -U vibeboarding -d vibeboarding -q -c \"DROP SCHEMA public CASCADE; CREATE SCHEMA public;\" && drizzle-kit push --force && pnpm db:seed",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test:coverage",
+    "ticket": "node scripts/harness/bin/take-ticket.mjs",
+    "pr": "node scripts/harness/bin/open-pr.mjs",
+    "harness:doctor": "node scripts/harness/bin/doctor.mjs",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
@@ -41,18 +48,28 @@
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^20",
     "@types/papaparse": "^5.5.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "drizzle-kit": "^0.31.11",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "jsdom": "^29.1.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@11.28.5"
+  "packageManager": "pnpm@11.28.5",
+  "engines": {
+    "node": ">=22.12.0"
+  }
 }

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Harness VibeBoarding : branche protégée, lint et tests liés aux fichiers indexés.
+# Logique : scripts/harness/lib/git-hooks.mjs — documentation : docs/engineering/harness.md
+exec node scripts/harness/bin/git/pre-commit.mjs
