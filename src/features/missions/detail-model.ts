@@ -181,10 +181,9 @@ export function buildMissionDetailViewModel(input: {
 }): MissionDetailViewModel {
   const { mission } = input;
   const stage = input.stages.find((s) => s.id === mission.stageId);
-  const currentStageId = resolveCurrentStageId(input.stages, input.allMissions);
   const displayStatus = missionDisplayStatus(
     { status: mission.status, dueDate: mission.dueDate },
-    { stageIsCurrent: mission.stageId === currentStageId, today: input.today },
+    { stageIsCurrent: mission.stageId === resolveCurrentStageId(input.stages, input.allMissions), today: input.today },
   );
 
   return {
