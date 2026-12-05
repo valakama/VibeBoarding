@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Annule le run précédent d'une même PR (ou de main) quand un nouveau commit arrive.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: 0
+    steps:
+      - uses: actions/checkout@v7
+
+      # Même version que le Dockerfile (ARG NODE_VERSION=26-slim).
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      # Node >= 25 n'embarque plus corepack : on l'installe, puis il fournit
+      # la version de pnpm fixée par le champ packageManager de package.json.
+      - name: Activer pnpm via corepack
+        run: |
+          npm install -g corepack@latest
+          corepack enable
+          pnpm --version
+
+      - name: Localiser le store pnpm
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v6
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-${{ runner.os }}-
+
+      - name: Installer les dépendances
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
