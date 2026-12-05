@@ -33,10 +33,10 @@ Ticket déjà assigné à toi : reprise, rien n'est réassigné.
 ## 3. Coder en TDD
 
 - Lis la doc Next 16.5 utile dans `node_modules/next/dist/docs/` : `proxy.ts` remplace `middleware.ts`, `cacheComponents` est activé.
-- La section « Tests » du ticket est ta liste. Pour chaque ligne : test rouge → code minimal vert → refactor.
+- La section « Tests » du ticket est ta liste. Pour chaque ligne : test rouge → code minimal vert → refactor, **en Vitest**.
 - Un fichier : `pnpm exec vitest run <fichier de test>`. Tout : `pnpm test`.
 - Écran : remplis tes emplacements dans `src/features/<fonctionnalité>/`, jamais ceux des autres. `requireRole` sur chaque page.
-- Test e2e : commence par `loginAs(...)` (`e2e/helpers/login.ts`) ; s'il modifie des données, `resetDb()` en `beforeAll`.
+- Test e2e : un seul parcours nominal par écran, écrit à la fin, lancé seul (`pnpm test:e2e e2e/<fichier>.spec.ts`) ; commence par `loginAs(...)` (`e2e/helpers/login.ts`) ; s'il modifie des données, `resetDb()` en `beforeAll`.
 - Stratégie : [tests.md](tests.md). Où ranger un fichier : [architecture.md](architecture.md).
 
 ## 4. Commiter
@@ -49,12 +49,11 @@ Ticket déjà assigné à toi : reprise, rien n'est réassigné.
 
 ```sh
 pnpm lint && pnpm typecheck && pnpm test:coverage   # = pnpm verify
-pnpm build
-pnpm test:e2e
+pnpm test:e2e e2e/<fichier>.spec.ts               # si le ticket a un écran : ton spec seulement
 git fetch origin && git diff --stat origin/main   # uniquement des fichiers « Possède »
 ```
 
-- [ ] lint, typecheck, build, Vitest et Playwright passent ;
+- [ ] lint, typecheck, Vitest et le spec Playwright du ticket passent (build et suite e2e complète : vérification périodique, voir `AGENTS.md`) ;
 - [ ] captures d'écran prêtes pour chaque écran touché ;
 - [ ] aucun fichier hors du ticket ;
 - [ ] PR relisible en moins de 30 min, sinon découpe.

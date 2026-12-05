@@ -1,6 +1,6 @@
 ---
 name: pr-open
-description: "Finalise le ticket et ouvre la PR. Vérifie la définition de fini (lint, typecheck, test, build, e2e), limite le diff aux fichiers du ticket, rebase sur origin/main, rédige la description d'après le modèle de PR, lance open-pr.mjs et demande un relecteur. Ne fusionne jamais. Déclencheurs : « ouvre la PR », « crée la pull request », « c'est fini, on envoie », « prépare la PR du ticket », « pousse et ouvre la PR »."
+description: "Finalise le ticket et ouvre la PR. Vérifie la définition de fini (lint, typecheck, test, spec e2e du ticket), limite le diff aux fichiers du ticket, rebase sur origin/main, rédige la description d'après le modèle de PR, lance open-pr.mjs et demande un relecteur. Ne fusionne jamais. Déclencheurs : « ouvre la PR », « crée la pull request », « c'est fini, on envoie », « prépare la PR du ticket », « pousse et ouvre la PR »."
 argument-hint: "[login du relecteur]"
 ---
 
@@ -36,15 +36,15 @@ git rev-list --count HEAD..origin/main
 ```bash
 pnpm lint
 pnpm typecheck
-pnpm test
-pnpm build
-pnpm test:e2e
+pnpm test:coverage --reporter=dot
+pnpm test:e2e e2e/<fichier du ticket>.spec.ts --reporter=line   # si le ticket a un écran
 ```
 
-- `pnpm test:e2e` : obligatoire si un écran est concerné.
-- `pnpm verify` enchaîne les trois premières.
+- e2e : **seulement le spec du ticket**, avec un `pnpm dev` déjà lancé. Pas la suite complète.
+- `pnpm build` et la suite e2e complète ne sont pas lancés à chaque PR : c'est la vérification périodique d'`AGENTS.md` (« Définition de fini »). Lance `pnpm build` seulement si tu as touché à la config Next, à `proxy.ts` ou à un `layout.tsx`.
+- Ne lis que les échecs dans la sortie.
 - Un échec : corrige (en TDD si c'est du comportement), commite, relance. Ne désactive aucune règle, aucun test.
-- Chaque critère d'acceptation du ticket (`gh issue view <n>`) a son test. En cas de doute, lance le sous-agent test-reviewer.
+- Chaque critère d'acceptation du ticket (`gh issue view <n>`) a son test. Le sous-agent test-reviewer est optionnel : lance-le seulement en cas de doute.
 
 ## 4. Périmètre
 
@@ -65,7 +65,7 @@ Lis `.github/pull_request_template.md`. Écris la description dans un fichier HO
 - **Résumé** : deux ou trois phrases, le pourquoi.
 - **Changements** : liste par fichier ou par bloc.
 - **Captures** : obligatoires pour tout écran, une par état (vide, rempli, erreur). gh ne téléverse pas d'image : prends les captures et demande à l'utilisateur de les glisser dans la PR une fois créée.
-- **Vérifié** : commandes lancées et résultat (lint, typecheck, test, build, e2e), vérifications manuelles.
+- **Vérifié** : commandes lancées et résultat (lint, typecheck, test, spec e2e du ticket), vérifications manuelles.
 - **À savoir pour la relecture** : choix discutables, fichiers hors périmètre, par où commencer.
 
 ## 6. Relecteur
