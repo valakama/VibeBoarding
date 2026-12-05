@@ -83,7 +83,7 @@ describe("validateOnboardeeInput", () => {
         data: Buffer.alloc(MAX_CV_BYTES + 1),
       },
     });
-    expect(result.ok).toBe(false);
+    expect(result).toEqual({ ok: false, error: "Le CV ne doit pas dépasser 5 Mo." });
   });
 
   it("accepte un CV PDF de moins de 5 Mo", () => {
