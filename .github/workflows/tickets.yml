@@ -1,0 +1,23 @@
+name: Tickets
+
+# Un ticket fermé (PR fusionnée avec « Closes #n », ou fermeture manuelle) n'est plus « en cours ».
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  issues: write
+
+jobs:
+  release-label:
+    name: Retirer « en cours »
+    if: contains(github.event.issue.labels.*.name, 'en cours')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Retirer l'étiquette
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue edit "$NUMBER" --remove-label "en cours"

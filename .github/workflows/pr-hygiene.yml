@@ -1,0 +1,38 @@
+name: Hygiène de PR
+
+# Vérifie les conventions de l'équipe sur chaque PR : titre, « Closes #n », branche <numéro>-<slug>,
+# hooks Git exécutables. Aucune dépendance à installer : le script lit l'événement GitHub (pas d'injection).
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: pr-hygiene-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    name: Hygiène de PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Titre, ticket fermé et nom de branche
+        run: node scripts/harness/bin/check-pr.mjs
+
+      # Un hook commité sans le bit exécutable (fréquent depuis Windows) est ignoré par git sous macOS et Linux.
+      - name: Hooks Git exécutables
+        run: |
+          not_executable=$(git ls-files -s .githooks | awk '$1 != "100755" { print $4 }')
+          if [ -n "$not_executable" ]; then
+            echo "::error title=Hygiène de PR::Hooks Git non exécutables : $not_executable. Corrige avec : git add --chmod=+x .githooks/*"
+            exit 1
+          fi

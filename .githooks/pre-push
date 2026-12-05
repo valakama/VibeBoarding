@@ -1,0 +1,5 @@
+#!/bin/sh
+# Harness VibeBoarding : jamais de push vers main, puis les mêmes vérifications que la CI.
+node scripts/harness/bin/git/pre-push.mjs || exit 1
+echo "▶ Vérifications avant push : lint, types, tests et seuils de couverture (1 à 3 minutes)…"
+pnpm lint && pnpm typecheck && pnpm test:coverage
