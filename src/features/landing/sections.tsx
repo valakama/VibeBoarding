@@ -55,12 +55,12 @@ export function LandingNavbar() {
         </a>
 
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            className="hidden sm:inline-flex items-center justify-center h-9 px-3.5 rounded-[9px] text-[14px] leading-[20px] tracking-[-0.01em] font-medium text-[#57524C] hover:text-[#141414] hover:bg-[#EFECE6]/80 active:scale-[0.97] select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EC5638] focus-visible:ring-offset-2 transition-[color,background-color,transform] duration-150 ease-out cursor-pointer"
+          <Link
+            href="/connexion"
+            className="hidden sm:inline-flex items-center justify-center h-9 px-3.5 rounded-[9px] text-[14px] leading-[20px] tracking-[-0.01em] font-medium text-[#57524C] hover:text-[#141414] hover:bg-[#EFECE6]/80 active:scale-[0.97] select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EC5638] focus-visible:ring-offset-2 transition-[color,background-color,transform] duration-150 ease-out"
           >
             Se connecter
-          </button>
+          </Link>
 
           <button
             type="button"
