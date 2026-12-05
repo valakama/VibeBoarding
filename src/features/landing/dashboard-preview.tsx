@@ -235,7 +235,7 @@ export function DashboardPreview() {
             <span className="w-2.5 h-2.5 rounded-full bg-[#E6DFD3]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#D6D0C5]" />
             <span className="ml-3 font-mono text-[12px] leading-[16px] text-[#7A746B]">
-              app.vibeboarding.fr/mon-parcours
+              app.viboarding.fr/mon-parcours
             </span>
           </div>
           <span className="inline-flex items-center gap-1.5 text-[12px] leading-[16px] font-medium text-[#57524C]">

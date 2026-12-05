@@ -12,7 +12,7 @@ import { EmailList } from "./email-list";
 import { EmailPreview } from "./email-preview";
 import { TestEmailForm } from "./test-email-form";
 
-export const metadata = { title: "Boîte de réception de démo · VibeBoarding" };
+export const metadata = { title: "Boîte de réception de démo · Viboarding" };
 
 // N'existe qu'avec DEMO_MODE=true, lu à la requête derrière <Suspense> (cacheComponents).
 // Réservée aux admins et managers : elle montre le HTML de tous les e-mails (liens d'invitation compris).

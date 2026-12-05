@@ -35,7 +35,7 @@ export function DashboardSidebar() {
         <div className="flex items-center gap-2 px-2">
           <BadoLogoIcon className="w-5 h-5 shrink-0" />
           <span className="text-[13px] leading-[18px] font-semibold text-white">
-            vibeboarding
+            viboarding
           </span>
         </div>
         <nav aria-label="Aperçu navigation dashboard" className="flex flex-col gap-1">

@@ -51,7 +51,7 @@ export function EmailLayout({ heading, preview, bado, children }: EmailLayoutPro
       <Body style={{ margin: 0, padding: "32px 16px", background: COLORS.page, fontFamily: FONT }}>
         <Container style={{ maxWidth: 576, background: COLORS.card, borderRadius: 24, overflow: "hidden" }}>
           <Section style={{ background: COLORS.header, padding: "28px 36px" }}>
-            <Img src={badoUrl("logo")} width={32} height={45} alt="Bado, la mascotte de VibeBoarding" />
+            <Img src={badoUrl("logo")} width={32} height={45} alt="Bado, la mascotte de Viboarding" />
             <Heading
               as="h1"
               style={{ margin: "20px 0 0", fontFamily: TITLE_FONT, fontSize: 28, lineHeight: 1.15, color: COLORS.text }}
@@ -65,7 +65,7 @@ export function EmailLayout({ heading, preview, bado, children }: EmailLayoutPro
           </Section>
           <Section style={{ padding: "20px 36px", borderTop: `1px solid ${COLORS.page}` }}>
             <Text style={{ margin: 0, fontSize: 12, color: COLORS.muted }}>
-              VibeBoarding pour Nébula · Cet e-mail t&apos;est envoyé dans le cadre de ton intégration.
+              Viboarding pour Nébula · Cet e-mail t&apos;est envoyé dans le cadre de ton intégration.
             </Text>
           </Section>
         </Container>

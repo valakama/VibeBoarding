@@ -39,7 +39,7 @@ const FAQ_ITEMS = [
     id: "faq-6",
     question: "Quels outils sont compatibles dès le départ ?",
     answer:
-      "VibeBoarding se connecte à Google SSO, Microsoft SSO, Notion, Slack, Google Drive, ainsi qu'à Google Calendar et Outlook pour synchroniser les événements d'onboarding.",
+      "Viboarding se connecte à Google SSO, Microsoft SSO, Notion, Slack, Google Drive, ainsi qu'à Google Calendar et Outlook pour synchroniser les événements d'onboarding.",
   },
 ];
 
@@ -55,7 +55,7 @@ function FaqDialog({
   return (
     <div
       role="dialog"
-      aria-label="Questions fréquentes VibeBoarding"
+      aria-label="Questions fréquentes Viboarding"
       className="w-[calc(100vw-40px)] max-w-[380px] max-h-[520px] bg-white border border-[#E2DDD4] rounded-[16px] shadow-xl flex flex-col overflow-hidden"
     >
       <div className="px-4 py-3.5 bg-[#FAF8F5] border-b border-[#E6E1D8] flex items-center justify-between gap-3">

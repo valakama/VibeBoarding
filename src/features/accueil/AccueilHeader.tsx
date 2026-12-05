@@ -11,7 +11,7 @@ import type { AccueilHeaderViewModel } from "./model";
 const DEFAULT_HEADER: AccueilHeaderViewModel = {
   eyebrow: null,
   title: "Bonjour",
-  subtitle: "Ton espace d'accueil VibeBoarding",
+  subtitle: "Ton espace d'accueil Viboarding",
 };
 
 export function AccueilHeader({ header = DEFAULT_HEADER }: { header?: AccueilHeaderViewModel }) {

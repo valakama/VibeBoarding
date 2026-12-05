@@ -11,7 +11,7 @@ export async function InviteBanner({ searchParams }: { searchParams: Promise<{ i
     <div className="flex items-center gap-3 rounded-2xl bg-secondary px-4 py-3.5 text-secondary-foreground">
       <InitialsAvatar name={inviter} tone="brand" />
       <span className="text-sm leading-[1.4]">
-        {inviter} t&apos;a invité à rejoindre <strong>Nébula</strong> sur VibeBoarding.
+        {inviter} t&apos;a invité à rejoindre <strong>Nébula</strong> sur Viboarding.
       </span>
     </div>
   );

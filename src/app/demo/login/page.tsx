@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 import { AccountSections } from "./account-sections";
 
-export const metadata = { title: "Connexion de démo · VibeBoarding" };
+export const metadata = { title: "Connexion de démo · Viboarding" };
 
 /** Sélecteur de personnages (DEMO_MODE=true) : un clic ouvre une vraie session. */
 export default function DemoLoginPage() {
@@ -16,7 +16,7 @@ export default function DemoLoginPage() {
           <span className="grid size-[34px] place-items-center rounded-[10px] bg-primary">
             <span className="size-3.5 rounded-full bg-primary-foreground" />
           </span>
-          <span className="font-heading text-[19px] font-bold tracking-[-0.01em]">vibeboarding</span>
+          <span className="font-heading text-[19px] font-bold tracking-[-0.01em]">viboarding</span>
         </a>
         <header className="flex items-center justify-between gap-6 rounded-2xl bg-tint p-6 text-tint-foreground sm:p-8">
           <div className="flex flex-col gap-2">

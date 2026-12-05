@@ -54,7 +54,7 @@ export function BadoLogoIcon({ className = "w-7 h-7" }: { className?: string }) 
       className={className}
       viewBox="27.5 38 145 145"
       role="img"
-      aria-label="VibeBoarding"
+      aria-label="Viboarding"
       xmlns="http://www.w3.org/2000/svg"
     >
       <path d={BADO_BODY_PATH} fill="#EC5638" fillRule="evenodd" />
@@ -88,7 +88,7 @@ export function BadoMascot({
       className={`bado-svg ${modeClass} ${className}`}
       viewBox="0 0 200 200"
       role="img"
-      aria-label="Bado, mascotte de VibeBoarding"
+      aria-label="Bado, mascotte de Viboarding"
       xmlns="http://www.w3.org/2000/svg"
     >
       <style>{BADO_ANIMATION_CSS}</style>

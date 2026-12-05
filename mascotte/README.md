@@ -1,4 +1,4 @@
-# Bado, la mascotte de VibeBoarding
+# Bado, la mascotte de Viboarding
 
 Bado est le badge du premier jour devenu personnage : un aplat corail, une fente de cordon en haut, deux gros yeux, pas de membres. Il guide le nouvel arrivant dans l'app et porte la marque sur le site et la com.
 
@@ -94,10 +94,10 @@ Copier `assets/svg/bado-logo.svg` dans `public/` (ou importer le SVG), puis :
 ```tsx
 <a href="/" className="flex items-center gap-2">
   <img src="/bado-logo.svg" alt="" className="h-6 w-auto" />
-  <span className="font-semibold tracking-tight">VibeBoarding</span>
+  <span className="font-semibold tracking-tight">Viboarding</span>
 </a>
 ```
 
 - Hauteur conseillée : 20 à 32 px (en dessous, la fente ne se lit plus).
-- `alt=""` quand le nom « VibeBoarding » est écrit à côté ; sinon `alt="VibeBoarding"`.
+- `alt=""` quand le nom « Viboarding » est écrit à côté ; sinon `alt="Viboarding"`.
 - Toujours en corail `#EC5638`, ne pas recolorer ni ajouter de visage.

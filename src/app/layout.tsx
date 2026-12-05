@@ -17,7 +17,7 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
-  title: "VibeBoarding",
+  title: "Viboarding",
   description: "Plateforme d'onboarding personnalisée pour les nouveaux arrivants",
 };
 
