@@ -36,14 +36,19 @@ export type ValidationResult =
   | { ok: false; error: string };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PDF_SIGNATURE = "%PDF-";
+
+/** Juge le fichier sur ses premiers octets, jamais sur le nom ou le type déclarés. */
+function hasPdfSignature(data: Buffer): boolean {
+  return data.subarray(0, PDF_SIGNATURE.length).toString("latin1") === PDF_SIGNATURE;
+}
 
 function validateCv(cv: CvUpload | null | undefined): string | null {
   if (!cv) return null;
   if (cv.data.byteLength > MAX_CV_BYTES) {
     return "Le CV ne doit pas dépasser 5 Mo.";
   }
-  const isPdf = cv.data.subarray(0, 5).toString("latin1") === "%PDF-";
-  if (!isPdf) return "Le CV doit être un fichier PDF.";
+  if (!hasPdfSignature(cv.data)) return "Le CV doit être un fichier PDF.";
   return null;
 }
 
