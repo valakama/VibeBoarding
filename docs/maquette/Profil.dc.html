@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>VibeBoarding — Ton profil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:#7A2E5A}a:hover{color:#5E1F45}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F4F0; color: #16161D; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 40px; background: #FFFFFF; border-bottom: 1px solid #E4E3DC">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 30px; height: 30px; border-radius: 9px; background: #7A2E5A; display: grid; place-items: center"><span style="width: 12px; height: 12px; border-radius: 50%; background: #FFFFFF"></span></span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.01em">vibeboarding</span>
+</div>
+<ol aria-label="Étapes" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px">
+<li style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #E3F4EA; color: #1B6B43; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Connexion</li>
+<li aria-current="step" style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #7A2E5A; color: #FFFFFF; font-weight: 600"><span style="width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; color: #7A2E5A; display: grid; place-items: center; font-size: 11px; font-weight: 800">2</span>Ton profil</li>
+<li style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #EFEFEA; color: #55555F; font-weight: 600"><span style="width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #55555F; display: grid; place-items: center; font-size: 11px">3</span>Ton parcours</li>
+</ol>
+<a href="#" style="font-size: 14px; font-weight: 600">Besoin d'aide ?</a>
+</header>
+
+<main style="max-width: 1180px; margin: 0 auto; padding: 40px 40px 64px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 720px">
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 700">On a fait le plus gros pour toi</h1>
+<p style="margin: 0; color: #4A4A55; font-size: 17px; line-height: 1.5">Ton profil est prérempli à partir de ton CV. Vérifie, corrige ou complète : ces infos servent à générer ton parcours et tes missions.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+
+<form style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<fieldset style="margin: 0; border: 1px solid #E4E3DC; border-radius: 24px; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<legend style="float: left; padding: 0; font-family: Unbounded, sans-serif; font-size: 18px; font-weight: 600">Identité</legend>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-prenom" style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600">Prénom<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #F4E4EC; color: #6B2550">Depuis ton CV</span></label><input id="f-prenom" defaultValue="Michel" style="height: 48px; border-radius: 12px; border: 1px solid #D9D8D0; padding: 0 14px; background: #FAFAF7; color: #16161D"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-nom" style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600">Nom<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #F4E4EC; color: #6B2550">Depuis ton CV</span></label><input id="f-nom" defaultValue="Durand" style="height: 48px; border-radius: 12px; border: 1px solid #D9D8D0; padding: 0 14px; background: #FAFAF7; color: #16161D"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-poste" style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600">Poste chez Nébula<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #EFEFEA; color: #55555F">Défini par ta manager</span></label><input id="f-poste" defaultValue="Développeur front-end" readOnly style="height: 48px; border-radius: 12px; border: 1px solid #E4E3DC; padding: 0 14px; background: #F4F4F0; color: #4A4A55"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-equipe" style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600">Équipe<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #EFEFEA; color: #55555F">Défini par ta manager</span></label><input id="f-equipe" defaultValue="Produit" readOnly style="height: 48px; border-radius: 12px; border: 1px solid #E4E3DC; padding: 0 14px; background: #F4F4F0; color: #4A4A55"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-ville" style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600">Ville<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #F4E4EC; color: #6B2550">Depuis ton CV</span></label><input id="f-ville" defaultValue="Lyon" style="height: 48px; border-radius: 12px; border: 1px solid #D9D8D0; padding: 0 14px; background: #FAFAF7; color: #16161D"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-langues" style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600">Langues<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #F4E4EC; color: #6B2550">Depuis ton CV</span></label><input id="f-langues" defaultValue="Français, anglais (C1)" style="height: 48px; border-radius: 12px; border: 1px solid #D9D8D0; padding: 0 14px; background: #FAFAF7; color: #16161D"></div>
+</div>
+</fieldset>
+
+<fieldset style="margin: 0; border: 1px solid #E4E3DC; border-radius: 24px; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<legend style="float: left; padding: 0; font-family: Unbounded, sans-serif; font-size: 18px; font-weight: 600">Parcours professionnel</legend>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-xp" style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600">Années d'expérience<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #F4E4EC; color: #6B2550">Depuis ton CV</span></label><input id="f-xp" defaultValue="5 ans" style="height: 48px; border-radius: 12px; border: 1px solid #D9D8D0; padding: 0 14px; background: #FAFAF7; color: #16161D"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-formation" style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600">Formation<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #F4E4EC; color: #6B2550">Depuis ton CV</span></label><input id="f-formation" defaultValue="Master informatique, Lyon 1" style="height: 48px; border-radius: 12px; border: 1px solid #D9D8D0; padding: 0 14px; background: #FAFAF7; color: #16161D"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-dernier" style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600">Dernier poste<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #FCE8E6; color: #B42318">À vérifier</span></label><input id="f-dernier" defaultValue="Développeur front-end · Studio Kawa · 2021 – ?" style="height: 48px; border-radius: 12px; border: 2px solid #B42318; padding: 0 14px; background: #FFFFFF; color: #16161D"><span style="font-size: 13px; color: #B42318">On n'a pas trouvé la date de fin dans ton CV.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600">Compétences<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #F4E4EC; color: #6B2550">Depuis ton CV</span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 14px; border-radius: 999px; background: #F4F4F0; font-size: 14px; font-weight: 500">React<button type="button" aria-label="Retirer React" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: #55555F; display: grid; place-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<span style="display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 14px; border-radius: 999px; background: #F4F4F0; font-size: 14px; font-weight: 500">TypeScript<button type="button" aria-label="Retirer TypeScript" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: #55555F; display: grid; place-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<span style="display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 14px; border-radius: 999px; background: #F4F4F0; font-size: 14px; font-weight: 500">Accessibilité<button type="button" aria-label="Retirer Accessibilité" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: #55555F; display: grid; place-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<span style="display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 14px; border-radius: 999px; background: #F4F4F0; font-size: 14px; font-weight: 500">Tests Playwright<button type="button" aria-label="Retirer Tests Playwright" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: #55555F; display: grid; place-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<span style="display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 14px; border-radius: 999px; background: #F4F4F0; font-size: 14px; font-weight: 500">Design systems<button type="button" aria-label="Retirer Design systems" style="width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: #55555F; display: grid; place-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<button type="button" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px dashed #A9A8A0; background: transparent; color: #16161D; font-size: 14px; font-weight: 600">+ Ajouter</button>
+</div>
+</div>
+</fieldset>
+
+<fieldset style="margin: 0; border: 1px solid #E4E3DC; border-radius: 24px; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<legend style="float: left; padding: 0; font-family: Unbounded, sans-serif; font-size: 18px; font-weight: 600">Tes besoins</legend>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600">Comment préfères-tu apprendre ? Plusieurs choix possibles</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ prefs }}" as="p" hint-placeholder-count="4">
+<button type="button" onClick="{{ p.toggle }}" aria-pressed="{{ p.on }}" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid {{p.border}}; background: {{p.bg}}; color: {{p.fg}}; font-size: 14px; font-weight: 600">{{p.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-objectifs" style="font-size: 13px; font-weight: 600">Tes objectifs pour tes trois premiers mois</label><textarea id="f-objectifs" rows="3" placeholder="Ex. : comprendre l'architecture du produit, livrer une fonctionnalité de bout en bout…" style="border-radius: 12px; border: 1px solid #D9D8D0; padding: 12px 14px; background: #FAFAF7; color: #16161D; resize: vertical"></textarea></div>
+</fieldset>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px">
+<button type="button" style="height: 52px; padding: 0 22px; border-radius: 999px; border: 1px solid #D9D8D0; background: #FFFFFF; color: #16161D; font-weight: 600">Enregistrer le brouillon</button>
+<a href="Main.dc.html" style="height: 52px; padding: 0 26px; border-radius: 999px; background: #7A2E5A; color: #FFFFFF; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>Valider et générer mon parcours</a>
+</div>
+</form>
+
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section aria-labelledby="cv-title" style="background: #FFFFFF; border: 1px solid #E4E3DC; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 id="cv-title" style="margin: 0; font-size: 14px; font-weight: 600; color: #5E5E6B">Ton CV</h2>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="flex: none; width: 44px; height: 52px; border-radius: 10px; background: #F4E4EC; color: #6B2550; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600">CV_Michel_Durand.pdf</span><span style="font-size: 13px; color: #1B6B43; font-weight: 600">Analysé</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>Champs préremplis</span><strong>12</strong></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>À vérifier</span><strong style="color: #B42318">1</strong></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px"><span>À compléter par toi</span><strong>2</strong></div>
+</div>
+<button type="button" style="height: 44px; border-radius: 999px; border: 1px solid #D9D8D0; background: #FFFFFF; color: #16161D; font-weight: 600">Remplacer le CV</button>
+</section>
+
+<section aria-labelledby="why-title" style="background: #FBDDD4; color: #16161D; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 id="why-title" style="margin: 0; font-family: Unbounded, sans-serif; font-size: 19px; letter-spacing: -0.01em">Ce qu'on en fait</h2>
+<p style="margin: 0; color: #4A2E24; line-height: 1.5; font-size: 14px">L'IA croise trois sources pour construire ton parcours et tes premières missions :</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #FDEEE8"><span style="width: 10px; height: 10px; border-radius: 50%; background: #7A2E5A"></span><span style="font-size: 14px">Ton profil, ici</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #FDEEE8"><span style="width: 10px; height: 10px; border-radius: 50%; background: #C48AAE"></span><span style="font-size: 14px">Le contexte de Nébula : culture, équipes, process</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #FDEEE8"><span style="width: 10px; height: 10px; border-radius: 50%; background: #7A2E5A"></span><span style="font-size: 14px">La doc connectée : Notion, Slack, Drive</span></div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #6B4A3E">Ta manager voit ton avancement, pas le détail de tes réponses.</p>
+</section>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { prefs: { doc: true, pair: true } };
+  }
+  renderVals() {
+    var self = this;
+    var P = [
+      { key: 'doc', label: 'Lire de la doc' },
+      { key: 'pair', label: 'Pair programming' },
+      { key: 'video', label: 'Vidéos courtes' },
+      { key: 'oneone', label: 'Échanges en 1:1' }
+    ];
+    var prefs = P.map(function (p) {
+      var on = !!self.state.prefs[p.key];
+      return Object.assign({}, p, {
+        on: on,
+        bg: on ? '#7A2E5A' : '#FFFFFF',
+        fg: on ? '#FFFFFF' : '#16161D',
+        border: on ? '#7A2E5A' : '#D9D8D0',
+        toggle: function () {
+          var next = Object.assign({}, self.state.prefs);
+          next[p.key] = !next[p.key];
+          self.setState({ prefs: next });
+        }
+      });
+    });
+    return { prefs: prefs };
+  }
+}
+</script>
+</body>
+</html>

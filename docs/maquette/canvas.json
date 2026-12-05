@@ -1,0 +1,173 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AdminConfig.dc.html": {
+      "expand": "fill",
+      "h": 1650,
+      "is_interactive": true,
+      "title": "Admin — Configuration du parcours",
+      "w": 1440,
+      "x": 3040,
+      "y": 1940
+    },
+    "AdminVue.dc.html": {
+      "expand": "fill",
+      "h": 1350,
+      "title": "Admin — Vue globale",
+      "w": 1440,
+      "x": 1520,
+      "y": 1940
+    },
+    "Connexion.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "title": "Connexion SSO",
+      "w": 1440,
+      "x": 720,
+      "y": 0
+    },
+    "Invitation.dc.html": {
+      "h": 760,
+      "title": "E-mail d'invitation",
+      "w": 640,
+      "x": 0,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 1520,
+      "is_interactive": true,
+      "title": "Onboardé — Accueil",
+      "w": 1440,
+      "x": 3760,
+      "y": 0
+    },
+    "MainLilas.dc.html": {
+      "expand": "fill",
+      "h": 1520,
+      "is_interactive": true,
+      "title": "Onboardé — Accueil · variante lilas et aubergine",
+      "w": 1440,
+      "x": 5280,
+      "y": 0
+    },
+    "MainPierre.dc.html": {
+      "expand": "fill",
+      "h": 1520,
+      "is_interactive": true,
+      "title": "Onboardé — Accueil · variante pierre et signal",
+      "w": 1440,
+      "x": 6800,
+      "y": 0
+    },
+    "Manager.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "is_interactive": true,
+      "title": "Manager — Tableau de bord",
+      "w": 1440,
+      "x": 0,
+      "y": 1940
+    },
+    "MixAccueil.dc.html": {
+      "expand": "fill",
+      "h": 1560,
+      "is_interactive": true,
+      "page": "mix",
+      "title": "Mix — Accueil onboardé",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "MixBrain.dc.html": {
+      "expand": "fill",
+      "h": 1180,
+      "is_interactive": true,
+      "page": "mix",
+      "title": "Mix — Company Brain",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "MixManager.dc.html": {
+      "expand": "fill",
+      "h": 1300,
+      "page": "mix",
+      "title": "Mix — Tableau de bord manager",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Profil.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "is_interactive": true,
+      "title": "Profil prérempli depuis le CV",
+      "w": 1440,
+      "x": 2240,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-05T12:20:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "Côté onboardé : invitation → connexion → profil → accueil",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Côté manager & admin (CEO)",
+      "w": 240,
+      "x": 0,
+      "y": 1640
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "mix",
+      "text": "Mix VibeBoarding × PulseBrain : badges et Company Brain",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Invitation.dc.html",
+    "Connexion.dc.html",
+    "Profil.dc.html",
+    "Main.dc.html",
+    "Manager.dc.html",
+    "AdminVue.dc.html",
+    "AdminConfig.dc.html",
+    "MixAccueil.dc.html",
+    "MixBrain.dc.html",
+    "MixManager.dc.html",
+    "MainLilas.dc.html",
+    "MainPierre.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "v1",
+      "name": "VibeBoarding"
+    },
+    {
+      "id": "mix",
+      "name": "Mix PulseBrain"
+    }
+  ],
+  "title": "VibeBoarding"
+}

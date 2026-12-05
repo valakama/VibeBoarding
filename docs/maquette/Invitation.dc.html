@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>VibeBoarding — E-mail d'invitation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#7A2E5A}a:hover{color:#5E1F45}
+</style>
+</helmet>
+<div style="width: 640px; height: 760px; background: #E9E8E2; padding: 32px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #16161D; font-size: 15px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #4A4A55">
+<span><strong style="color: #16161D">De :</strong> VibeBoarding pour Nébula</span>
+<span><strong style="color: #16161D">Objet :</strong> Claire t'invite à démarrer ton intégration chez Nébula</span>
+</div>
+<div style="flex: 1; background: #FFFFFF; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #FBDDD4; color: #16161D; padding: 32px 36px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 28px; height: 28px; border-radius: 8px; background: #7A2E5A; display: grid; place-items: center"><span style="width: 11px; height: 11px; border-radius: 50%; background: #FFFFFF"></span></span>
+<span style="font-family: Unbounded, sans-serif; font-weight: 700; font-size: 16px">vibeboarding</span>
+</div>
+<h1 style="margin: 0; font-family: Unbounded, sans-serif; font-weight: 700; font-size: 29px; line-height: 1.15; letter-spacing: -0.02em">Bienvenue Michel, <span style="color: #7A2E5A">ton parcours t'attend.</span></h1>
+</div>
+<div style="padding: 32px 36px; display: flex; flex-direction: column; gap: 20px; flex: 1">
+<p style="margin: 0; line-height: 1.6">Claire Petit, responsable Produit, a créé ton compte VibeBoarding. Tu y trouveras ton parcours d'intégration, tes premières missions et les personnes à qui t'adresser.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #7A2E5A"></span>Arrivée prévue le mardi 1er décembre</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #7A2E5A"></span>Poste : développeur front-end, équipe Produit</li>
+<li style="display: flex; gap: 10px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #7A2E5A"></span>Ton profil sera prérempli à partir de ton CV</li>
+</ul>
+<a href="Connexion.dc.html" style="align-self: flex-start; height: 52px; padding: 0 28px; border-radius: 999px; background: #7A2E5A; color: #FFFFFF; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 10px">Me connecter avec mon compte pro<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<p style="margin: auto 0 0; font-size: 13px; color: #5E5E6B; line-height: 1.5">Ce lien est valable 7 jours. Tu n'attendais pas cette invitation ? Ignore simplement cet e-mail.</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":640,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
