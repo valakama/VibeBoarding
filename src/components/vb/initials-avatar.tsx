@@ -6,7 +6,7 @@ const TONE_CLASSES: Record<AvatarTone, string> = {
   tint: "bg-tint text-tint-foreground",
   accent: "bg-secondary text-secondary-foreground",
   brand: "bg-primary text-primary-foreground",
-  neutral: "bg-card text-card-foreground",
+  neutral: "bg-muted text-foreground ring-1 ring-border",
 };
 
 const SIZE_CLASSES = {

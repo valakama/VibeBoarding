@@ -26,7 +26,9 @@ test("le sélecteur de /design change la palette de toute l'app", async ({ page,
   await page.goto("/design");
   const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   const before = await background();
-  await page.getByRole("radio", { name: /Pierre et signal/ }).check();
+  // Le bouton radio est masqué visuellement (sr-only) et suit data-palette : on clique puis on vérifie l'état.
+  await page.getByRole("radio", { name: /Pierre et signal/ }).click({ force: true });
+  await expect(page.getByRole("radio", { name: /Pierre et signal/ })).toBeChecked();
   await expect(page.locator("html")).toHaveAttribute("data-palette", "pierre");
   expect(await background()).not.toBe(before);
   const cookies = await context.cookies();

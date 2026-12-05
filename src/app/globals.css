@@ -82,8 +82,10 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Corail et prune (palette par défaut, planche Main). */
-:root {
+/* Corail et prune (palette par défaut, planche Main). L'attribut permet aussi d'afficher une palette
+   sur une partie de la page seulement (pastilles du sélecteur). */
+:root,
+[data-palette="corail"] {
   --radius: 0.875rem;
 
   --background: #f4f4f0;
