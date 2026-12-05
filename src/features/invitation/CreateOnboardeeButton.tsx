@@ -1,12 +1,27 @@
-import { Plus } from "lucide-react";
+import { eq } from "drizzle-orm";
 
-import { Button } from "@/components/ui/button";
+import { db } from "@/db";
+import { team } from "@/db/schema";
+import { getCurrentUser } from "@/lib/auth/session";
 
-export function CreateOnboardeeButton() {
+import { CreateOnboardeeModal } from "./CreateOnboardeeModal";
+
+export async function CreateOnboardeeButton() {
+  const user = await getCurrentUser();
+  let teamName = "Équipe";
+
+  if (user?.teamId) {
+    const row = await db.query.team.findFirst({
+      columns: { name: true },
+      where: eq(team.id, user.teamId),
+    });
+    if (row?.name) teamName = row.name;
+  }
+
   return (
-    <Button disabled className="rounded-full px-5">
-      <Plus className="h-4 w-4" aria-hidden="true" />
-      Créer un compte onboardé
-    </Button>
+    <CreateOnboardeeModal
+      managerName={user?.name ?? "Manager"}
+      teamName={teamName}
+    />
   );
 }
