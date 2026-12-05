@@ -1,0 +1,12 @@
+.git
+.claude
+.impeccable
+.next
+node_modules
+mascotte
+Dockerfile
+docker-compose.yml
+.env*
+**/.DS_Store
+*.tsbuildinfo
+next-env.d.ts

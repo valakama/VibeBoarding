@@ -1,0 +1,11 @@
+services:
+  vibeboarding:
+    build: .
+    image: vibeboarding:latest
+    container_name: vibeboarding
+    ports:
+      - "${VIBEBOARDING_PORT:-3000}:3000"
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
