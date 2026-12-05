@@ -148,10 +148,19 @@ describe("UserMenu", () => {
     expect(screen.getByRole("menuitemradio", { name: "Corail et prune" })).toHaveAttribute("aria-checked", "true");
   });
 
-  it("propose « Se déconnecter » vers /deconnexion", async () => {
+  it("« Se déconnecter » envoie un POST vers /deconnexion", async () => {
+    const submitted: HTMLFormElement[] = [];
+    vi.spyOn(HTMLFormElement.prototype, "requestSubmit").mockImplementation(function (this: HTMLFormElement) {
+      submitted.push(this);
+    });
     render(<UserMenu user={MICHEL} />);
+
     openMenu();
-    expect(await screen.findByRole("menuitem", { name: "Se déconnecter" })).toHaveAttribute("href", "/deconnexion");
+    fireEvent.click(await screen.findByRole("menuitem", { name: "Se déconnecter" }));
+
+    expect(submitted).toHaveLength(1);
+    expect(submitted[0].method).toBe("post");
+    expect(submitted[0].getAttribute("action")).toBe("/deconnexion");
   });
 });
 
