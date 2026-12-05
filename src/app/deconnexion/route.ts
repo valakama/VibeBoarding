@@ -1,4 +1,4 @@
-// GET /deconnexion : ferme la session Better Auth puis renvoie vers /connexion.
+// POST /deconnexion : ferme la session Better Auth puis renvoie vers /connexion.
 import { NextResponse, type NextRequest } from "next/server";
 
 import { auth } from "@/lib/auth/auth";
@@ -11,4 +11,5 @@ async function signOut(request: NextRequest) {
   return response;
 }
 
-export { signOut as GET, signOut as POST };
+// Pas de GET : une image ou un lien tiers ne doit pas fermer la session (logout CSRF, #74). Next répond 405.
+export { signOut as POST };
