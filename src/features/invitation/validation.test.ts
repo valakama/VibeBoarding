@@ -49,6 +49,31 @@ describe("validateOnboardeeInput", () => {
     expect(result.ok).toBe(false);
   });
 
+  it("refuse un cv.pdf dont le contenu n'est pas un PDF", () => {
+    const result = validateOnboardeeInput({
+      ...BASE_INPUT,
+      cv: {
+        fileName: "cv.pdf",
+        mimeType: "application/pdf",
+        data: Buffer.from("<html><script>alert(1)</script>"),
+      },
+    });
+    expect(result).toEqual({ ok: false, error: "Le CV doit être un fichier PDF." });
+  });
+
+  it("accepte un PDF au type MIME menteur et l'enregistre en application/pdf", () => {
+    const result = validateOnboardeeInput({
+      ...BASE_INPUT,
+      cv: {
+        fileName: "cv.pdf",
+        mimeType: "text/html",
+        data: Buffer.from("%PDF-1.7\n%âãÏÓ"),
+      },
+    });
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.data.cv?.mimeType).toBe("application/pdf");
+  });
+
   it("refuse un CV dépassant 5 Mo", () => {
     const result = validateOnboardeeInput({
       ...BASE_INPUT,
@@ -58,7 +83,7 @@ describe("validateOnboardeeInput", () => {
         data: Buffer.alloc(MAX_CV_BYTES + 1),
       },
     });
-    expect(result.ok).toBe(false);
+    expect(result).toEqual({ ok: false, error: "Le CV ne doit pas dépasser 5 Mo." });
   });
 
   it("accepte un CV PDF de moins de 5 Mo", () => {

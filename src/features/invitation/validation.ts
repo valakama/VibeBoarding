@@ -36,15 +36,19 @@ export type ValidationResult =
   | { ok: false; error: string };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PDF_SIGNATURE = "%PDF-";
+
+/** Juge le fichier sur ses premiers octets, jamais sur le nom ou le type déclarés. */
+function hasPdfSignature(data: Buffer): boolean {
+  return data.subarray(0, PDF_SIGNATURE.length).toString("latin1") === PDF_SIGNATURE;
+}
 
 function validateCv(cv: CvUpload | null | undefined): string | null {
   if (!cv) return null;
-  const isPdf =
-    cv.mimeType === "application/pdf" || cv.fileName.toLowerCase().endsWith(".pdf");
-  if (!isPdf) return "Le CV doit être un fichier PDF.";
   if (cv.data.byteLength > MAX_CV_BYTES) {
     return "Le CV ne doit pas dépasser 5 Mo.";
   }
+  if (!hasPdfSignature(cv.data)) return "Le CV doit être un fichier PDF.";
   return null;
 }
 
@@ -83,7 +87,7 @@ export function validateOnboardeeInput(input: CreateOnboardeeInput): ValidationR
       teamId: input.teamId ?? null,
       managerUserId: input.managerUserId ?? null,
       sendInvitation: Boolean(input.sendInvitation),
-      cv: input.cv ?? null,
+      cv: input.cv ? { ...input.cv, mimeType: "application/pdf" } : null,
     },
   };
 }

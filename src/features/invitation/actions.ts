@@ -130,6 +130,7 @@ async function readCvFromForm(file: FormDataEntryValue | null): Promise<CvUpload
 export async function createOnboardeeFromForm(
   formData: FormData,
 ): Promise<CreateOnboardeeResult> {
+  await requireRole("manager", "admin");
   const cv = await readCvFromForm(formData.get("cv"));
   if (typeof cv === "string") return { ok: false, error: cv };
 
