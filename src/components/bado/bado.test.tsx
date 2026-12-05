@@ -24,6 +24,16 @@ describe("Bado", () => {
     expect(image).toHaveAttribute("width", "64");
   });
 
+  it("se charge en différé par défaut", () => {
+    render(<Bado state="repos" alt="Bado" />);
+    expect(screen.getByRole("img", { name: "Bado" })).toHaveAttribute("loading", "lazy");
+  });
+
+  it("se charge immédiatement quand il est l'image principale du haut de page", () => {
+    render(<Bado state="accueil" loading="eager" alt="Bado" />);
+    expect(screen.getByRole("img", { name: "Bado" })).toHaveAttribute("loading", "eager");
+  });
+
   it("est décoratif par défaut", () => {
     const { container } = render(<Bado state="repos" />);
     expect(container.querySelector("img")).toHaveAttribute("alt", "");

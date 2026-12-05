@@ -37,7 +37,7 @@ export function IntroPanel() {
             <ExampleCard key={example.title} {...example} />
           ))}
         </ul>
-        <Bado state="accueil" animated size={140} alt="Bado, la mascotte, te souhaite la bienvenue" />
+        <Bado state="accueil" animated size={140} loading="eager" alt="Bado, la mascotte, te souhaite la bienvenue" />
       </div>
     </section>
   );
