@@ -4,12 +4,12 @@
 ARG NODE_VERSION=26-slim
 
 # ---------- 0. Base : pnpm via corepack ----------
-# Node >= 25 n'embarque plus corepack : on l'installe, puis il fournit
-# la version de pnpm fixée par le champ packageManager de package.json.
+# Node >= 25 n'embarque plus corepack : on l'installe (version figée, la même
+# que la CI), puis il fournit la version de pnpm fixée par packageManager.
 FROM node:${NODE_VERSION} AS base
 WORKDIR /app
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
-RUN npm install -g corepack@latest && corepack enable
+RUN npm install -g corepack@0.37.0 && corepack enable
 
 # ---------- 1. Dépendances ----------
 FROM base AS deps
