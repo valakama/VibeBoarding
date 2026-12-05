@@ -1,0 +1,15 @@
+services:
+  vibeboarding:
+    build: .
+    image: vibeboarding:latest
+    container_name: vibeboarding
+    ports:
+      - "${VIBEBOARDING_PORT:-3000}:3000"
+    env_file:
+      - path: .env
+        required: false
+    # Prioritaire sur env_file : un PORT défini dans .env (pour le dev local)
+    # ne doit pas déplacer le serveur hors du port 3000 publié ci-dessus.
+    environment:
+      PORT: 3000
+    restart: unless-stopped
