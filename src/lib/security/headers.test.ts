@@ -19,4 +19,9 @@ describe("securityHeaders", () => {
   it("bloque les plugins et le détournement de <base>", () => {
     expect(cspDirectives(false)).toEqual(expect.arrayContaining(["object-src 'none'", "base-uri 'self'"]));
   });
+
+  it("interdit le reniflage de type et limite le référent envoyé aux sites tiers", () => {
+    expect(headerValue(false, "X-Content-Type-Options")).toBe("nosniff");
+    expect(headerValue(false, "Referrer-Policy")).toBe("strict-origin-when-cross-origin");
+  });
 });

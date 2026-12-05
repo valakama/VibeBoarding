@@ -11,5 +11,7 @@ export function securityHeaders(_options: { production: boolean }): HttpHeader[]
   return [
     { key: "Content-Security-Policy", value: CSP_DIRECTIVES.join("; ") },
     { key: "X-Frame-Options", value: "DENY" },
+    { key: "X-Content-Type-Options", value: "nosniff" },
+    { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   ];
 }
