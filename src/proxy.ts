@@ -3,10 +3,16 @@
 import { getSessionCookie } from "better-auth/cookies";
 import { NextResponse, type NextRequest } from "next/server";
 
+import { demoAccess } from "@/lib/auth/demo-mode";
 import { isPublicPath } from "@/lib/auth/routing";
 
 export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
+
+  if (pathname === "/demo" || pathname.startsWith("/demo/")) {
+    const decision = demoAccess({ configuredKey: process.env.DEMO_ACCESS_KEY });
+    if (decision === "deny") return new NextResponse(null, { status: 404 });
+  }
 
   // /demo/login?as=<email> ouvre la session : c'est une route (cookies), pas la page.
   if (pathname === "/demo/login" && searchParams.has("as")) {
