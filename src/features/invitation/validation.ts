@@ -82,7 +82,7 @@ export function validateOnboardeeInput(input: CreateOnboardeeInput): ValidationR
       teamId: input.teamId ?? null,
       managerUserId: input.managerUserId ?? null,
       sendInvitation: Boolean(input.sendInvitation),
-      cv: input.cv ?? null,
+      cv: input.cv ? { ...input.cv, mimeType: "application/pdf" } : null,
     },
   };
 }

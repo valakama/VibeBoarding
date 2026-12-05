@@ -61,6 +61,19 @@ describe("validateOnboardeeInput", () => {
     expect(result).toEqual({ ok: false, error: "Le CV doit être un fichier PDF." });
   });
 
+  it("accepte un PDF au type MIME menteur et l'enregistre en application/pdf", () => {
+    const result = validateOnboardeeInput({
+      ...BASE_INPUT,
+      cv: {
+        fileName: "cv.pdf",
+        mimeType: "text/html",
+        data: Buffer.from("%PDF-1.7\n%âãÏÓ"),
+      },
+    });
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.data.cv?.mimeType).toBe("application/pdf");
+  });
+
   it("refuse un CV dépassant 5 Mo", () => {
     const result = validateOnboardeeInput({
       ...BASE_INPUT,
