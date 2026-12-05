@@ -3,12 +3,12 @@ export function ParcoursCard() {
     <section
       id="parcours"
       aria-label="Parcours d'intégration"
-      className="rounded-3xl bg-[#FBDDD4] p-7 text-[#16161D]"
+      className="flex flex-col gap-2 rounded-2xl bg-tint p-7 text-tint-foreground"
     >
-      <p className="m-0 text-xs font-semibold tracking-[0.06em] text-[#7A2E5A] uppercase">
+      <p className="text-xs font-semibold tracking-[0.06em] text-tint-accent uppercase">
         Ton parcours d&apos;intégration
       </p>
-      <p className="mt-2 text-sm text-[#6B4A3E]">Emplacement ParcoursCard (#17)</p>
+      <p className="text-sm text-tint-muted-foreground">Emplacement ParcoursCard (#17)</p>
     </section>
   );
 }

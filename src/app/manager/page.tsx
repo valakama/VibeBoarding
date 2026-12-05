@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/vb/page-header";
 import { CreateOnboardeeButton } from "@/features/invitation/CreateOnboardeeButton";
 import { KpiRow } from "@/features/manager-dashboard/KpiRow";
 import { OnboardeesTable } from "@/features/manager-dashboard/OnboardeesTable";
@@ -12,18 +13,7 @@ export default async function ManagerDashboardPage() {
 
   return (
     <>
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1.5">
-          <h1
-            className="m-0 text-3xl font-bold tracking-[-0.02em] md:text-4xl"
-            style={{ fontFamily: "var(--font-heading, Unbounded, sans-serif)" }}
-          >
-            Tableau de bord
-          </h1>
-          <p className="m-0 text-[#5E5E6B]">Suivi de ton équipe</p>
-        </div>
-        <CreateOnboardeeButton />
-      </header>
+      <PageHeader title="Tableau de bord" subtitle="Suivi de ton équipe" actions={<CreateOnboardeeButton />} />
       <KpiRow />
       <OnboardeesTable />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

@@ -5,7 +5,7 @@ import { requireRole } from "@/lib/auth/session";
 async function ArriveeGate({ children }: { children: ReactNode }) {
   await requireRole("onboardee");
   return (
-    <div className="min-h-screen bg-[var(--background,#F4F4F0)] text-[var(--foreground,#16161D)]">
+    <div className="min-h-screen bg-background text-foreground">
       {children}
     </div>
   );

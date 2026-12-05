@@ -1,26 +1,19 @@
-import { Bado } from "@/components/bado/bado";
+import { EmptyState } from "@/components/vb/empty-state";
+import { PageHeader } from "@/components/vb/page-header";
 
 type ComingSoonProps = {
   title: string;
   description?: string;
 };
 
+/** Page d'attente d'un écran pas encore construit : titre de la page, puis Bado au repos. */
 export function ComingSoon({ title, description }: ComingSoonProps) {
   return (
-    <section className="flex flex-col items-start gap-6">
-      <div className="flex flex-col gap-1.5">
-        <h1 className="m-0 font-heading text-3xl font-bold tracking-[-0.02em] md:text-4xl">
-          {title}
-        </h1>
-        {description ? <p className="m-0 text-muted-foreground">{description}</p> : null}
-      </div>
-      <div className="flex w-full flex-col items-center justify-center gap-4 rounded-3xl border border-border bg-card px-6 py-16 text-center">
-        <Bado state="repos" size={120} />
-        <p className="m-0 text-lg font-semibold text-card-foreground">Bientôt ici</p>
-        <p className="m-0 max-w-md text-sm text-muted-foreground">
-          Cet écran est prêt pour la suite du parcours VibeBoarding.
-        </p>
-      </div>
-    </section>
+    <>
+      <PageHeader title={title} subtitle={description} />
+      <EmptyState title="Bientôt ici" className="rounded-2xl border bg-card py-16">
+        Cet écran est prêt pour la suite du parcours VibeBoarding.
+      </EmptyState>
+    </>
   );
 }

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 import type { Role } from "@/lib/auth/session";
-import { NAV_BY_ROLE, ROLE_BADGE, type NavIconName } from "./nav-config";
+import { NAV_BY_ROLE, ROLE_BADGE, type NavIconName, type NavItem } from "./nav-config";
 import { BrandLogo } from "./BrandLogo";
 
 const ICONS: Record<NavIconName, typeof Home> = {
@@ -30,13 +30,9 @@ const ICONS: Record<NavIconName, typeof Home> = {
   plug: Plug,
 };
 
-function isItemActive(pathname: string, href: string): boolean {
-  if (href.includes("#")) {
-    return false;
-  }
-  if (href === "/accueil" || href === "/manager" || href === "/admin") {
-    return pathname === href;
-  }
+function isItemActive(pathname: string, { href, exact }: NavItem): boolean {
+  if (href.includes("#")) return false;
+  if (exact) return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -63,12 +59,13 @@ export function SidebarNav({ role, onNavigate }: SidebarNavProps) {
       <nav aria-label="Navigation principale" className="flex flex-col gap-1">
         {items.map((item) => {
           const Icon = ICONS[item.icon];
-          const active = isItemActive(pathname, item.href);
+          const active = isItemActive(pathname, item);
           return (
             <Link
               key={item.href}
               href={item.href}
               onClick={onNavigate}
+              aria-current={active ? "page" : undefined}
               className={
                 active
                   ? "flex items-center gap-3 rounded-xl bg-sidebar-accent px-3 py-2.5 font-semibold text-sidebar-accent-foreground no-underline"

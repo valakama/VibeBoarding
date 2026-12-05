@@ -1,11 +1,9 @@
+import { SectionCard } from "@/components/vb/section-card";
+
 export function SatisfactionChart() {
   return (
-    <section
-      aria-label="Satisfaction"
-      className="rounded-3xl border border-[#E4E3DC] bg-white p-6"
-    >
-      <h2 className="m-0 text-lg font-semibold">Satisfaction</h2>
-      <p className="mt-2 text-sm text-[#5E5E6B]">Emplacement SatisfactionChart (#32)</p>
-    </section>
+    <SectionCard title="Satisfaction">
+      <p className="text-sm text-muted-foreground">Emplacement SatisfactionChart (#32)</p>
+    </SectionCard>
   );
 }

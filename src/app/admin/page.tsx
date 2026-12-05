@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/vb/page-header";
 import { ProblemMissionsList } from "@/features/admin-qualite/ProblemMissionsList";
 import { ReferentLoadChart } from "@/features/admin-qualite/ReferentLoadChart";
 import { SatisfactionChart } from "@/features/admin-qualite/SatisfactionChart";
@@ -16,18 +17,11 @@ export default async function AdminGlobalPage() {
 
   return (
     <>
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1.5">
-          <h1
-            className="m-0 text-3xl font-bold tracking-[-0.02em] md:text-4xl"
-            style={{ fontFamily: "var(--font-heading, Unbounded, sans-serif)" }}
-          >
-            Vue globale des onboardings
-          </h1>
-          <p className="m-0 text-[#5E5E6B]">Toutes les équipes de Nébula</p>
-        </div>
-        <RunRemindersButton />
-      </header>
+      <PageHeader
+        title="Vue globale des onboardings"
+        subtitle="Toutes les équipes de Nébula"
+        actions={<RunRemindersButton />}
+      />
       <AdminKpis />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <TeamSupportChart />

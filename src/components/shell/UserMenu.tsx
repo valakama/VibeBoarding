@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import { ChevronsUpDown, LogOut, Palette as PaletteIcon } from "lucide-react";
 
 import {
@@ -16,14 +16,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  DEFAULT_PALETTE,
-  PALETTE_LABELS,
-  PALETTES,
-  readPaletteCookie,
-  setPalette,
-  type Palette,
-} from "@/components/vb/palette";
+import { InitialsAvatar } from "@/components/vb/initials-avatar";
+import { DEFAULT_PALETTE, PALETTE_LABELS, PALETTES, parsePalette, setPalette } from "@/components/vb/palette";
 import type { CurrentUser, Role } from "@/lib/auth/session";
 
 const ROLE_SUBTITLE: Record<Role, string> = {
@@ -32,12 +26,15 @@ const ROLE_SUBTITLE: Record<Role, string> = {
   admin: "Admin · Nébula",
 };
 
-function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/);
-  if (parts.length === 0) return "?";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+// Même source de vérité que PalettePicker (#7) : l'attribut data-palette de <html>, posé avant
+// l'hydratation par PALETTE_SCRIPT. Le serveur rend la palette par défaut, sans désaccord.
+function subscribeToPalette(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-palette"] });
+  return () => observer.disconnect();
 }
+const currentPalette = () => parsePalette(document.documentElement.getAttribute("data-palette"));
+const serverPalette = () => DEFAULT_PALETTE;
 
 type UserMenuProps = {
   user: CurrentUser;
@@ -45,36 +42,27 @@ type UserMenuProps = {
 
 export function UserMenu({ user }: UserMenuProps) {
   const router = useRouter();
-  const [palette, setPaletteState] = useState<Palette>(() =>
-    typeof document === "undefined" ? DEFAULT_PALETTE : readPaletteCookie(),
-  );
-  const initials = getInitials(user.name);
+  const palette = useSyncExternalStore(subscribeToPalette, currentPalette, serverPalette);
 
   function handlePaletteChange(value: string) {
-    const nextPalette = value as Palette;
-    setPaletteState(nextPalette);
-    setPalette(nextPalette);
+    setPalette(parsePalette(value));
     router.refresh();
   }
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="mt-auto flex w-full items-center gap-3 rounded-[14px] bg-card p-3 text-left transition-colors hover:bg-card/80 focus-visible:outline-2 focus-visible:outline-ring">
-        <span className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full bg-background text-sm font-bold text-foreground">
-          {initials}
-        </span>
+        <InitialsAvatar name={user.name} tone="neutral" />
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="truncate font-semibold text-foreground">{user.name}</span>
-          <span className="truncate text-[13px] text-muted-foreground">
-            {ROLE_SUBTITLE[user.role]}
-          </span>
+          <span className="truncate text-[13px] text-muted-foreground">{ROLE_SUBTITLE[user.role]}</span>
         </span>
-        <ChevronsUpDown className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
       </DropdownMenuTrigger>
       <DropdownMenuContent side="top" align="start" className="w-60">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="flex items-center gap-2">
-            <PaletteIcon className="h-3.5 w-3.5" aria-hidden="true" />
+            <PaletteIcon className="size-3.5" aria-hidden="true" />
             Palette de couleurs
           </DropdownMenuLabel>
           <DropdownMenuRadioGroup value={palette} onValueChange={handlePaletteChange}>
@@ -87,7 +75,7 @@ export function UserMenu({ user }: UserMenuProps) {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem render={<Link href="/deconnexion" className="flex items-center gap-2" />}>
-          <LogOut className="h-4 w-4" aria-hidden="true" />
+          <LogOut className="size-4" aria-hidden="true" />
           Se déconnecter
         </DropdownMenuItem>
       </DropdownMenuContent>

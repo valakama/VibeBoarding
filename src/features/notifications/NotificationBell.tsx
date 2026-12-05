@@ -9,7 +9,7 @@ export function NotificationBell() {
       variant="outline"
       size="icon"
       aria-label="Notifications"
-      className="h-11 w-11 rounded-full border-[#D9D8D0] bg-white"
+      className="size-11 rounded-full bg-card"
     >
       <Bell className="h-[18px] w-[18px]" aria-hidden="true" />
     </Button>

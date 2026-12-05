@@ -1,11 +1,9 @@
+import { SectionCard } from "@/components/vb/section-card";
+
 export function MissionStatusChart() {
   return (
-    <section
-      aria-label="Statut des missions"
-      className="rounded-3xl border border-[#E4E3DC] bg-white p-6"
-    >
-      <h2 className="m-0 text-lg font-semibold">Statut des missions</h2>
-      <p className="mt-2 text-sm text-[#5E5E6B]">Emplacement MissionStatusChart (#22)</p>
-    </section>
+    <SectionCard title="Statut des missions">
+      <p className="text-sm text-muted-foreground">Emplacement MissionStatusChart (#22)</p>
+    </SectionCard>
   );
 }

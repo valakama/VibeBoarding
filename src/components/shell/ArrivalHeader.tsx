@@ -1,65 +1,67 @@
 import { Check } from "lucide-react";
 
+import { cn } from "@/lib/utils";
+
 import { BrandLogo } from "./BrandLogo";
 
 export type ArrivalStep = "connexion" | "profil" | "parcours";
 
-const STEPS: { id: ArrivalStep; label: string; number: number }[] = [
-  { id: "connexion", label: "Connexion", number: 1 },
-  { id: "profil", label: "Ton profil", number: 2 },
-  { id: "parcours", label: "Ton parcours", number: 3 },
+type StepState = "done" | "current" | "upcoming";
+
+const STEPS: { id: ArrivalStep; label: string }[] = [
+  { id: "connexion", label: "Connexion" },
+  { id: "profil", label: "Ton profil" },
+  { id: "parcours", label: "Ton parcours" },
 ];
+
+const STEP_CLASSES: Record<StepState, string> = {
+  done: "bg-status-done-bg text-status-done-fg",
+  current: "bg-primary text-primary-foreground",
+  upcoming: "bg-muted text-muted-foreground",
+};
+
+const MARKER_CLASSES: Record<StepState, string> = {
+  done: "",
+  current: "bg-primary-foreground font-extrabold text-primary",
+  upcoming: "border-[1.5px] border-muted-foreground",
+};
+
+function stateOf(index: number, currentIndex: number): StepState {
+  if (index < currentIndex) return "done";
+  return index === currentIndex ? "current" : "upcoming";
+}
 
 type ArrivalHeaderProps = {
   currentStep: ArrivalStep;
 };
 
+/** En-tête du parcours d'arrivée (planche Profil) : logo, étapes, aide. */
 export function ArrivalHeader({ currentStep }: ArrivalHeaderProps) {
-  const currentIndex = STEPS.findIndex((s) => s.id === currentStep);
+  const currentIndex = STEPS.findIndex((step) => step.id === currentStep);
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E3DC] bg-white px-6 py-4 md:px-10">
+    <header className="flex flex-wrap items-center justify-between gap-4 border-b bg-card px-6 py-4 md:px-10">
       <BrandLogo />
       <ol aria-label="Étapes" className="m-0 flex list-none flex-wrap gap-2 p-0 text-sm">
         {STEPS.map((step, index) => {
-          const isDone = index < currentIndex;
-          const isCurrent = index === currentIndex;
-
-          if (isDone) {
-            return (
-              <li
-                key={step.id}
-                className="flex items-center gap-2 rounded-full bg-[#E3F4EA] px-3.5 py-2 font-semibold text-[#1B6B43]"
-              >
-                <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{step.label}</span>
-              </li>
-            );
-          }
-
-          if (isCurrent) {
-            return (
-              <li
-                key={step.id}
-                aria-current="step"
-                className="flex items-center gap-2 rounded-full bg-[var(--primary,#7A2E5A)] px-3.5 py-2 font-semibold text-white"
-              >
-                <span className="grid h-[18px] w-[18px] place-items-center rounded-full bg-white text-[11px] font-extrabold text-[var(--primary,#7A2E5A)]">
-                  {step.number}
-                </span>
-                <span>{step.label}</span>
-              </li>
-            );
-          }
-
+          const state = stateOf(index, currentIndex);
           return (
             <li
               key={step.id}
-              className="flex items-center gap-2 rounded-full bg-[#EFEFEA] px-3.5 py-2 font-semibold text-[#55555F]"
+              data-state={state}
+              aria-current={state === "current" ? "step" : undefined}
+              className={cn("flex items-center gap-2 rounded-full px-3.5 py-2 font-semibold", STEP_CLASSES[state])}
             >
-              <span className="grid h-[18px] w-[18px] place-items-center rounded-full border-[1.5px] border-[#55555F] text-[11px]">
-                {step.number}
-              </span>
+              {state === "done" ? (
+                <Check className="size-3.5" aria-hidden="true" />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className={cn("grid size-[18px] place-items-center rounded-full text-[11px]", MARKER_CLASSES[state])}
+                >
+                  {index + 1}
+                </span>
+              )}
               <span>{step.label}</span>
             </li>
           );
@@ -67,7 +69,7 @@ export function ArrivalHeader({ currentStep }: ArrivalHeaderProps) {
       </ol>
       <a
         href="mailto:support@nebula.example"
-        className="text-sm font-semibold text-[var(--primary,#7A2E5A)] no-underline hover:underline"
+        className="text-sm font-semibold text-link no-underline hover:text-link-hover hover:underline"
       >
         Besoin d&apos;aide ?
       </a>

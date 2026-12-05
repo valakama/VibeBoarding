@@ -1,12 +1,9 @@
+import { KpiTile } from "@/components/vb/kpi-tile";
+
 export function KpiRow() {
   return (
-    <section
-      aria-label="Indicateurs clés"
-      className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
-    >
-      <div className="rounded-[20px] border border-[#E4E3DC] bg-white p-5">
-        <p className="m-0 text-xs font-semibold text-[#5E5E6B]">Emplacement KpiRow (#20)</p>
-      </div>
+    <section aria-label="Indicateurs clés" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <KpiTile label="Emplacement KpiRow (#20)" value="—" />
     </section>
   );
 }
