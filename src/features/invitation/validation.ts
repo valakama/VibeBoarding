@@ -1,4 +1,6 @@
-export const MAX_CV_BYTES = 5 * 1024 * 1024;
+import { hasPdfSignature, MAX_CV_BYTES } from "@/lib/files/pdf";
+
+export { MAX_CV_BYTES };
 
 export type CvUpload = {
   fileName: string;
@@ -36,12 +38,6 @@ export type ValidationResult =
   | { ok: false; error: string };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PDF_SIGNATURE = "%PDF-";
-
-/** Juge le fichier sur ses premiers octets, jamais sur le nom ou le type déclarés. */
-function hasPdfSignature(data: Buffer): boolean {
-  return data.subarray(0, PDF_SIGNATURE.length).toString("latin1") === PDF_SIGNATURE;
-}
 
 function validateCv(cv: CvUpload | null | undefined): string | null {
   if (!cv) return null;
