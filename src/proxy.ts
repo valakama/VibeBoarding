@@ -3,15 +3,29 @@
 import { getSessionCookie } from "better-auth/cookies";
 import { NextResponse, type NextRequest } from "next/server";
 
-import { demoAccess } from "@/lib/auth/demo-mode";
+import { demoAccess, demoAccessCookieValue } from "@/lib/auth/demo-mode";
 import { isPublicPath } from "@/lib/auth/routing";
 
 export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
 
   if (pathname === "/demo" || pathname.startsWith("/demo/")) {
-    const decision = demoAccess({ configuredKey: process.env.DEMO_ACCESS_KEY });
+    const configuredKey = process.env.DEMO_ACCESS_KEY;
+    const decision = demoAccess({ configuredKey, providedKey: searchParams.get("cle") });
     if (decision === "deny") return new NextResponse(null, { status: 404 });
+    if (decision === "grant" && configuredKey) {
+      const clean = request.nextUrl.clone();
+      clean.searchParams.delete("cle");
+      const response = NextResponse.redirect(clean);
+      response.cookies.set("vb_demo_access", demoAccessCookieValue(configuredKey), {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+        maxAge: 12 * 60 * 60,
+      });
+      return response;
+    }
   }
 
   // /demo/login?as=<email> ouvre la session : c'est une route (cookies), pas la page.
