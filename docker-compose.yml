@@ -1,3 +1,8 @@
+# VibeBoarding : app + base + cron des relances.
+# Déploiement (NAS, remise à zéro, mise à jour) : docs/deploiement.md.
+
+x-database-url: &database-url postgres://vibeboarding:${POSTGRES_PASSWORD:-vibeboarding}@db:5432/vibeboarding
+
 services:
   vibeboarding:
     build: .
@@ -9,9 +14,15 @@ services:
       - path: .env
         required: false
     # Prioritaire sur env_file : un PORT défini dans .env (pour le dev local)
-    # ne doit pas déplacer le serveur hors du port 3000 publié ci-dessus.
+    # ne doit pas déplacer le serveur hors du port 3000 publié ci-dessus,
+    # et le DATABASE_URL du .env (localhost, pour `pnpm dev`) ne vaut pas
+    # dans le conteneur, qui joint la base par le réseau interne.
     environment:
       PORT: 3000
+      DATABASE_URL: *database-url
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
 
   db:
@@ -19,10 +30,11 @@ services:
     container_name: vibeboarding-db
     environment:
       POSTGRES_USER: vibeboarding
-      POSTGRES_PASSWORD: vibeboarding
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vibeboarding}
       POSTGRES_DB: vibeboarding
+    # Lié à 127.0.0.1 : utile à `pnpm dev` en local, jamais exposé sur le réseau.
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
@@ -30,6 +42,52 @@ services:
       interval: 2s
       timeout: 5s
       retries: 30
+    restart: unless-stopped
+
+  # Outils de base (drizzle-kit, tsx) : l'image standalone ne les embarque pas.
+  # Jamais lancé par `docker compose up` ; à la main :
+  #   docker compose run --rm migrate sh -c "pnpm db:push && pnpm db:seed"
+  migrate:
+    build:
+      context: .
+      target: builder
+    image: vibeboarding-migrate:latest
+    profiles: [tools]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-c", "pnpm db:push && pnpm db:seed"]
+
+  # Relances quotidiennes (#25) : chaque jour à 9 h, heure de Paris.
+  # Lancement à la main : docker compose exec cron relances
+  cron:
+    image: alpine:3
+    container_name: vibeboarding-cron
+    environment:
+      CRON_SECRET: ${CRON_SECRET:-change-me}
+      # Chaîne POSIX : alpine n'embarque pas tzdata.
+      TZ: CET-1CEST,M3.5.0,M10.5.0/3
+    command:
+      - sh
+      - -c
+      - |
+        cat > /usr/local/bin/relances <<EOF
+        #!/bin/sh
+        echo "\$$(date '+%F %T') relances :"
+        wget -q -O - --header "Authorization: Bearer $$CRON_SECRET" http://vibeboarding:3000/api/cron/reminders 2>&1
+        echo
+        EOF
+        chmod +x /usr/local/bin/relances
+        echo "0 9 * * * relances >> /proc/1/fd/1 2>&1" > /etc/crontabs/root
+        exec crond -f -l 8
+    depends_on:
+      vibeboarding:
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:
