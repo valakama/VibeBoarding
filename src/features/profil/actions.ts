@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { requireRole } from "@/lib/auth/session";
@@ -73,7 +73,7 @@ export async function submitProfile(_state: ProfileActionState, formData: FormDa
     redirect("/en-attente");
   }
   await saveProfile(journey.data.onboardingId, values, origins);
-  revalidatePath("/profil");
+  refresh();
   return { error: null, savedAt: new Date().toISOString() };
 }
 
@@ -92,8 +92,8 @@ export async function uploadCv(_state: ProfileActionState, formData: FormData): 
     data: Buffer.from(await file.arrayBuffer()),
     uploadedByUserId: journey.userId,
   });
-  revalidatePath("/profil");
-  redirect("/profil");
+  refresh();
+  return { error: null, savedAt: null };
 }
 
 /** « Je n'ai pas de CV sous la main » : formulaire vide. */
@@ -101,6 +101,5 @@ export async function startWithoutCv(): Promise<void> {
   const journey = await editableJourney();
   if (!journey) redirect("/en-attente");
   await createEmptyProfile(journey.data.onboardingId);
-  revalidatePath("/profil");
-  redirect("/profil");
+  refresh();
 }
