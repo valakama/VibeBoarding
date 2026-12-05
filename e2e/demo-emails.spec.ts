@@ -24,5 +24,8 @@ test("un e-mail de test apparaît dans la boîte de démo avec son aperçu", asy
 
   const preview = page.frameLocator('iframe[title="Aperçu : E-mail de test VibeBoarding"]');
   await expect(preview.getByRole("heading", { name: "Ceci est un e-mail de test" })).toBeVisible();
-  await expect(preview.getByRole("img", { name: "Bado, la mascotte de VibeBoarding" })).toBeVisible();
+  const logo = preview.getByRole("img", { name: "Bado, la mascotte de VibeBoarding" });
+  await expect(logo).toBeVisible();
+  // Une image cassée reste « visible » : on vérifie qu'elle est vraiment chargée.
+  await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });
