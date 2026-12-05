@@ -1,9 +1,19 @@
+import { Suspense } from "react";
+
 import { SectionCard } from "@/components/vb/section-card";
+
+import { loadAdminQualityData } from "./load-qualite";
+import { ProblemMissionsView } from "./views";
+
+async function ProblemMissionsLoader() {
+  const data = await loadAdminQualityData();
+  return <ProblemMissionsView data={data} />;
+}
 
 export function ProblemMissionsList() {
   return (
-    <SectionCard title="Missions à problème">
-      <p className="text-sm text-muted-foreground">Emplacement ProblemMissionsList (#32)</p>
-    </SectionCard>
+    <Suspense fallback={<SectionCard title="Missions problématiques"><p className="text-sm text-muted-foreground">Chargement…</p></SectionCard>}>
+      <ProblemMissionsLoader />
+    </Suspense>
   );
 }
