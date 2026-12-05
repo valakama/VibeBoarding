@@ -25,9 +25,19 @@ function sameSecret(a: string, b: string): boolean {
   return timingSafeEqual(sha256(a), sha256(b));
 }
 
-export function demoAccess({ configuredKey, providedKey }: DemoAccessInput): DemoAccessDecision {
+/** Valeur du cookie d'accès démo : empreinte SHA-256 (hex) de la clé, jamais la clé en clair. */
+export function demoAccessCookieValue(key: string): string {
+  return sha256(key).toString("hex");
+}
+
+export function demoAccess({
+  configuredKey,
+  providedKey,
+  cookieValue,
+}: DemoAccessInput): DemoAccessDecision {
   if (!configuredKey) return "open";
   if (providedKey && sameSecret(providedKey, configuredKey)) return "grant";
+  if (cookieValue && sameSecret(cookieValue, demoAccessCookieValue(configuredKey))) return "allow";
   return "deny";
 }
 
