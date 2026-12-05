@@ -1,9 +1,11 @@
-import { SectionCard } from "@/components/vb/section-card";
+import { getCurrentUser } from "@/lib/auth/session";
 
-export function AgendaCard() {
-  return (
-    <SectionCard title="Agenda">
-      <p className="text-sm text-muted-foreground">Emplacement AgendaCard (#18)</p>
-    </SectionCard>
-  );
+import { AgendaCardView } from "./AgendaCardView";
+import { getAgendaItemsForUser } from "./queries";
+
+export async function AgendaCard() {
+  const user = await getCurrentUser();
+  const items = user ? await getAgendaItemsForUser(user.id) : [];
+
+  return <AgendaCardView items={items} />;
 }
