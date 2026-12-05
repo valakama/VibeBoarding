@@ -11,7 +11,11 @@ export function proxy(request: NextRequest) {
 
   if (pathname === "/demo" || pathname.startsWith("/demo/")) {
     const configuredKey = process.env.DEMO_ACCESS_KEY;
-    const decision = demoAccess({ configuredKey, providedKey: searchParams.get("cle") });
+    const decision = demoAccess({
+      configuredKey,
+      providedKey: searchParams.get("cle"),
+      cookieValue: request.cookies.get("vb_demo_access")?.value,
+    });
     if (decision === "deny") return new NextResponse(null, { status: 404 });
     if (decision === "grant" && configuredKey) {
       const clean = request.nextUrl.clone();

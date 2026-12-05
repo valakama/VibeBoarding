@@ -46,4 +46,44 @@ describe("proxy : accès à la démo", () => {
     expect(response.status).toBe(404);
     expect(response.cookies.get("vb_demo_access")).toBeUndefined();
   });
+
+  it("cookie valide + ?as= → réécriture vers /demo/login/session", () => {
+    vi.stubEnv("DEMO_ACCESS_KEY", "k");
+    const request = new NextRequest(DEMO_LOGIN_AS);
+    request.cookies.set("vb_demo_access", demoAccessCookieValue("k"));
+
+    const response = proxy(request);
+
+    const rewrite = new URL(response.headers.get("x-middleware-rewrite") ?? "");
+    expect(rewrite.pathname).toBe("/demo/login/session");
+    expect(rewrite.searchParams.get("as")).toBe("jeanne.morel@nebula.example");
+  });
+
+  it("cookie valide → le sélecteur /demo/login s'affiche", () => {
+    vi.stubEnv("DEMO_ACCESS_KEY", "k");
+    const request = new NextRequest("http://localhost/demo/login");
+    request.cookies.set("vb_demo_access", demoAccessCookieValue("k"));
+
+    expect(proxy(request).status).toBe(200);
+  });
+});
+
+describe("proxy : sans DEMO_ACCESS_KEY (non-régression)", () => {
+  it("/demo/login?as= est réécrit comme avant", () => {
+    vi.stubEnv("DEMO_ACCESS_KEY", "");
+
+    const response = proxy(new NextRequest(DEMO_LOGIN_AS));
+
+    const rewrite = new URL(response.headers.get("x-middleware-rewrite") ?? "");
+    expect(rewrite.pathname).toBe("/demo/login/session");
+  });
+
+  it("une page protégée sans session redirige toujours vers /connexion", () => {
+    vi.stubEnv("DEMO_ACCESS_KEY", "");
+
+    const response = proxy(new NextRequest("http://localhost/admin"));
+
+    expect(response.status).toBe(307);
+    expect(new URL(response.headers.get("location") ?? "").pathname).toBe("/connexion");
+  });
 });
