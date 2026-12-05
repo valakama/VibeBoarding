@@ -1,13 +1,17 @@
-import { ComingSoon } from "@/components/shell/ComingSoon";
+import { redirect } from "next/navigation";
+
+import { ParcoursView } from "@/features/missions/ParcoursView";
+import { getParcoursData } from "@/features/missions/queries";
+import { homePathFor } from "@/lib/auth/routing";
 import { requireRole } from "@/lib/auth/session";
 
 export default async function ParcoursPage() {
-  await requireRole("onboardee");
+  const user = await requireRole("onboardee");
+  const data = await getParcoursData(user.id);
 
-  return (
-    <>
-      <ComingSoon title="Mon parcours" />
-      <div id="missions" />
-    </>
-  );
+  if (data.kind === "redirect") {
+    redirect(homePathFor({ role: user.role, onboardingStatus: data.status }));
+  }
+
+  return <ParcoursView vm={data.vm} />;
 }
