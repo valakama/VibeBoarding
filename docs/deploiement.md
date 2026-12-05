@@ -8,7 +8,7 @@ Internet ─▶ Cloudflare ─▶ tunnel (cloudflared, réseau Docker `tunnel`) 
 ```
 
 - **URL publique** : <https://viboarding.arnaud-fievet.fr> (HTTPS assuré par Cloudflare).
-- **Aucun port ouvert sur la box.** L'app n'est publiée que sur `127.0.0.1:3000` du NAS (diagnostic), la base sur `127.0.0.1:5432`.
+- **Aucun port ouvert sur la box.** L'app n'est publiée que sur `127.0.0.1:3000` du NAS (diagnostic) ; la base n'est pas publiée sur le NAS (accès par `docker compose exec db psql`).
 - Les noms internes restent `vibeboarding` (service, conteneurs, image) ; seule l'URL dit « viboarding ».
 
 ## Services (`docker-compose.yml`)
@@ -42,16 +42,18 @@ services:
       - "127.0.0.1:3000:3000"   # diagnostic en SSH ; le trafic public passe par le tunnel
     networks: [default, tunnel] # default : sans lui, l'app ne joint plus `db`
     mem_limit: 512m
+  db:
+    ports: !reset []            # 5432 déjà pris par le Postgres d'UGOS ; inutile sur le NAS
 
 networks:
   tunnel:
     external: true              # réseau du conteneur cloudflared
 ```
 
-Puis construire, créer la base et démarrer :
+Puis construire (`--profile tools` : sinon `migrate` n'est pas construit), créer la base et démarrer :
 
 ```bash
-docker compose build
+docker compose --profile tools build
 docker compose run --rm migrate sh -c "pnpm db:push && pnpm db:seed"
 docker compose up -d --wait
 curl -s http://127.0.0.1:3000/health
@@ -88,7 +90,8 @@ Les secrets sont générés sur le NAS et ne passent ni par le dépôt ni par le
 ```bash
 cd /volume1/docker/vibeboarding
 git pull
-docker compose up -d --build --wait
+docker compose --profile tools build
+docker compose up -d --wait
 docker compose run --rm migrate pnpm db:push   # seulement si le schéma a changé
 ```
 
@@ -122,7 +125,7 @@ Authorization: Bearer $CRON_SECRET
 `docker compose up` fait tourner la même pile qu'en production (sans l'override du NAS) :
 
 ```bash
-docker compose build
+docker compose --profile tools build
 docker compose run --rm migrate sh -c "pnpm db:push && pnpm db:seed"   # base vide uniquement
 docker compose up -d --wait   # http://localhost:3000
 ```
@@ -135,5 +138,13 @@ docker compose up -d --wait   # http://localhost:3000
 |---|---|
 | 502 / 1033 côté Cloudflare | `docker compose ps` ; l'app est-elle sur le réseau `tunnel` ? (`docker network inspect tunnel`) |
 | L'app ne démarre pas, erreur de connexion à la base | l'override liste-t-il `default` dans `networks` ? |
+| `getaddrinfo ENOTFOUND db`, `docker inspect vibeboarding-db` montre `Networks: {}` | port publié de `db` déjà pris (`address already in use`) : `ports: !reset []` pour `db` dans l'override, puis `docker compose down && docker compose up -d` |
+| `drizzle-kit push` échoue sans message | tester la connexion depuis `migrate` (commande ci-dessous) : le vrai message s'affiche |
 | `password authentication failed` | `POSTGRES_PASSWORD` changé après la création du volume : remettre l'ancien, ou `docker compose down -v` (efface la base) |
 | Relances refusées (`401`/`403`) | `CRON_SECRET` différent entre l'app et `cron` : `docker compose up -d` |
+
+Test de connexion à la base depuis `migrate` :
+
+```bash
+docker compose run --rm migrate node -e "require('postgres').default(process.env.DATABASE_URL)\`select 1\`.then(()=>{console.log('connexion OK');process.exit(0)},e=>{console.error(e.message);process.exit(1)})"
+```
