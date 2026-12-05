@@ -3,7 +3,7 @@ import { Resend } from "resend";
 import { outboxStore } from "./outbox-store";
 import { createEmailSender, type EmailMessage, type Mailer, type SendEmailResult } from "./send-email";
 
-export { EmailLayout } from "./email-layout";
+export { badoUrl, EmailButton, EmailLayout, type BadoPose, type EmailLayoutProps } from "./email-layout";
 export { getOutboxEmail, listOutboxEmails } from "./outbox-store";
 export { isReservedAddress, type EmailMessage, type SendEmailResult } from "./send-email";
 
