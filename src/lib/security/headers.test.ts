@@ -15,4 +15,8 @@ describe("securityHeaders", () => {
     expect(cspDirectives(false)).toContain("frame-ancestors 'none'");
     expect(headerValue(false, "X-Frame-Options")).toBe("DENY");
   });
+
+  it("bloque les plugins et le détournement de <base>", () => {
+    expect(cspDirectives(false)).toEqual(expect.arrayContaining(["object-src 'none'", "base-uri 'self'"]));
+  });
 });
