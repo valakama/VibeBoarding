@@ -15,7 +15,7 @@ Internet ─▶ Cloudflare ─▶ tunnel (cloudflared, réseau Docker `tunnel`) 
 
 | Service | Rôle | Démarré par `up` |
 |---|---|---|
-| `vibeboarding` | app Next (image `standalone`), sonde `/health` | oui |
+| `vibeboarding` | app Next (image `standalone`), sonde `/health` (vérifie la base : 503 `db_unreachable` si elle ne répond pas) | oui |
 | `db` | Postgres 17, volume `db-data` | oui |
 | `cron` | appelle `GET /api/cron/reminders` chaque jour à 9 h (heure de Paris) | oui |
 | `migrate` | `drizzle-kit` et `tsx` (étage `builder` du Dockerfile) : schéma et seed | non (profil `tools`) |
@@ -139,6 +139,7 @@ docker compose up -d --wait   # http://localhost:3000
 | Symptôme | Piste |
 |---|---|
 | 502 / 1033 côté Cloudflare | `docker compose ps` ; l'app est-elle sur le réseau `tunnel` ? (`docker network inspect tunnel`) |
+| App `unhealthy`, `/health` en 503 `db_unreachable` | la base ne répond pas : `docker compose ps db`, `docker compose logs db`, puis les lignes ci-dessous |
 | L'app ne démarre pas, erreur de connexion à la base | l'override liste-t-il `default` dans `networks` ? |
 | `getaddrinfo ENOTFOUND db`, `docker inspect vibeboarding-db` montre `Networks: {}` | port publié de `db` déjà pris (`address already in use`) : `ports: !reset []` pour `db` dans l'override, puis `docker compose down && docker compose up -d` |
 | `drizzle-kit push` échoue sans message | tester la connexion depuis `migrate` (commande ci-dessous) : le vrai message s'affiche |
