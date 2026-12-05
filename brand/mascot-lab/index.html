@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mascot Lab — PulseBrain</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="pulse-mascot.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9F7;color:#1C1917;font:14px/20px 'IBM Plex Sans',system-ui,sans-serif}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #1C1917;outline-offset:2px}
+.m{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12px;line-height:16px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 32px 64px;display:flex;flex-direction:column;gap:40px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:16px;border-bottom:1px solid #E7E3DE}
+.logo{display:inline-flex;align-items:baseline;gap:3px;font-weight:600;font-size:18px;letter-spacing:-.02em}
+.logo i{width:6px;height:6px;background:var(--accent-color);display:inline-block}
+h1{font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.01em;margin:0}
+h2{font-size:16px;line-height:24px;font-weight:600;margin:0}
+.lead{color:#44403C;max-width:640px;margin:8px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.ctrl{flex:1 1 300px;max-width:380px;display:flex;flex-direction:column;gap:24px}
+.ctrl h2{font-size:13px;line-height:20px;color:#6F6A64;font-weight:500;margin-bottom:8px}
+.pick{display:flex;flex-direction:column;border-top:1px solid #E7E3DE}
+.pick button{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 12px;border:0;border-bottom:1px solid #E7E3DE;background:transparent;text-align:left;box-shadow:inset 2px 0 0 transparent;transition:background-color .12s cubic-bezier(.2,0,0,1)}
+.pick button:hover{background:#F3F1EE}
+.pick button[aria-pressed=true]{background:#F3F1EE;box-shadow:inset 2px 0 0 var(--accent-color)}
+.pick b{display:block;font-weight:500}
+.pick span{display:block;font-size:13px;color:#6F6A64}
+.seg{display:flex;border:1px solid #D6D1CA;border-radius:4px;padding:2px;gap:2px;background:#fff}
+.seg button{flex:1;min-height:40px;border:0;border-radius:2px;background:transparent;padding:4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:13px;font-weight:500;color:#44403C}
+.seg button .m{color:#6F6A64;font-size:11px}
+.seg button[aria-pressed=true]{background:#1C1917;color:#fff}
+.seg button[aria-pressed=true] .m{color:#D6D1CA}
+.sw{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:4px;border:1px solid #D6D1CA;padding:0;background:#fff;display:grid;place-items:center}
+.sw button i{width:28px;height:28px;border-radius:2px;display:block}
+.sw button[aria-pressed=true]{border-color:#1C1917;box-shadow:inset 0 0 0 1px #1C1917}
+.sw label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1px solid #D6D1CA;border-radius:4px;background:#fff;cursor:pointer}
+.sw input[type=color]{width:24px;height:24px;border:0;padding:0;background:none;cursor:pointer}
+.stagecol{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.stage{background:#fff;border:1px solid #E7E3DE;border-radius:6px;display:flex;flex-direction:column}
+.stage-hd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #E7E3DE;color:#6F6A64}
+.stage-bd{min-height:300px;display:grid;place-items:center;padding:24px}
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #E7E3DE}
+.moods button{border:0;border-right:1px solid #E7E3DE;background:transparent;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;font-size:13px;color:#44403C;box-shadow:inset 0 -2px 0 transparent}
+.moods button:last-child{border-right:0}
+.moods button:hover{background:#FAF9F7}
+.moods button[aria-pressed=true]{color:#1C1917;font-weight:500;box-shadow:inset 0 -2px 0 var(--accent-color)}
+.code{border:1px solid #E7E3DE;border-radius:6px;background:#fff}
+.code-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 8px 8px 12px;border-bottom:1px solid #E7E3DE}
+.tabs{display:flex;gap:4px}
+.tabs button{min-height:32px;padding:0 10px;border:0;border-radius:4px;background:transparent;font-size:13px;color:#44403C}
+.tabs button[aria-pressed=true]{background:#F3F1EE;color:#1C1917;font-weight:500}
+pre{margin:0;padding:12px;max-height:200px;overflow:auto;white-space:pre-wrap;word-break:break-all;color:#44403C;background:#FAF9F7;border-radius:0 0 6px 6px}
+.btn{min-height:32px;padding:0 12px;border-radius:4px;font-weight:500;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn-ink{background:#1C1917;color:#fff;border:0}
+.btn-ink:hover{background:#44403C}
+.btn-sec{background:transparent;border:1px solid #D6D1CA;color:#1C1917}
+.btn-sec:hover{background:#F3F1EE}
+.sec-hd{display:flex;flex-direction:column;gap:4px;padding-bottom:12px;border-bottom:1px solid #1C1917}
+.sec-hd .m{color:#6F6A64}
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.ctx figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.ctx figcaption{display:flex;justify-content:space-between;gap:8px;color:#6F6A64;font-size:13px}
+.scene{position:relative;background:#F3F1EE;border:1px solid #E7E3DE;border-radius:6px;min-height:460px;padding:16px;display:flex;overflow:hidden}
+.drawer{margin-left:auto;width:100%;max-width:360px;background:#fff;border-radius:6px;box-shadow:0 12px 32px -8px rgba(28,25,23,.18),0 0 0 1px rgba(28,25,23,.06);display:flex;flex-direction:column}
+.dr-hd{padding:16px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid #E7E3DE}
+.dr-hd h3{margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#44403C}
+.status i{width:6px;height:6px;border-radius:2px;display:inline-block}
+.ask{padding:16px;display:flex;flex-direction:column;gap:12px}
+.ask-hd{display:flex;gap:12px;align-items:flex-start}
+.bubble{background:#F3F1EE;border-radius:6px;padding:10px 12px;color:#44403C;font-size:13px;line-height:20px;flex:1}
+.bubble .m{display:block;color:#6F6A64;margin-top:4px}
+.field{display:flex;gap:8px}
+.field input{flex:1;min-width:0;height:36px;border:1px solid #D6D1CA;border-radius:4px;padding:0 10px;background:#fff}
+.field input:focus{outline:2px solid #1C1917;outline-offset:1px}
+.sugg{border:0;background:none;padding:4px 0;text-align:left;color:#44403C;font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.sugg:hover{color:#1C1917}
+.ghost-line{height:8px;border-radius:2px;background:#E7E3DE}
+.toast{position:absolute;right:16px;bottom:16px;left:16px;max-width:340px;margin-left:auto;background:#fff;border-radius:6px;box-shadow:0 12px 32px -8px rgba(28,25,23,.18),0 0 0 1px rgba(28,25,23,.06);padding:12px;display:flex;gap:12px;align-items:flex-start;animation:t-in .24s cubic-bezier(.2,0,0,1) both}
+@keyframes t-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gauge{display:flex;gap:2px;margin-top:8px}
+.gauge i{flex:1;height:6px;border-radius:2px;background:#E7E3DE}
+.gauge .d{background:#1C1917}
+.gauge .c{background:var(--accent-color)}
+.x{width:32px;height:32px;border:0;background:transparent;border-radius:4px;display:grid;place-items:center;color:#6F6A64;flex:none;margin:-4px -4px 0 0}
+.x:hover{background:#F3F1EE;color:#1C1917}
+.empty{flex:1;background:#fff;border:1px solid #E7E3DE;border-radius:6px;display:flex;flex-direction:column}
+.empty-hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #E7E3DE}
+.done-row{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 16px;border-bottom:1px solid #E7E3DE;color:#6F6A64;font-size:13px}
+.done-row s{text-decoration:none;flex:1}
+.empty-bd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px 20px}
+.empty-bd p{margin:0;color:#44403C;max-width:300px;font-size:13px}
+.grid{border-top:1px solid #E7E3DE;overflow-x:auto}
+.grid table{border-collapse:collapse;width:100%;min-width:640px}
+.grid th{font-weight:500;font-size:13px;color:#6F6A64;text-align:left;padding:8px 12px;border-bottom:1px solid #E7E3DE}
+.grid td{border-bottom:1px solid #E7E3DE;padding:4px}
+.grid td button{width:100%;min-height:80px;border:0;border-radius:4px;background:transparent;display:grid;place-items:center}
+.grid td button:hover{background:#F3F1EE}
+.grid td button[aria-pressed=true]{background:#F3F1EE;box-shadow:inset 0 0 0 1px #1C1917}
+.foot{color:#6F6A64;border-top:1px solid #E7E3DE;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 24px}
+@media (max-width:640px){.wrap{padding:16px 16px 48px}.ctrl{max-width:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  var P = window.PulseMascot;
+  var ACCENTS = [
+    { hex: '#D63B0A', name: 'Signal' },
+    { hex: '#1F5F5B', name: 'Sauge' },
+    { hex: '#14532D', name: 'Vert forêt' },
+    { hex: '#FF4F00', name: 'Orange international' }
+  ];
+  var MOOD_BTN = { idle: 'Disponible', thinking: 'Recherche', celebrating: 'Validation', empty: 'Pause' };
+  var S = { variant: 'buddy', mood: 'idle', size: 'lg', accent: '#D63B0A', tab: 'component', copied: '', asking: 0, toastKey: 1 };
+  var app = document.getElementById('app');
+  var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var pm = function (v, m, size) { return '<pulse-mascot variant="' + v + '" mood="' + m + '" size="' + size + '"></pulse-mascot>'; };
+  var pressed = function (b) { return ' aria-pressed="' + (b ? 'true' : 'false') + '"'; };
+
+  function snippet() {
+    return '<PulseMascot variant="' + S.variant + '" mood="' + S.mood + '" size="' + S.size + '" />\n\n' +
+      '/* Thème : la couleur d’accent du dessin */\n:root { --accent-color: ' + S.accent + '; }\n\n' +
+      '<!-- Sans framework -->\n<script src="pulse-mascot.js"><\/script>\n' +
+      '<pulse-mascot variant="' + S.variant + '" mood="' + S.mood + '" size="' + S.size + '"></pulse-mascot>';
+  }
+  function svgCode() {
+    return P.svg(S.variant, S.mood, { size: S.size, accent: 'var(--accent-color, ' + S.accent + ')', standalone: true });
+  }
+
+  function render() {
+    var a = P.ART[S.variant];
+    var focusId = document.activeElement && document.activeElement.id;
+    var h = '';
+    h += '<div class="wrap" style="--accent-color:' + S.accent + '">';
+    h += '<header class="top"><span class="logo">pulsebrain<i aria-hidden="true"></i><span style="font-weight:400;color:#6F6A64;letter-spacing:0;margin-left:8px">/ Mascot Lab</span></span>' +
+      '<span class="m" style="color:#6F6A64">Exploration · 5 déc. 2026 · à valider</span></header>';
+    h += '<div><h1>Mascotte : quatre pistes à comparer</h1><p class="lead">Même tête et même trait d’un état à l’autre. Choisissez une piste, un état et une couleur d’accent : la scène, le code et les trois écrans de PulseBrain se mettent à jour. Alma et Noé restent les référents validés tant qu’une piste n’est pas retenue.</p></div>';
+
+    // ---------- Contrôles + scène
+    h += '<section class="row" aria-label="Choix de la mascotte">';
+    h += '<div class="ctrl">';
+    h += '<div><h2>Piste</h2><div class="pick">';
+    P.VARIANTS.forEach(function (v, i) {
+      var x = P.ART[v];
+      h += '<button data-variant="' + v + '"' + pressed(S.variant === v) + '>' + pm(v, S.mood, 'sm') +
+        '<span style="flex:1"><b>' + (i + 1) + '. ' + x.name + '</b><span>' + x.role + '</span></span></button>';
+    });
+    h += '</div></div>';
+    h += '<div><h2>État</h2><div class="seg" role="group" aria-label="État">';
+    P.MOODS.forEach(function (m) { h += '<button data-mood="' + m + '"' + pressed(S.mood === m) + '>' + MOOD_BTN[m] + '<span class="m">' + m + '</span></button>'; });
+    h += '</div></div>';
+    h += '<div><h2>Taille</h2><div class="seg" role="group" aria-label="Taille">';
+    ['sm', 'md', 'lg'].forEach(function (s) { h += '<button data-size="' + s + '"' + pressed(S.size === s) + '>' + s + '<span class="m">' + P.SIZES[s] + ' px</span></button>'; });
+    h += '</div></div>';
+    h += '<div><h2>Couleur d’accent <span class="m" style="margin-left:6px">--accent-color</span></h2><div class="sw">';
+    ACCENTS.forEach(function (c) { h += '<button data-accent="' + c.hex + '"' + pressed(S.accent.toUpperCase() === c.hex) + ' aria-label="' + c.name + ' ' + c.hex + '" title="' + c.name + '"><i style="background:' + c.hex + '"></i></button>'; });
+    h += '<label><input id="picker" type="color" value="' + S.accent + '" aria-label="Couleur personnalisée"><span class="m">' + S.accent.toUpperCase() + '</span></label>';
+    h += '</div></div>';
+    h += '</div>';
+
+    h += '<div class="stagecol">';
+    h += '<div class="stage"><div class="stage-hd m"><span>' + S.variant + ' · ' + S.mood + ' · ' + S.size + ' · ' + P.SIZES[S.size] + ' px</span><span>' + P.MOOD_LABELS[S.mood] + '</span></div>';
+    h += '<div class="stage-bd">' + pm(S.variant, S.mood, S.size) + '</div>';
+    h += '<div class="moods" role="group" aria-label="Les 4 états">';
+    P.MOODS.forEach(function (m) { h += '<button data-mood="' + m + '"' + pressed(S.mood === m) + '>' + pm(S.variant, m, 'sm') + '<span>' + MOOD_BTN[m] + '</span></button>'; });
+    h += '</div></div>';
+    h += '<div class="code"><div class="code-hd"><div class="tabs" role="group" aria-label="Format du code">' +
+      '<button data-tab="component"' + pressed(S.tab === 'component') + '>Composant</button>' +
+      '<button data-tab="svg"' + pressed(S.tab === 'svg') + '>SVG</button></div>' +
+      '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="m" role="status" style="color:#17803D">' + esc(S.copied) + '</span>' +
+      '<button class="btn btn-sec" data-copy="component">Copier le composant</button>' +
+      '<button class="btn btn-ink" data-copy="svg">Copier le SVG</button></div></div>' +
+      '<pre class="m" tabindex="0" aria-label="Code">' + esc(S.tab === 'svg' ? svgCode() : snippet()) + '</pre></div>';
+    h += '</div></section>';
+
+    // ---------- Mise en situation
+    h += '<section style="display:flex;flex-direction:column;gap:16px" aria-label="Mise en situation">';
+    h += '<div class="sec-hd"><h2>Dans PulseBrain · Lucas Martin</h2><span class="m">Développeur Fullstack · Agence de Lille · Jour 2 · Niveau 2 · 210 XP</span></div>';
+    h += '<div class="ctx">';
+
+    // 1. Tiroir de quête
+    var askMood = S.asking === 1 || S.mood === 'thinking' ? 'thinking' : 'idle';
+    var bubble = S.asking === 1
+      ? 'Je cherche dans Notion, Drive et Slack.<span class="m">1 248 documents · Sécurité, RH, Onboarding</span>'
+      : S.asking === 2
+        ? 'La signature ouvre votre accès au dépôt GitLab, en général sous 1 h. Sans signature, l’accès reste bloqué.<span class="m">Charte sécurité v3 · p. 2 · mise à jour le 12 nov.</span>'
+        : 'Une question sur cette quête ? Je cherche la réponse dans la documentation de l’agence.<span class="m">Synchronisé il y a 4 min</span>';
+    h += '<figure><figcaption><span>1. Demander au Company Brain</span><span class="m">tiroir de quête</span></figcaption><div class="scene">' +
+      '<div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:8px 16px 0 0" aria-hidden="true"><div class="ghost-line" style="width:60%"></div><div class="ghost-line" style="width:85%"></div><div class="ghost-line" style="width:72%"></div></div>' +
+      '<div class="drawer" style="position:absolute;top:16px;right:16px;bottom:16px;left:16px;margin-left:auto">' +
+      '<div class="dr-hd"><span class="m" style="color:#6F6A64">Quête essentielle · Jour 2 · 15 min</span><h3>Signer la charte sécurité</h3>' +
+      '<span class="status"><i style="background:' + S.accent + '"></i>En cours</span>' +
+      '<p style="margin:4px 0 0;color:#44403C;font-size:13px">Lisez la charte informatique de l’agence de Lille, puis signez-la dans Yousign. Elle conditionne votre accès au dépôt de code.</p></div>' +
+      '<div class="ask"><h4 style="margin:0;font-size:13px;font-weight:600">Demander au Company Brain</h4>' +
+      '<div class="ask-hd">' + pm(S.variant, askMood, 'sm') + '<div class="bubble" aria-live="polite">' + bubble + '</div></div>' +
+      '<form class="field" data-ask><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Votre question</label><input id="q" placeholder="Posez votre question" value="' + (S.asking ? 'Que se passe-t-il si je ne signe pas aujourd’hui ?' : '') + '"><button class="btn btn-ink" style="min-height:36px" type="submit"' + (S.asking === 1 ? ' disabled' : '') + '>Demander</button></form>' +
+      (S.asking ? '<button class="sugg" data-reset>Poser une autre question</button>' : '<button class="sugg" data-askq>Que se passe-t-il si je ne signe pas aujourd’hui ?</button>') +
+      '</div></div></div></figure>';
+
+    // 2. Toast
+    h += '<figure><figcaption><span>2. Passage de niveau</span><span class="m">toast · 6 s</span></figcaption><div class="scene" style="flex-direction:column;gap:10px">' +
+      '<div style="display:flex;flex-direction:column;gap:10px;padding:8px" aria-hidden="true"><div class="ghost-line" style="width:40%;height:12px;background:#D6D1CA"></div><div class="ghost-line" style="width:90%"></div><div class="ghost-line" style="width:80%"></div><div class="ghost-line" style="width:86%"></div><div class="ghost-line" style="width:50%"></div></div>' +
+      '<button class="btn btn-sec" data-replay style="align-self:flex-start;margin:8px;background:#fff">Rejouer le toast</button>' +
+      (S.toastKey ? '<div class="toast" role="status" data-k="' + S.toastKey + '">' + pm(S.variant, 'celebrating', 'sm') +
+        '<div style="flex:1;min-width:0"><div style="font-weight:600">Niveau 3 atteint</div><div class="m" style="color:#6F6A64;margin-top:2px">Onboarding à 55% · 6/11</div>' +
+        '<div class="gauge" aria-hidden="true">' + Array.apply(null, Array(11)).map(function (_, i) { return '<i class="' + (i < 6 ? 'd' : i === 6 ? 'c' : '') + '"></i>'; }).join('') + '</div>' +
+        '<a href="#" style="display:inline-block;margin-top:10px;font-size:13px;color:#1C1917">Voir le parcours</a></div>' +
+        '<button class="x" data-close aria-label="Fermer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' : '') +
+      '</div></figure>';
+
+    // 3. État vide
+    var done = ['Configurer votre poste et le VPN', 'Café avec l’équipe Produit', 'Lire le guide des revues de code', 'Installer l’environnement local', 'Signer la charte sécurité'];
+    h += '<figure><figcaption><span>3. État vide</span><span class="m">liste du jour</span></figcaption><div class="scene"><div class="empty">' +
+      '<div class="empty-hd"><h3 style="margin:0;font-size:14px;font-weight:600">Quêtes du jour</h3><span class="m" style="color:#6F6A64">5/5 · Jour 2</span></div>' +
+      done.slice(3).map(function (t) { return '<div class="done-row"><span class="status" style="color:#6F6A64"><i style="background:#17803D"></i></span><s>' + t + '</s><span class="m">Terminé</span></div>'; }).join('') +
+      '<div class="empty-bd">' + pm(S.variant, 'empty', 'md') +
+      '<h3 style="margin:8px 0 0;font-size:16px;line-height:24px;font-weight:600">Toutes les quêtes du Jour 2 sont terminées</h3>' +
+      '<p>Prenez un café. Demain, point d’étape avec Sarah Lefebvre à 10 h, puis votre première revue de code.</p>' +
+      '<span class="m" style="color:#6F6A64">Jour 3 · 4 quêtes · 2 h 30</span>' +
+      '<button class="btn btn-sec" style="margin-top:8px;min-height:40px">Voir le Jour 3</button></div>' +
+      '</div></div></figure>';
+    h += '</div></section>';
+
+    // ---------- Toutes les combinaisons
+    h += '<section style="display:flex;flex-direction:column;gap:0" aria-label="Toutes les combinaisons">';
+    h += '<div class="sec-hd" style="border-bottom:0"><h2>Comparer les 16 combinaisons</h2><span class="m">4 pistes × 4 états · cliquez pour charger dans la scène</span></div>';
+    h += '<div class="grid"><table><thead><tr><th scope="col">Piste</th>' + P.MOODS.map(function (m) { return '<th scope="col">' + MOOD_BTN[m] + ' <span class="m">' + m + '</span></th>'; }).join('') + '</tr></thead><tbody>';
+    P.VARIANTS.forEach(function (v) {
+      h += '<tr><th scope="row" style="font-weight:500;color:#1C1917">' + P.ART[v].name + '</th>';
+      P.MOODS.forEach(function (m) { h += '<td><button data-combo="' + v + '|' + m + '"' + pressed(S.variant === v && S.mood === m) + ' aria-label="' + P.ART[v].name + ', ' + MOOD_BTN[m] + '">' + pm(v, m, 72) + '</button></td>'; });
+      h += '</tr>';
+    });
+    h += '</tbody></table></div></section>';
+
+    h += '<footer class="foot m"><span>viewBox 160 × 160</span><span>Trait encre #1C1917 · 1,75 px non proportionnel</span><span>1 détail en var(--accent-color)</span><span>Animations coupées si prefers-reduced-motion</span></footer>';
+    h += '</div>';
+    app.innerHTML = h;
+    if (focusId && document.getElementById(focusId)) document.getElementById(focusId).focus();
+  }
+
+  function set(p) { for (var k in p) S[k] = p[k]; render(); }
+
+  function copy(text, label) {
+    var done = function () { set({ copied: label + ' copié' }); setTimeout(function () { if (S.copied) set({ copied: '' }); }, 2400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    else fallback();
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) { set({ copied: 'Sélectionnez le code ci-dessous' }); }
+      document.body.removeChild(t);
+    }
+  }
+
+  var askTimer;
+  function ask() { clearTimeout(askTimer); set({ asking: 1 }); askTimer = setTimeout(function () { set({ asking: 2 }); }, 1800); }
+
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('button,a'); if (!b) return;
+    var d = b.dataset;
+    if (b.tagName === 'A') { e.preventDefault(); return; }
+    if (d.variant) set({ variant: d.variant });
+    else if (d.mood) set({ mood: d.mood });
+    else if (d.size) set({ size: d.size });
+    else if (d.accent) set({ accent: d.accent });
+    else if (d.tab) set({ tab: d.tab });
+    else if (d.combo) { var c = d.combo.split('|'); set({ variant: c[0], mood: c[1] }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (d.copy) copy(d.copy === 'svg' ? svgCode() : snippet(), d.copy === 'svg' ? 'SVG' : 'Composant');
+    else if ('askq' in d) ask();
+    else if ('reset' in d) { clearTimeout(askTimer); set({ asking: 0 }); }
+    else if ('close' in d) set({ toastKey: 0 });
+    else if ('replay' in d) { set({ toastKey: 0 }); requestAnimationFrame(function () { set({ toastKey: Date.now() }); }); }
+  });
+  app.addEventListener('submit', function (e) { e.preventDefault(); ask(); });
+  // Pendant le glissé du sélecteur : mise à jour de la variable CSS seule (le sélecteur reste ouvert)
+  app.addEventListener('input', function (e) {
+    if (e.target.id !== 'picker') return;
+    S.accent = e.target.value;
+    app.querySelector('.wrap').style.setProperty('--accent-color', S.accent);
+    e.target.nextElementSibling.textContent = S.accent.toUpperCase();
+  });
+  app.addEventListener('change', function (e) { if (e.target.id === 'picker') render(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

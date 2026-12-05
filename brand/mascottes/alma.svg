@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Alma, référente PulseBrain">
+  <defs><clipPath id="alma-c"><circle cx="100" cy="100" r="100"/></clipPath></defs>
+  <g clip-path="url(#alma-c)">
+    <rect width="200" height="200" fill="#FDE7D7"/>
+    <path d="M52 100 C50 55 75 36 100 36 C125 36 150 55 148 100 L148 126 C148 134 140 136 136 130 L64 130 C60 136 52 134 52 126 Z" fill="#3B2416"/>
+    <path d="M28 200 C28 152 60 136 100 136 C140 136 172 152 172 200 Z" fill="#D63B0A"/>
+    <path d="M84 138 Q100 152 116 138" fill="none" stroke="#A8300A" stroke-width="3" stroke-linecap="round"/>
+    <rect x="88" y="112" width="24" height="30" rx="10" fill="#D9A07B"/>
+    <ellipse cx="100" cy="92" rx="34" ry="40" fill="#E8B48F"/>
+    <path d="M66 82 C70 56 90 49 106 51 C123 53 135 64 136 84 C124 74 108 69 92 71 C81 72 72 76 66 82 Z" fill="#3B2416"/>
+    <circle cx="66" cy="129" r="3.5" fill="#F2B544"/>
+    <circle cx="134" cy="129" r="3.5" fill="#F2B544"/>
+    <path d="M80 86 Q87 82 94 86 M106 86 Q113 82 120 86" fill="none" stroke="#3B2416" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="87" cy="96" r="3.5" fill="#1C1917"/>
+    <circle cx="113" cy="96" r="3.5" fill="#1C1917"/>
+    <ellipse cx="80" cy="108" rx="6" ry="4" fill="#F0A584"/>
+    <ellipse cx="120" cy="108" rx="6" ry="4" fill="#F0A584"/>
+    <path d="M100 98 Q103 105 99 107" fill="none" stroke="#C98B62" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M90 115 Q100 123 110 115" fill="none" stroke="#1C1917" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

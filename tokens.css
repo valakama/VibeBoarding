@@ -1,0 +1,96 @@
+/* PulseBrain — design tokens
+ * Source de vérité des valeurs visuelles. Décrites et justifiées dans DESIGN.md.
+ * Toute valeur hors de ce fichier est une exception à justifier.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  /* ---------- Couleur : neutres « pierre » (gris légèrement chauds) ---------- */
+  --pb-ink:        #1C1917; /* encre : texte principal, segments terminés — 16.6:1 sur --pb-surface-1 */
+  --pb-ink-2:      #44403C; /* texte secondaire fort, texte dans les bulles — 9.8:1 */
+  --pb-ink-3:      #6F6A64; /* métadonnées — 5.1:1 sur surface-1, 4.75:1 sur surface-2. PAS sur abricot (4.49) */
+  --pb-ink-4:      #8F8A84; /* désactivé, décor uniquement — jamais pour du texte informatif */
+  --pb-line:       #E7E3DE; /* filets 1px */
+  --pb-line-strong:#D6D1CA; /* bordures de champs, contrôles */
+  --pb-surface-2:  #F3F1EE; /* pierre : survol, barre latérale */
+  --pb-surface-1:  #FAF9F7; /* pierre clair : fond d'application */
+  --pb-surface-0:  #FFFFFF; /* contenu flottant (tiroir, menus, champs) */
+
+  /* ---------- Couleur : accent d'action « Signal » ---------- */
+  --pb-signal:       #D63B0A; /* action principale, état en cours — 4.7:1 avec texte blanc. Texte signal : seulement sur blanc */
+  --pb-signal-hover: #B5340A;
+
+  /* ---------- Couleur : chaleur ---------- */
+  --pb-abricot:      #FDE7D7; /* accueil, bulles d'Alma, fond de mascotte. Texte : --pb-ink ou --pb-ink-2 */
+  --pb-abricot-ink:  #9A3412; /* texte/initiales sur abricot — 6.1:1 */
+  --pb-sauge:        #1F5F5B; /* second accent : humain, référents, jalons atteints — 7.0:1 sur surface-1, 7.4:1 avec texte blanc */
+  --pb-sauge-tint:   #DCE8E3; /* bulles de Noé, fond de mascotte */
+  --pb-corail:       #FBDDD4; /* corail clair : fond du menu latéral. Texte --pb-ink / --pb-ink-2, métadonnées #5E5953 (5.4:1) */
+  --pb-corail-2:     #F7CBBE; /* élément actif ou survol sur corail */
+  --pb-corail-line:  #F3C4B6; /* filets sur corail */
+  --pb-soleil:       #F2B544; /* réussite : point de jalon, détail décoratif. Jamais comme texte ni seul porteur de sens */
+
+  /* ---------- Couleur : statuts (points de 6px + libellé, jamais seuls) ---------- */
+  --pb-ok:      #17803D; /* terminé */
+  --pb-warn:    #A15C07; /* en retard, à surveiller */
+  --pb-error:   #B42318; /* erreur bloquante — toujours avec icône et texte */
+  --pb-idle:    #8F8A84; /* à venir */
+
+  /* ---------- Typographie ---------- */
+  --pb-font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --pb-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Échelle (taille / interligne) */
+  --pb-text-xs:   12px; --pb-lh-xs:   16px; /* métadonnées mono */
+  --pb-text-sm:   13px; --pb-lh-sm:   20px; /* libellés, listes denses */
+  --pb-text-base: 14px; --pb-lh-base: 20px; /* texte courant d'interface */
+  --pb-text-md:   16px; --pb-lh-md:   24px; /* titres de section */
+  --pb-text-lg:   20px; --pb-lh-lg:   28px; /* titre de panneau */
+  --pb-text-xl:   28px; --pb-lh-xl:   34px; /* titre de page — un seul par écran */
+
+  --pb-weight-regular: 400;
+  --pb-weight-medium:  500;
+  --pb-weight-semi:    600; /* maximum : pas de 700 */
+
+  --pb-tracking-tight: -0.01em; /* titres >= 20px uniquement */
+
+  /* ---------- Espacement (base 4px) ---------- */
+  --pb-space-1: 4px;
+  --pb-space-2: 8px;
+  --pb-space-3: 12px;
+  --pb-space-4: 16px;
+  --pb-space-5: 24px;
+  --pb-space-6: 32px;
+  --pb-space-7: 48px;
+
+  /* ---------- Formes ---------- */
+  --pb-radius-xs: 2px; /* points de statut carrés, segments de jauge */
+  --pb-radius-sm: 4px; /* boutons, champs, puces */
+  --pb-radius-md: 6px; /* panneaux, menus, tiroir — maximum autorisé */
+  --pb-radius-full: 999px; /* avatars uniquement */
+
+  --pb-border: 1px solid var(--pb-line);
+
+  /* Une seule ombre, réservée aux éléments qui flottent au-dessus du contenu */
+  --pb-shadow-overlay: 0 12px 32px -8px rgba(28, 25, 23, 0.18), 0 0 0 1px rgba(28, 25, 23, 0.06);
+
+  /* ---------- Mouvement ---------- */
+  --pb-ease: cubic-bezier(0.2, 0, 0, 1);
+  --pb-dur-fast: 120ms; /* survol, focus */
+  --pb-dur-base: 180ms; /* ouverture de menu, changement d'état */
+  --pb-dur-slow: 240ms; /* tiroir, panneau */
+
+  /* ---------- Mise en page ---------- */
+  --pb-sidebar-w: 232px;
+  --pb-content-max: 1120px;
+  --pb-row-h: 44px; /* hauteur d'une ligne de liste = cible tactile */
+  --pb-focus: 0 0 0 2px var(--pb-surface-0), 0 0 0 4px var(--pb-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --pb-dur-fast: 0ms; --pb-dur-base: 0ms; --pb-dur-slow: 0ms; }
+}
+
+/* Utilitaire indispensable : chiffres alignés en colonnes */
+.pb-num { font-family: var(--pb-font-mono); font-variant-numeric: tabular-nums; }
