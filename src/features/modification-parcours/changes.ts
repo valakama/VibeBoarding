@@ -82,33 +82,44 @@ function shortDate(isoDate: string): string {
 
 export type ChangeSummary = { count: number; text: string };
 
-/** Résumé lisible des changements, envoyé à l'onboardé (« 2 missions ajoutées, 1 échéance décalée au 14 déc. »). */
-export function summarizeChanges(before: Draft, after: Draft): ChangeSummary {
+type ChangeCounts = { added: number; removed: number; moved: number; edited: number; rescheduled: string[] };
+
+function countChanges(before: Draft, after: Draft): ChangeCounts {
   const old = locate(before);
   const now = locate(after);
   const remainingIds = new Set(now.keys());
-
-  const added = [...now.keys()].filter((id) => !old.has(id)).length;
-  const removed = [...old.keys()].filter((id) => !now.has(id)).length;
-  let moved = 0;
-  let edited = 0;
-  const rescheduled: string[] = [];
-
+  const counts: ChangeCounts = {
+    added: [...now.keys()].filter((id) => !old.has(id)).length,
+    removed: [...old.keys()].filter((id) => !now.has(id)).length,
+    moved: 0,
+    edited: 0,
+    rescheduled: [],
+  };
   for (const [id, current] of now) {
     const previous = old.get(id);
     if (!previous) continue;
-    if (previous.stageId !== current.stageId) moved += 1;
-    const dueChanged = previous.mission.dueDate !== current.mission.dueDate;
-    if (dueChanged && current.mission.dueDate) rescheduled.push(current.mission.dueDate);
-    if (isEdited(previous.mission, current.mission, remainingIds) || (dueChanged && !current.mission.dueDate)) edited += 1;
+    if (previous.stageId !== current.stageId) counts.moved += 1;
+    const newDue = current.mission.dueDate;
+    const dueChanged = previous.mission.dueDate !== newDue;
+    if (dueChanged && newDue) counts.rescheduled.push(newDue);
+    if (isEdited(previous.mission, current.mission, remainingIds) || (dueChanged && !newDue)) counts.edited += 1;
   }
+  return counts;
+}
 
+function rescheduledText(dates: string[]): string | null {
+  if (dates.length === 0) return null;
+  return dates.length === 1 ? `1 échéance décalée au ${shortDate(dates[0])}` : `${dates.length} échéances décalées`;
+}
+
+/** Résumé lisible des changements, envoyé à l'onboardé (« 2 missions ajoutées, 1 échéance décalée au 14 déc. »). */
+export function summarizeChanges(before: Draft, after: Draft): ChangeSummary {
+  const { added, removed, moved, edited, rescheduled } = countChanges(before, after);
   const parts = [
     added && plural(added, "mission ajoutée", "missions ajoutées"),
     removed && plural(removed, "mission supprimée", "missions supprimées"),
     moved && plural(moved, "mission reportée à une autre étape", "missions reportées à une autre étape"),
-    rescheduled.length === 1 && `1 échéance décalée au ${shortDate(rescheduled[0])}`,
-    rescheduled.length > 1 && `${rescheduled.length} échéances décalées`,
+    rescheduledText(rescheduled),
     edited && plural(edited, "mission modifiée", "missions modifiées"),
   ].filter((part): part is string => Boolean(part));
 
