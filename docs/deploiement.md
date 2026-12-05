@@ -71,11 +71,13 @@ Côté Cloudflare Zero Trust, le tunnel existant porte le public hostname `viboa
 | `CRON_SECRET` | `openssl rand -base64 32` (lu par l'app **et** le service `cron`) |
 | `POSTGRES_PASSWORD` | `openssl rand -hex 24` ; à fixer **avant** le premier `up` (Postgres ne le lit qu'à la création du volume) |
 | `DEMO_MODE` | `true` (sélecteur de personas pour le jury) |
-| `DEMO_ACCESS_KEY` | si #71 est fusionné : clé exigée par `/demo/login` |
+| `DEMO_ACCESS_KEY` | facultative (#71) : si définie, `/demo/login` exige `?cle=<valeur>` une première fois ; vide = sélecteur ouvert à tous |
 | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | clé Claude (#38) |
 | `GENERATION_USE_FALLBACK` | `true` seulement sans clé Claude : parcours de repli sans IA |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Resend (#39) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | client OAuth Google (#40) |
+| `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET` | vides tant que le SSO Microsoft (#34) n'est pas fait |
+| `VIBEBOARDING_PORT` | inutile sur le NAS : l'override publie `127.0.0.1:3000` |
 | `DATABASE_URL`, `PORT` | inutiles sur le NAS : imposés par le compose |
 
 Les secrets sont générés sur le NAS et ne passent ni par le dépôt ni par le chat.
