@@ -18,13 +18,13 @@ test("un e-mail de test apparaît dans la boîte de démo avec son aperçu", asy
   await page.getByRole("button", { name: "Envoyer un e-mail de test" }).click();
 
   const row = page.getByRole("list", { name: "E-mails" }).locator('a[aria-current="true"]');
-  await expect(row).toContainText("E-mail de test VibeBoarding");
+  await expect(row).toContainText("E-mail de test Viboarding");
   await expect(row).toContainText("test@nebula.example");
   await expect(row).toContainText("Non envoyé (domaine réservé)");
 
-  const preview = page.frameLocator('iframe[title="Aperçu : E-mail de test VibeBoarding"]');
+  const preview = page.frameLocator('iframe[title="Aperçu : E-mail de test Viboarding"]');
   await expect(preview.getByRole("heading", { name: "Ceci est un e-mail de test" })).toBeVisible();
-  const logo = preview.getByRole("img", { name: "Bado, la mascotte de VibeBoarding" });
+  const logo = preview.getByRole("img", { name: "Bado, la mascotte de Viboarding" });
   await expect(logo).toBeVisible();
   // Une image cassée reste « visible » : on vérifie qu'elle est vraiment chargée.
   await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

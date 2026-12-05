@@ -1,4 +1,4 @@
-# VibeBoarding
+# Viboarding
 
 Plateforme d'onboarding personnalisée pour accompagner les nouveaux arrivants dans l'entreprise.
 

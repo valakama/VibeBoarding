@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { LegalShell } from "@/features/landing/legal-shell";
 
 export const metadata: Metadata = {
-  title: "Politique de confidentialité — VibeBoarding",
+  title: "Politique de confidentialité — Viboarding",
   description:
-    "Informations sur la collecte, le traitement et la protection des données personnelles sur VibeBoarding.",
+    "Informations sur la collecte, le traitement et la protection des données personnelles sur Viboarding.",
 };
 
 const COLLECTED_DATA = [
@@ -42,7 +42,7 @@ export default function ConfidentialitePage() {
           1. Données collectées
         </h2>
         <p className="text-[16px] leading-[26px] text-[#57524C]">
-          Dans le cadre de l&apos;utilisation de VibeBoarding, nous traitons uniquement
+          Dans le cadre de l&apos;utilisation de Viboarding, nous traitons uniquement
           les informations nécessaires à la création et au suivi des parcours
           d&apos;intégration :
         </p>
@@ -73,12 +73,12 @@ export default function ConfidentialitePage() {
           Conformément au Règlement Général sur la Protection des Données (RGPD), vous
           disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement et de
           limitation du traitement de vos données personnelles. Pour exercer ces droits,
-          contactez l&apos;équipe VibeBoarding à l&apos;adresse{" "}
+          contactez l&apos;équipe Viboarding à l&apos;adresse{" "}
           <a
-            href="mailto:privacy@vibeboarding.fr"
+            href="mailto:privacy@viboarding.fr"
             className="text-[#EC5638] hover:underline font-medium"
           >
-            privacy@vibeboarding.fr
+            privacy@viboarding.fr
           </a>
           .
         </p>

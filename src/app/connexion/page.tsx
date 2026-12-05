@@ -4,7 +4,7 @@ import { IntroPanel } from "./intro-panel";
 import { InviteBanner } from "./invite-banner";
 import { SsoButtons } from "./sso-buttons";
 
-export const metadata = { title: "Connexion · VibeBoarding" };
+export const metadata = { title: "Connexion · Viboarding" };
 
 /** Planche « Connexion SSO » (docs/maquette/Connexion.dc.html). Page publique. */
 export default function ConnexionPage({

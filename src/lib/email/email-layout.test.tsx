@@ -5,7 +5,7 @@ import { badoUrl, EmailButton, EmailLayout } from "./email-layout";
 
 describe("EmailLayout", () => {
   it("affiche le titre, le contenu, le logo Bado en URL absolue et le pied de page", async () => {
-    vi.stubEnv("APP_URL", "https://vibeboarding.example/");
+    vi.stubEnv("APP_URL", "https://viboarding.example/");
 
     const html = await render(
       <EmailLayout preview="Ton parcours t'attend" heading="Bienvenue Camille">
@@ -16,8 +16,8 @@ describe("EmailLayout", () => {
     expect(html).toContain("Bienvenue Camille");
     expect(html).toContain("Claire Petit a créé ton compte.");
     expect(html).toContain("Ton parcours t&#x27;attend");
-    expect(html).toContain('src="https://vibeboarding.example/bado/email/bado-logo.png"');
-    expect(html).toContain("VibeBoarding pour Nébula");
+    expect(html).toContain('src="https://viboarding.example/bado/email/bado-logo.png"');
+    expect(html).toContain("Viboarding pour Nébula");
   });
 
   it.each(["accueil", "bravo", "encouragement"] as const)("affiche l'illustration de Bado demandée (%s)", async (pose) => {

@@ -12,7 +12,7 @@ export function ComingSoon({ title, description }: ComingSoonProps) {
     <>
       <PageHeader title={title} subtitle={description} />
       <EmptyState title="Bientôt ici" className="rounded-2xl border bg-card py-16">
-        Cet écran est prêt pour la suite du parcours VibeBoarding.
+        Cet écran est prêt pour la suite du parcours Viboarding.
       </EmptyState>
     </>
   );

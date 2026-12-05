@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system VibeBoarding (ticket #7).
+ * Design system Viboarding (ticket #7).
  * Les couleurs ne vivent QUE dans les variables ci-dessous : `:root` porte la palette
  * « corail et prune », `[data-palette="lilas"]` et `[data-palette="pierre"]` redéfinissent
  * les mêmes variables. Le cookie `vb-palette` choisit la palette (src/components/vb/palette.ts).

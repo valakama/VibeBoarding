@@ -58,7 +58,7 @@ SCENES = []
 SCENES.append((3.6, f'''<div style="flex:1;display:flex;align-items:center;justify-content:center;gap:56px">
 {box(bado("accueil", "s-accueil"), 380, 380)}
 <div style="display:flex;flex-direction:column;gap:14px">
-<span style="font-size:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:{MUTED}">VibeBoarding · Mascotte</span>
+<span style="font-size:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:{MUTED}">Viboarding · Mascotte</span>
 <h1 style="margin:0;{FONT};font-size:120px;line-height:.95;color:{INK};letter-spacing:-.02em">Voici Bado</h1>
 <p style="margin:0;font-size:26px;line-height:1.35;color:{INK};max-width:520px">Le badge du premier jour, devenu le guide de chaque nouvel arrivant.</p>
 </div></div>'''))
@@ -90,7 +90,7 @@ SCENES.append((6.0, title("Dans l’app", "Animations d’interface")
 SCENES.append((4.6, title("Site et com", "Logo et landing page")
                + f'''<div style="flex:1;display:grid;grid-template-columns:2fr 1fr;gap:18px">
 <div class="tile" style="justify-content:center;flex-direction:row;gap:10px"><div class="drop" style="width:190px;height:190px">{bado("accueil", "", shadow=False)}</div>
-<span class="word" style="{FONT};font-size:76px;color:{INK};letter-spacing:-.02em">VibeBoarding</span></div>
+<span class="word" style="{FONT};font-size:76px;color:{INK};letter-spacing:-.02em">Viboarding</span></div>
 <div class="tile" style="justify-content:center">{box(B.lanyard(), 260, 300)}<span class="label">Suspendu à son cordon</span></div></div>'''))
 
 # 5. Nouvel arrivant + stickers

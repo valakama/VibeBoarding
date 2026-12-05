@@ -15,7 +15,7 @@ export async function sendTestEmail(formData: FormData) {
   const to = String(formData.get("to") ?? "").trim() || DEFAULT_TEST_RECIPIENT;
   const { id } = await sendEmail({
     to,
-    subject: "E-mail de test VibeBoarding",
+    subject: "E-mail de test Viboarding",
     react: <TestEmail appUrl={process.env.APP_URL ?? "http://localhost:3000"} />,
     kind: "test",
   });

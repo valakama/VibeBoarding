@@ -130,7 +130,7 @@ app = (tile(B.bado("accueil", pupil_attr='data-follow'), "Suivi du curseur", "Su
        + tile(B.bado("accueil", gauge=True), "Jauge", "La fente se remplit")
        + tile(peek, "Coucou", "Signale un tutoriel"))
 site = (f'<figure class="tile wide"><div class="art logo"><div class="drop">{B.bado("accueil", shadow=False)}</div>'
-        f'<span class="word">VibeBoarding</span></div><figcaption><strong>Logo</strong><span>Intro vidéo, écran de lancement</span></figcaption></figure>'
+        f'<span class="word">Viboarding</span></div><figcaption><strong>Logo</strong><span>Intro vidéo, écran de lancement</span></figcaption></figure>'
         + tile(B.lanyard(), "Cordon", "Hero de landing page")
         + f'<figure class="tile wide"><div class="art crowd">{B.crowd()}</div><figcaption><strong>Le nouvel arrivant</strong><span>Com, réseaux</span></figcaption></figure>'
         + "".join(tile(B.bado(s, f"s-{s}", sticker=True, shadow=False), t, "Sticker Slack / Teams")
@@ -163,7 +163,7 @@ figcaption{{display:flex;flex-direction:column;gap:2px}} figcaption span{{color:
 </head>
 <body>
 <main>
-<header><p style="margin:0;color:{MUTED};font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px">VibeBoarding · Mascotte</p>
+<header><p style="margin:0;color:{MUTED};font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px">Viboarding · Mascotte</p>
 <h1>Bado bouge</h1><p style="font-size:18px;max-width:760px">Page générée par <code>src/build.py</code>. Les animations viennent de <code>bado.css</code>, le dessin de <code>src/bado.py</code>.</p></header>
 <section><h2>Les états</h2><div class="grid">{states}</div></section>
 <section><h2>Dans l’app</h2><div class="grid">{app}</div></section>

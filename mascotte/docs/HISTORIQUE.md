@@ -29,3 +29,7 @@ Comment on est arrivé à Bado, pour éviter de refaire les mêmes allers-retour
 
 - Le nom « Bado » est une proposition : facile à changer (titre des docs, phrases d'exemple, `aria-label` dans `src/bado.py`).
 - La jauge dans la fente touche à la signature du personnage : à valider en usage réel.
+
+## 5 décembre 2026 : VibeBoarding devient Viboarding
+
+L'app est renommée **Viboarding** (#77). Bado garde son nom et son dessin ; seuls changent les `aria-label`, les libellés de la démo et de la vidéo (`src/bado.py`, `src/build.py`, `src/video/scenes.py`), puis les SVG et `animations/demo.html` régénérés. Les mentions de « VibeBoarding » plus haut dans ce document sont gardées telles quelles : elles racontent l'historique.

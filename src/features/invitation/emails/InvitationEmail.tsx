@@ -40,7 +40,7 @@ export function InvitationEmail({
       bado="accueil"
     >
       <Text style={{ margin: "0 0 18px", fontSize: 15, lineHeight: 1.6 }}>
-        {managerIntro} a créé ton compte VibeBoarding. Tu y trouveras ton parcours
+        {managerIntro} a créé ton compte Viboarding. Tu y trouveras ton parcours
         d&apos;intégration, tes premières missions et les personnes à qui t&apos;adresser.
       </Text>
 

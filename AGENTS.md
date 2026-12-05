@@ -16,9 +16,21 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-# VibeBoarding : guide de l'équipe et des agents
+# Viboarding : guide de l'équipe et des agents
 
 Application d'onboarding (hackathon, rendu **dimanche 6 décembre à 15 h**). Le fonctionnel est décrit dans `README.md`, et les écrans dans la maquette locale `docs/maquette/` (12 planches `*.dc.html` + `canvas.json`).
+
+## Nom de l'app
+
+L'app s'appelle **Viboarding** (anciennement VibeBoarding, renommée par #77) : « Viboarding » dans le texte et les titres, « viboarding » en minuscules dans le logo.
+
+L'ancien nom reste **volontairement** là où l'utilisateur ne le voit pas. **Ne pas les renommer** : ça casserait la base locale et le `.env` de chacun.
+
+- Nom du dépôt GitHub et du dossier.
+- `package.json`.
+- `docker-compose.yml`, identifiants et nom de la base Postgres, `DATABASE_URL` et `VIBEBOARDING_PORT` (dont `src/db/index.ts`, `src/db/seed/seed.test.ts` et l'URL de base des specs e2e).
+- Messages du harness (`scripts/harness/**`).
+- Maquettes `docs/maquette/`.
 
 ## Stack et commandes
 

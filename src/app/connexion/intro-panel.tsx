@@ -20,7 +20,7 @@ export function IntroPanel() {
         <span className="grid size-[34px] place-items-center rounded-[10px] bg-primary">
           <span className="size-3.5 rounded-full bg-primary-foreground" />
         </span>
-        <span className="font-heading text-[19px] font-bold tracking-[-0.01em]">vibeboarding</span>
+        <span className="font-heading text-[19px] font-bold tracking-[-0.01em]">viboarding</span>
       </div>
       <div className="flex max-w-[520px] flex-col gap-[18px]">
         <p className="font-heading text-4xl leading-[1.1] font-bold tracking-[-0.03em] sm:text-[46px]">

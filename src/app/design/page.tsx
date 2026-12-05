@@ -6,7 +6,7 @@ import { requireRole } from "@/lib/auth/session";
 
 import { FoundationSections, PeopleSections, StatusSections } from "./sections";
 
-export const metadata = { title: "Design system · VibeBoarding" };
+export const metadata = { title: "Design system · Viboarding" };
 
 // Page de référence pour toute l'équipe. La session se lit derrière <Suspense> (cacheComponents).
 export default function DesignPage() {

@@ -17,7 +17,7 @@ function LegalHeader() {
         >
           <BadoLogoIcon className="w-7 h-7 shrink-0" />
           <span className="text-[17px] leading-[24px] tracking-[-0.3px] font-semibold text-[#141414]">
-            VibeBoarding
+            Viboarding
           </span>
         </Link>
         <Link
@@ -45,7 +45,7 @@ function LegalFooter({ activePage }: { activePage: "confidentialite" | "mentions
         >
           <BadoLogoIcon className="w-5 h-5 shrink-0" />
           <span className="text-[14px] leading-[20px] font-semibold text-[#141414]">
-            VibeBoarding
+            Viboarding
           </span>
         </Link>
         <div className="flex flex-wrap items-center gap-6">
@@ -70,7 +70,7 @@ function LegalFooter({ activePage }: { activePage: "confidentialite" | "mentions
             Mentions légales
           </Link>
           <span className="text-[13px] leading-[20px] text-[#7A746B]">
-            © 2026 VibeBoarding
+            © 2026 Viboarding
           </span>
         </div>
       </div>

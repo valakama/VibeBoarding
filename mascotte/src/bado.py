@@ -1,5 +1,5 @@
 """
-Bado — mascotte de VibeBoarding. Source unique de vérité du dessin.
+Bado — mascotte de Viboarding. Source unique de vérité du dessin.
 
 Toutes les images (SVG, PNG, SVG animés, page de démo, vidéo) sont générées
 à partir de ce fichier par `build.py`. Pour modifier Bado, modifier ICI puis
@@ -128,7 +128,7 @@ DOTS = f'<g class="dots" fill="{CORAL}"><circle cx="150" cy="30" r="4"/><circle 
 
 
 def bado(state="accueil", cls="", slot=WHITE, sticker=False, gauge=False, pupil_attr="", shadow=True,
-         label="Bado, mascotte de VibeBoarding", style="", viewbox="0 0 200 200", size=None):
+         label="Bado, mascotte de Viboarding", style="", viewbox="0 0 200 200", size=None):
     """SVG complet de Bado dans un état. `cls` = classes CSS d'animation (ex. "s-bravo")."""
     extra = RAYS if state == "bravo" else DOTS if state == "reflexion" else ""
     sh = f'<ellipse class="shadow" cx="100" cy="186" rx="46" ry="5" fill="{INK}" opacity=".08"/>' if shadow else ""
@@ -169,14 +169,14 @@ def icon(state="accueil", background=None, viewbox=ICON_VIEWBOX, size=None):
     """Favicon : Bado entier, statique, sans ombre, fente percée. `background` = fond plein (icône iOS)."""
     dims = f'width="{size}" height="{size}"' if size else 'width="100%" height="100%"'
     bg = f'<rect x="-100" y="-100" width="400" height="400" fill="{background}"/>' if background else ""
-    return (f'<svg viewBox="{viewbox}" {dims} role="img" aria-label="VibeBoarding" xmlns="http://www.w3.org/2000/svg">{bg}'
+    return (f'<svg viewBox="{viewbox}" {dims} role="img" aria-label="Viboarding" xmlns="http://www.w3.org/2000/svg">{bg}'
             f'<path d="{BODY_PATH} {SLOT_HOLE}" fill="{CORAL}" fill-rule="evenodd"/>{face(state)}</svg>')
 
 
 def logo(fill=CORAL, size=None):
     """Logo d'interface : silhouette sans visage, fente percée. Bado n'est jamais un avatar permanent."""
     dims = f'width="{size * 104 / 146:.0f}" height="{size}"' if size else 'width="100%" height="100%"'
-    return (f'<svg viewBox="{TIGHT_VIEWBOX}" {dims} role="img" aria-label="VibeBoarding" xmlns="http://www.w3.org/2000/svg">'
+    return (f'<svg viewBox="{TIGHT_VIEWBOX}" {dims} role="img" aria-label="Viboarding" xmlns="http://www.w3.org/2000/svg">'
             f'<path d="{BODY_PATH} {SLOT_HOLE}" fill="{fill}" fill-rule="evenodd"/></svg>')
 
 
