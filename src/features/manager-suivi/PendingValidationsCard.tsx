@@ -1,9 +1,16 @@
 import { SectionCard } from "@/components/vb/section-card";
+import { requireRole } from "@/lib/auth/session";
+import { toIsoDate } from "@/lib/domain";
 
-export function PendingValidationsCard() {
+import { loadManagerSuivi } from "./load-suivi";
+import { PendingValidationsList } from "./PendingValidationsList";
+
+export async function PendingValidationsCard() {
+  const user = await requireRole("manager");
+  const { pending } = await loadManagerSuivi(user.id, toIsoDate(new Date()));
   return (
-    <SectionCard title="Livrables à valider">
-      <p className="text-sm text-muted-foreground">Emplacement PendingValidationsCard (#21)</p>
+    <SectionCard id="livrables" title="Livrables à valider">
+      <PendingValidationsList items={pending} />
     </SectionCard>
   );
 }
