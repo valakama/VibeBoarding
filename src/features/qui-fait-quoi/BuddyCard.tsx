@@ -1,9 +1,13 @@
-import { SectionCard } from "@/components/vb/section-card";
+import { getCurrentUser } from "@/lib/auth/session";
 
-export function BuddyCard() {
-  return (
-    <SectionCard title="Ton buddy">
-      <p className="text-sm text-muted-foreground">Emplacement BuddyCard (#18)</p>
-    </SectionCard>
-  );
+import { BuddyCardView } from "./BuddyCardView";
+import { getBuddyDataForUser } from "./queries";
+
+export async function BuddyCard() {
+  const user = await getCurrentUser();
+  const data = user
+    ? await getBuddyDataForUser(user.id)
+    : { buddy: null, currentStageLabel: null, referents: [] };
+
+  return <BuddyCardView data={data} />;
 }

@@ -1,9 +1,8 @@
-import { SectionCard } from "@/components/vb/section-card";
+import { WikiTutorielCardView } from "./WikiTutorielCardView";
+import { getWikiReferencePages } from "./queries";
 
-export function WikiTutorielCard() {
-  return (
-    <SectionCard title="Wiki interne">
-      <p className="text-sm text-muted-foreground">Emplacement WikiTutorielCard (#18)</p>
-    </SectionCard>
-  );
+export async function WikiTutorielCard() {
+  const referencePages = await getWikiReferencePages();
+
+  return <WikiTutorielCardView referencePages={referencePages} />;
 }
