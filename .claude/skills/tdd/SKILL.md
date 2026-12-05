@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: "Boucle TDD rouge → vert → refactor du projet. Liste de tests tirée des critères d'acceptation et de la section Tests du ticket, un test à la fois, sortie rouge montrée avant tout code, code minimal, refactor Clean Code, commit sur vert. Dit quoi tester où (Vitest unitaire, Testing Library, Playwright). Déclencheurs : « fais-le en TDD », « écris le test d'abord », « on part des tests », « ajoute les tests », « teste ce composant », « comment je teste ça ? »."
+description: "Boucle TDD rouge → vert → refactor du projet. Liste de tests tirée des critères d'acceptation et de la section Tests du ticket, boucle en Vitest uniquement (un test ou un petit lot, sortie rouge montrée avant tout code), code minimal, refactor Clean Code, commit sur vert, puis un seul parcours Playwright par écran écrit à la fin. Dit quoi tester où (Vitest unitaire, Testing Library, Playwright). Déclencheurs : « fais-le en TDD », « écris le test d'abord », « on part des tests », « ajoute les tests », « teste ce composant », « comment je teste ça ? »."
 argument-hint: "[numéro du ticket ou fichier]"
 ---
 
@@ -16,6 +16,7 @@ gh issue view <n> --comments
 
 - Pars des « ## Critères d'acceptation » et de la section « ## Tests » (aussi affichées par take-ticket.mjs).
 - Un critère = au moins un test. Pour chaque test : nom, fichier, type (unitaire, composant, e2e).
+- e2e : **un seul parcours nominal par écran**. Cas limites et erreurs d'un écran (validation, import en erreur, liste vide…) : extrais la logique dans une fonction pure ou un composant, teste-la en Vitest.
 - Ordre : cas nominal simple, puis cas limites, puis erreurs.
 - Montre la liste à l'utilisateur avant de commencer. Coche au fur et à mesure.
 
@@ -25,23 +26,22 @@ gh issue view <n> --comments
 |---|---|---|
 | Logique pure `src/lib/domain/` | `*.test.ts` à côté du code | Vitest, couverture ≥ 90 % (85 % branches) |
 | Composant, emplacement `src/features/<fonctionnalité>/` | `*.test.tsx` à côté du code | Vitest + Testing Library (jsdom) |
-| Parcours d'écran, page, Server Component async | `e2e/` | Playwright |
+| Parcours nominal d'un écran (un seul par écran) | `e2e/` | Playwright, écrit à la fin (étape 8) |
 | Script du harness | `scripts/**/*.test.mjs` | Vitest (projet harness, node) |
 
-- Vitest ne teste pas les Server Components async : passe par Playwright. Sors leur logique dans une fonction pure (dans un fichier que ton ticket possède) et teste-la en unitaire.
+- Vitest ne teste pas les Server Components async : sors leur logique dans une fonction pure (dans un fichier que ton ticket possède) et teste-la en unitaire. Le rendu de la page est couvert par le parcours e2e de l'étape 8.
 - Testing Library : requêtes par rôle et texte visible (`getByRole`, `getByText`), interactions avec `@testing-library/user-event`. jest-dom est chargé par `src/test/setup.ts`.
-- Playwright : chaque fichier commence par `loginAs(...)` (`e2e/helpers/login.ts`). S'il modifie des données : `resetDb()` dans `beforeAll`.
 - Noms de tests en français, qui décrivent le comportement : `it("refuse une date de fin avant la date de début")`.
 
 ## 3. Rouge
 
-Écris UN seul test. Lance-le et MONTRE la sortie rouge avant d'écrire le code :
+La boucle rouge → vert → refactor se fait **en Vitest uniquement**, jamais en Playwright.
+
+Écris UN test, ou un petit lot (5 au plus) de cas d'une même fonction. Lance le fichier et MONTRE la sortie rouge avant d'écrire le code, en ne gardant que les échecs :
 
 ```bash
-pnpm exec vitest run <fichier>
+pnpm exec vitest run <fichier> --reporter=dot
 ```
-
-En e2e : `pnpm test:e2e`.
 
 - Il doit échouer pour la bonne raison : assertion fausse ou fonction absente. Pas une faute de frappe, pas un import cassé.
 - Il passe déjà : il ne prouve rien. Revois-le.
@@ -49,8 +49,8 @@ En e2e : `pnpm test:e2e`.
 ## 4. Vert
 
 - Écris le code minimal qui fait passer CE test. Rien que le test ne demande pas.
-- Relance le même fichier, montre la sortie verte.
-- Lance `pnpm test` : rien d'autre n'a cassé.
+- Relance le même fichier, montre la sortie verte (une ligne suffit).
+- Lance `pnpm test --reporter=dot` : rien d'autre n'a cassé. Ne lis que les échecs.
 
 ## 5. Refactor
 
@@ -77,11 +77,24 @@ git commit -m "Ajoute le calcul des retards"
 ## 7. Fin de liste
 
 ```bash
-pnpm exec vitest run --coverage
+pnpm exec vitest run --coverage --reporter=dot
 ```
 
 - Seuils bloquants sur `src/lib/domain/**` : 90 % lignes, fonctions, instructions ; 85 % branches.
 - Ligne non couverte = code qu'aucun critère ne demande. Supprime-la. Si un critère la demande vraiment, réécris-la en TDD (rouge d'abord).
+
+## 8. Parcours e2e (ticket avec un écran)
+
+Une fois, à la fin, sans cycle rouge/vert : **un seul test Playwright, le parcours nominal de l'écran**.
+
+- Chaque fichier commence par `loginAs(...)` (`e2e/helpers/login.ts`). S'il modifie des données : `resetDb()` dans `beforeAll`.
+- Garde un `pnpm dev` lancé à côté (réutilisé par Playwright, pas de démarrage à froid) et lance **seulement ton fichier** :
+
+```bash
+pnpm test:e2e e2e/<fichier>.spec.ts --reporter=line
+```
+
+- Jamais `pnpm test:e2e` sans fichier pendant le développement : la suite complète est une vérification périodique (voir `AGENTS.md`, « Définition de fini »).
 
 ## Interdits
 

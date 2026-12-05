@@ -25,8 +25,8 @@ Tu relis les tests d'un diff du projet VibeBoarding (Next.js 16.5, React 19, Vit
 2. **Le test protège** : casse le code en pensée (condition inversée, cas retiré, valeur limite). Un test échoue-t-il ? Sinon, il ne protège rien.
 3. **Assertions** : chaque test a un `expect` qui peut échouer. Pas de test vide, pas de `expect(true)`, pas de `toBeDefined()` seul, pas de snapshot géant.
 4. **Couverture honnête** : pas de `// v8 ignore`, pas d'exclusion ajoutée à la config Vitest, pas de test qui appelle le code sans rien vérifier.
-5. **Bon niveau** : logique pure de `src/lib/domain/` en unitaire ; composants avec Testing Library (`getByRole`, `getByText`, user-event), sans détail d'implémentation ; Server Components async en Playwright, pas en Vitest.
-6. **e2e** : chaque fichier de `e2e/` commence par `loginAs(...)` ; s'il modifie des données, `resetDb()` en `beforeAll`. Une attente sur l'écran, pas une pause fixe.
+5. **Bon niveau** : logique pure de `src/lib/domain/` en unitaire ; composants avec Testing Library (`getByRole`, `getByText`, user-event), sans détail d'implémentation ; logique des Server Components async extraite en fonction pure testée en Vitest. Ne réclame pas d'e2e pour un cas limite ou une erreur déjà couverts en Vitest.
+6. **e2e** : un seul parcours nominal par écran (plusieurs scénarios pour un même écran : Suggestion, à descendre en Vitest). Chaque fichier de `e2e/` commence par `loginAs(...)` ; s'il modifie des données, `resetDb()` en `beforeAll`. Une attente sur l'écran, pas une pause fixe.
 7. **Noms** : en français, ils décrivent le comportement (« refuse une date passée »), pas « test 1 » ni « works ».
 8. **Stabilité** : pas de dépendance à l'ordre des tests, à l'heure réelle ni au hasard non maîtrisé.
 

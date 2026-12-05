@@ -1,18 +1,18 @@
 # Tests
 
-TDD obligatoire : la section « Tests » du ticket est ta liste. Pour chaque ligne : test rouge → code minimal vert → refactor.
+TDD obligatoire, **en Vitest** : la section « Tests » du ticket est ta liste. Pour chaque ligne : test rouge → code minimal vert → refactor. Playwright ne sert pas à la boucle TDD : un seul parcours nominal par écran, écrit à la fin.
 
 ## La pyramide
 
 ```
-          ▲   Playwright (e2e/)                 parcours complets, Server Components async, rôles
+          ▲   Playwright (e2e/)                 un parcours nominal par écran
          ▲▲▲  Testing Library (*.test.tsx)       composants : rendu, interactions
       ▲▲▲▲▲▲  Vitest unitaire (src/lib/domain)   règles métier pures : la majorité des tests
 ```
 
 - **Domaine** (`src/lib/domain/**`) : fonctions pures, testées en unitaire. Rapides, nombreux, sans mock.
 - **Composants** : Testing Library, rendu et interactions vus par l'utilisateur (`getByRole`, `getByLabelText`).
-- **Playwright** : un parcours par rôle et les Server Components async, que Testing Library ne sait pas rendre.
+- **Playwright** : un seul parcours nominal par écran (il couvre aussi le rendu des Server Components async). Cas limites et erreurs : extrais la logique dans une fonction pure et teste-la en Vitest.
 - **Harness** (`scripts/**/*.test.mjs`) : tests Node des scripts du harness.
 
 Vitest a trois projets : `app` (node, `src/**/*.test.ts`), `ui` (jsdom, `*.test.tsx` et `src/hooks`, setup `src/test/setup.ts` avec jest-dom) et `harness` (node, `scripts/**/*.test.mjs`).
@@ -20,15 +20,18 @@ Vitest a trois projets : `app` (node, `src/**/*.test.ts`), `ui` (jsdom, `*.test.
 ## Commandes
 
 ```sh
-pnpm exec vitest run <fichier de test>   # un fichier, pendant le TDD
-pnpm test                                # tous les tests Vitest
-pnpm exec vitest run --coverage          # avec la couverture
-pnpm test:e2e                            # Playwright
-pnpm lint && pnpm typecheck && pnpm test:coverage # avant la PR (= pnpm verify)
+pnpm exec vitest run <fichier de test> --reporter=dot   # un fichier, pendant le TDD
+pnpm test --reporter=dot                                # tous les tests Vitest
+pnpm exec vitest run --coverage                         # avec la couverture
+pnpm test:e2e e2e/<fichier>.spec.ts --reporter=line     # ton spec Playwright, avec `pnpm dev` déjà lancé
+pnpm lint && pnpm typecheck && pnpm test:coverage       # avant la PR (= pnpm verify)
+pnpm build && pnpm test:e2e                             # vérification périodique (voir AGENTS.md), pas à chaque PR
 ```
 
 ## Tests e2e
 
+- Un seul parcours nominal par écran, écrit à la fin du ticket.
+- Pendant le dev : seulement ton fichier, avec un `pnpm dev` déjà lancé (Playwright le réutilise, pas de démarrage à froid). La suite complète est une vérification périodique.
 - Chaque fichier commence par `loginAs(...)` (`e2e/helpers/login.ts`).
 - Il modifie des données : `resetDb()` en `beforeAll`.
 - Sélecteurs par rôle et par texte visible, jamais par classe CSS.
@@ -42,7 +45,7 @@ Mesurée (v8) sur tout `src`. Seuils bloquants (hook pre-push et `pnpm verify`) 
 | `src/lib/domain/**` | 90 % | 90 % | 90 % | 85 % |
 | `scripts/harness/lib/**` | 90 % | 90 % | 90 % | 85 % |
 
-Pourquoi seulement là : c'est de la logique pure, testable en millisecondes, et une erreur s'y propage partout (retards, relances, tableaux de bord, prise de tickets). Ailleurs, écrans et Server Components sont couverts par Playwright : un seuil global pousserait à écrire des tests creux sous la pression du gel.
+Pourquoi seulement là : c'est de la logique pure, testable en millisecondes, et une erreur s'y propage partout (retards, relances, tableaux de bord, prise de tickets). Ailleurs, écrans et Server Components sont couverts par leur parcours Playwright : un seuil global pousserait à écrire des tests creux sous la pression du gel.
 Les seuils ne baissent jamais pour faire passer une PR.
 
 ## Anti-patterns interdits

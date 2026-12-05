@@ -31,7 +31,7 @@ pnpm db:up             # lance Postgres (service `db` de docker-compose)
 pnpm db:reset          # vide la base, `drizzle-kit push`, puis seed
 pnpm dev               # http://localhost:3000
 pnpm test              # Vitest (fichiers src/**/*.test.ts)
-pnpm test:e2e          # Playwright (dossier e2e/, lance `pnpm dev`)
+pnpm test:e2e          # Playwright, suite complète (vérification périodique) ; pendant le dev : pnpm test:e2e e2e/<fichier>.spec.ts
 pnpm lint && pnpm typecheck && pnpm build
 ```
 
@@ -98,7 +98,9 @@ Autres managers : Marc Leroy (Sales), Karim Haddad (Ops), Élodie Garnier (Data)
 
 ## Définition de fini
 
-- `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm test` et `pnpm test:e2e` passent (la CI vérifie lint, types, tests, build).
+- `pnpm lint`, `pnpm typecheck` et `pnpm test` passent (la CI vérifie aussi le build).
+- Ticket avec un écran : **son** spec Playwright passe (`pnpm test:e2e e2e/<fichier>.spec.ts`). Pas la suite complète.
+- **Vérification périodique** (une seule personne, une fois par demi-journée et juste avant le gel de dimanche 13 h, sur `main` à jour) : `pnpm build && pnpm test:e2e`. Un échec : ticket correctif pour l'auteur du spec cassé.
 - **Captures d'écran dans la PR** pour tout écran ajouté ou modifié.
 - **Aucun fichier hors de la liste du ticket** (`git diff --stat origin/main`).
 - PR relisible en moins de 30 min.
@@ -113,7 +115,8 @@ Autres managers : Marc Leroy (Sales), Karim Haddad (Ops), Élodie Garnier (Data)
 ## Tests
 
 - Unitaires (Vitest) : fichiers `*.test.ts` à côté du code, alias `@/` disponible.
-- E2E (Playwright) : dans `e2e/`. **Chaque fichier commence par `loginAs(page, PERSONAS.xxx)`** (`e2e/helpers/login.ts`). **S'il modifie des données, il appelle `resetDb()` en `beforeAll`** (`e2e/helpers/db.ts`).
+- TDD en Vitest uniquement (unitaire et Testing Library) ; jamais de cycle rouge/vert en Playwright.
+- E2E (Playwright) : dans `e2e/`, **un seul parcours nominal par écran**, écrit à la fin. Cas limites et erreurs : en Vitest, via une fonction pure. Pendant le dev, lance seulement ton fichier, avec un `pnpm dev` déjà lancé. **Chaque fichier commence par `loginAs(page, PERSONAS.xxx)`** (`e2e/helpers/login.ts`). **S'il modifie des données, il appelle `resetDb()` en `beforeAll`** (`e2e/helpers/db.ts`).
 
 ## Harness qualité : à lire par tous les agents
 
