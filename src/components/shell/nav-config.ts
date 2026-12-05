@@ -47,18 +47,10 @@ export const ROLE_BADGE: Record<Role, { label: string; className: string } | nul
   onboardee: null,
   manager: {
     label: "Manager",
-    className: "bg-white text-[#16161D]",
+    className: "bg-white text-foreground",
   },
   admin: {
     label: "Admin",
-    className: "bg-[var(--primary,#7A2E5A)] text-white",
+    className: "bg-primary text-primary-foreground",
   },
 };
-
-export const PALETTES = [
-  { id: "corail-prune", label: "Corail et prune" },
-  { id: "lilas-aubergine", label: "Lilas et aubergine" },
-  { id: "pierre-signal", label: "Pierre et signal" },
-] as const;
-
-export type PaletteId = (typeof PALETTES)[number]["id"];

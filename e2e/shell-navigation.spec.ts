@@ -133,8 +133,9 @@ test.describe("Navigation par rôle", () => {
     await page.getByRole("button", { name: /Michel Durand/i }).click();
     await page.getByRole("menuitemradio", { name: "Lilas et aubergine" }).click();
 
+    await expect(page.locator("html")).toHaveAttribute("data-palette", "lilas");
     const cookies = await context.cookies();
     const paletteCookie = cookies.find((c) => c.name === "vb-palette");
-    expect(paletteCookie?.value).toBe("lilas-aubergine");
+    expect(paletteCookie?.value).toBe("lilas");
   });
 });

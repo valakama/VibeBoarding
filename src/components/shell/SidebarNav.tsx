@@ -71,8 +71,8 @@ export function SidebarNav({ role, onNavigate }: SidebarNavProps) {
               onClick={onNavigate}
               className={
                 active
-                  ? "flex items-center gap-3 rounded-xl bg-[var(--sidebar-accent,#F7CBBE)] px-3 py-2.5 font-semibold text-[#16161D] no-underline"
-                  : "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[#6B4A3E] no-underline transition-colors hover:bg-[var(--sidebar-accent,#F7CBBE)]/60 hover:text-[#16161D]"
+                  ? "flex items-center gap-3 rounded-xl bg-sidebar-accent px-3 py-2.5 font-semibold text-sidebar-accent-foreground no-underline"
+                  : "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sidebar-foreground/80 no-underline transition-colors hover:bg-sidebar-accent/60 hover:text-sidebar-foreground"
               }
             >
               <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
@@ -80,7 +80,7 @@ export function SidebarNav({ role, onNavigate }: SidebarNavProps) {
               {active ? (
                 <span
                   aria-hidden="true"
-                  className="ml-auto h-[7px] w-[7px] rounded-full bg-[var(--primary,#7A2E5A)]"
+                  className="ml-auto h-[7px] w-[7px] rounded-full bg-primary"
                 />
               ) : null}
             </Link>

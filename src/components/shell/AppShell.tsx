@@ -20,13 +20,13 @@ export function AppShell({ user, notificationBell, children }: AppShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[var(--background,#F4F4F0)] text-[var(--foreground,#16161D)] md:flex">
-      <aside className="hidden md:flex md:w-[260px] md:shrink-0 md:flex-col md:justify-between md:gap-7 md:bg-[var(--sidebar,#FBDDD4)] md:px-4 md:py-6">
+    <div className="min-h-screen bg-background text-foreground md:flex">
+      <aside className="hidden md:flex md:w-[260px] md:shrink-0 md:flex-col md:justify-between md:gap-7 md:bg-sidebar md:text-sidebar-foreground md:px-4 md:py-6">
         <SidebarNav role={user.role} />
         <UserMenu user={user} />
       </aside>
 
-      <header className="flex items-center justify-between border-b border-[#E4E3DC] bg-[var(--sidebar,#FBDDD4)] px-4 py-3 md:hidden">
+      <header className="flex items-center justify-between border-b border-sidebar-border bg-sidebar text-sidebar-foreground px-4 py-3 md:hidden">
         <BrandLogo />
         <div className="flex items-center gap-2">
           {notificationBell}
@@ -40,7 +40,7 @@ export function AppShell({ user, notificationBell, children }: AppShellProps) {
             </SheetTrigger>
             <SheetContent
               side="left"
-              className="flex flex-col justify-between bg-[var(--sidebar,#FBDDD4)] p-4"
+              className="flex flex-col justify-between bg-sidebar text-sidebar-foreground p-4"
             >
               <SheetTitle className="sr-only">Navigation principale</SheetTitle>
               <SidebarNav role={user.role} onNavigate={() => setMobileOpen(false)} />

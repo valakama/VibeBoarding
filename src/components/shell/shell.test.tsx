@@ -62,4 +62,25 @@ describe("Coquille de navigation (shell)", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Wiki interne" })).toBeInTheDocument();
     expect(screen.getByText(/Bientôt ici/i)).toBeInTheDocument();
   });
+
+  it("UserMenu applique la palette #7 sur <html> et le cookie vb-palette", async () => {
+    const { UserMenu } = await import("./UserMenu");
+    const { fireEvent } = await import("@testing-library/react");
+    render(
+      <UserMenu
+        user={{
+          id: "u1",
+          name: "Michel Durand",
+          email: "michel.durand@nebula.example",
+          role: "onboardee",
+          teamId: null,
+          personId: null,
+        }}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Michel Durand/i }));
+    fireEvent.click(await screen.findByRole("menuitemradio", { name: "Lilas et aubergine" }));
+    expect(document.documentElement.getAttribute("data-palette")).toBe("lilas");
+    expect(document.cookie).toContain("vb-palette=lilas");
+  });
 });
