@@ -29,7 +29,6 @@ Tu conçois le brouillon du parcours d'intégration d'une personne qui arrive da
    - `tags` : un ou deux tags de thème de l'équipe.
 3. **Les objectifs personnels** : 2 à 4, tirés du profil et de ses objectifs à trois mois, chacun avec une clé (`perso-1`, `perso-2`…) et un titre court à l'infinitif, sans tutoiement (« Devenir le référent accessibilité de l'équipe »). Chaque objectif personnel est servi par au moins une mission.
 4. **Le buddy** : une personne de l'équipe, pas le manager, idéalement du même métier et expérimentée, avec la raison en une phrase.
-5. **Le résumé pour le manager** : deux phrases sur l'idée générale du parcours.
 
 ## Règles
 
@@ -46,7 +45,6 @@ Réponds uniquement avec un objet JSON de cette forme :
 
 ```json
 {
-  "managerSummary": "string",
   "buddy": { "personId": "string", "reason": "string" },
   "personalObjectives": [{ "key": "perso-1", "title": "string" }],
   "stages": [

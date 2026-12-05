@@ -1,10 +1,10 @@
 # Atelier du prompt de génération (ticket #15)
 
-Sert à mettre au point le prompt de génération du parcours **sans passer par l'app**. Une fois le moteur codé, le prompt et le format passent dans `src/features/generation/` ; cet atelier reste pour comparer les versions du prompt.
+Sert à mettre au point le prompt de génération du parcours **sans passer par l'app**. Le moteur (`../generate.ts`) utilise `../prompt.ts` : après avoir retouché `prompt-systeme.md`, recopier le texte dans `prompt.ts` (les deux doivent rester identiques) et réutiliser le même schéma que `../schema.ts`.
 
 | Fichier | Rôle |
 |---|---|
-| `prompt-systeme.md` | Consignes données à l'IA (le futur `system` du moteur) |
+| `prompt-systeme.md` | Consignes données à l'IA (copie lisible de `../prompt.ts`) |
 | `contexte-michel.md` | Cas de test : Nébula et le profil de Michel, au format que le moteur produira (Markdown, un identifiant par élément) |
 | `essai.mjs` | Appel réel à l'API avec format de sortie imposé, affichage lisible et contrôles automatiques |
 | `sorties/` | Réponse de chaque essai, ignorée par git |

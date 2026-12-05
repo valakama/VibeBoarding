@@ -32,7 +32,6 @@ const Mission = z.object({
   tags: z.array(z.string()),
 });
 const Parcours = z.object({
-  managerSummary: z.string(),
   buddy: z.object({ personId: z.string(), reason: z.string() }),
   personalObjectives: z.array(z.object({ key: z.string(), title: z.string() })),
   stages: z.array(
@@ -87,7 +86,7 @@ if (!p) {
 // Affichage lisible
 const ids = new Set([...contexte.matchAll(/`([a-z0-9-]+)`/g)].map((m) => m[1]));
 const nom = (id) => (id ? (contexte.match(new RegExp(`- ([^\`]+) \`${id}\``))?.[1] ?? id) : "aucun");
-console.log(`\nPour le manager : ${p.managerSummary}`);
+console.log();
 console.log(`Buddy : ${nom(p.buddy.personId)} (${p.buddy.reason})`);
 console.log(`Objectifs personnels : ${p.personalObjectives.map((o) => `${o.key} ${o.title}`).join(" · ")}`);
 for (const etape of p.stages) {
