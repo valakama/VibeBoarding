@@ -1,14 +1,23 @@
 "use client";
 
-import { FileText, Search } from "lucide-react";
-import { useState } from "react";
+import { FileText, PlayCircle, Search } from "lucide-react";
+import { useMemo, useState } from "react";
 
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
+import { hasVideo } from "./markdown";
 import { filterWikiPages, type WikiPage } from "./search";
+import { WikiContent } from "./WikiContent";
 
-function PageList({ pages, selectedId, onSelect }: { pages: readonly WikiPage[]; selectedId: string | null; onSelect: (id: string) => void }) {
+type PageListProps = {
+  pages: readonly WikiPage[];
+  withVideo: ReadonlySet<string>;
+  selectedId: string | null;
+  onSelect: (id: string) => void;
+};
+
+function PageList({ pages, withVideo, selectedId, onSelect }: PageListProps) {
   return (
     <ul aria-label="Pages « Référence »" className="flex flex-col gap-1">
       {pages.map((page) => (
@@ -23,10 +32,16 @@ function PageList({ pages, selectedId, onSelect }: { pages: readonly WikiPage[];
             )}
           >
             <FileText className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <span className="flex flex-col">
+            <span className="flex flex-1 flex-col">
               {page.title}
               <span className="text-xs font-normal text-muted-foreground">{page.source} · Référence</span>
             </span>
+            {withVideo.has(page.id) && (
+              <>
+                <PlayCircle className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                <span className="sr-only"> · vidéo</span>
+              </>
+            )}
           </button>
         </li>
       ))}
@@ -42,7 +57,7 @@ function PageReader({ page }: { page: WikiPage }) {
       <h2 id={headingId} className="font-heading text-2xl font-bold">
         {page.title}
       </h2>
-      <p className="text-[15px] leading-relaxed whitespace-pre-line">{page.content ?? "Cette page est vide pour l'instant."}</p>
+      <WikiContent content={page.content} />
     </article>
   );
 }
@@ -53,6 +68,7 @@ export function WikiReader({ pages, initialPageId }: { pages: readonly WikiPage[
   const [selectedId, setSelectedId] = useState<string | null>(
     pages.some((p) => p.id === initialPageId) ? initialPageId! : (pages[0]?.id ?? null),
   );
+  const withVideo = useMemo(() => new Set(pages.filter((p) => hasVideo(p.content)).map((p) => p.id)), [pages]);
   const visible = filterWikiPages(pages, query);
   const selected = pages.find((p) => p.id === selectedId) ?? null;
 
@@ -73,7 +89,7 @@ export function WikiReader({ pages, initialPageId }: { pages: readonly WikiPage[
         {visible.length === 0 ? (
           <p className="px-3 text-sm text-muted-foreground">Aucune page ne correspond à « {query.trim()} ».</p>
         ) : (
-          <PageList pages={visible} selectedId={selectedId} onSelect={setSelectedId} />
+          <PageList pages={visible} withVideo={withVideo} selectedId={selectedId} onSelect={setSelectedId} />
         )}
       </div>
       {selected ? <PageReader page={selected} /> : <p className="text-sm text-muted-foreground">Aucune page de référence pour l&apos;instant.</p>}
