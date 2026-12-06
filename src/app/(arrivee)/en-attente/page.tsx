@@ -16,7 +16,7 @@ export default async function EnAttentePage() {
 
   return (
     <>
-      <ArrivalHeader currentStep="parcours" />
+      <ArrivalHeader currentStep="parcours" user={user} />
       <main className="mx-auto flex max-w-[720px] flex-col px-6 py-16 md:px-10">
         <WaitingScreen
           mode={info.status === "draft_ready" ? "review" : "generating"}

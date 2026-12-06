@@ -1,8 +1,10 @@
 import { Check } from "lucide-react";
 
+import type { CurrentUser } from "@/lib/auth/session";
 import { cn } from "@/lib/utils";
 
 import { BrandLogo } from "./BrandLogo";
+import { UserMenu } from "./UserMenu";
 
 export type ArrivalStep = "connexion" | "profil" | "parcours";
 
@@ -33,10 +35,12 @@ function stateOf(index: number, currentIndex: number): StepState {
 
 type ArrivalHeaderProps = {
   currentStep: ArrivalStep;
+  /** Fourni : le menu profil (palette, déconnexion) s'affiche à droite. */
+  user?: CurrentUser;
 };
 
-/** En-tête du parcours d'arrivée (planche Profil) : logo, étapes, aide. */
-export function ArrivalHeader({ currentStep }: ArrivalHeaderProps) {
+/** En-tête du parcours d'arrivée (planche Profil) : logo, étapes, aide et menu profil. */
+export function ArrivalHeader({ currentStep, user }: ArrivalHeaderProps) {
   const currentIndex = STEPS.findIndex((step) => step.id === currentStep);
 
   return (
@@ -67,12 +71,15 @@ export function ArrivalHeader({ currentStep }: ArrivalHeaderProps) {
           );
         })}
       </ol>
-      <a
-        href="mailto:support@nebula.example"
-        className="text-sm font-semibold text-link no-underline hover:text-link-hover hover:underline"
-      >
-        Besoin d&apos;aide ?
-      </a>
+      <div className="flex items-center gap-4">
+        <a
+          href="mailto:support@nebula.example"
+          className="text-sm font-semibold text-link no-underline hover:text-link-hover hover:underline"
+        >
+          Besoin d&apos;aide ?
+        </a>
+        {user ? <UserMenu user={user} variant="compact" /> : null}
+      </div>
     </header>
   );
 }
