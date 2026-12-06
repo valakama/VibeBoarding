@@ -16,7 +16,7 @@ test.describe("Organigramme : page complète, import CSV et édition (#27)", () 
   }) => {
     await loginAs(page, PERSONAS.admin);
     await page.goto("/admin/organigramme");
-    await expect(page.getByRole("heading", { name: "Organigramme" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Organigramme", exact: true })).toBeVisible();
 
     // 1. Import CSV avec erreur « Manager introuvable » avant import
     await page.locator("#org-csv-input").setInputFiles(ERROR_CSV);
