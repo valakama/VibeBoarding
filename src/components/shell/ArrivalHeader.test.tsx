@@ -57,7 +57,8 @@ describe("UserMenu compact", () => {
     render(<UserMenu user={PAUL} variant="compact" />);
 
     const trigger = screen.getByRole("button", { name: /Paul/ });
-    expect(within(trigger).getByText("PL")).toBeInTheDocument();
+    // Photo (#120) ou initiales : l'avatar porte toujours le nom complet.
+    expect(within(trigger).getByRole("img", { name: "Paul Lefèvre" })).toBeInTheDocument();
     expect(within(trigger).getByText("Paul")).toBeInTheDocument();
     expect(within(trigger).queryByText("Onboardé · Nébula")).not.toBeInTheDocument();
   });
@@ -71,6 +72,7 @@ describe("UserMenu compact", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Paul/ }));
     expect(await screen.findByText("Palette de couleurs")).toBeInTheDocument();
+    expect(screen.getByRole("menu")).toHaveAttribute("data-side", "bottom");
     expect(screen.getAllByRole("menuitemradio").length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("menuitem", { name: "Se déconnecter" }));
 
