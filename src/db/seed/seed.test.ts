@@ -1,3 +1,5 @@
+// @vitest-environment node
+// (en jsdom, postgres ne reconnaît pas le Buffer du CV et l'envoie comme texte)
 // Teste le seed sur une base dédiée (`vibeboarding_test` par défaut).
 // Ignoré si Postgres n'est pas joignable (`pnpm db:up` pour le lancer).
 import { execSync } from "node:child_process";

@@ -25,70 +25,70 @@ export type PersonSeed = {
   contactTopics?: string[];
 };
 
+type PersonLinks = { team: TeamName | null; manager: string | null; contactTopics?: string[] };
+
 const p = (
   key: string,
   fullName: string,
   jobTitle: string,
-  team: TeamName | null,
-  manager: string | null,
-  contactTopics: string[] = [],
+  { team, manager, contactTopics = [] }: PersonLinks,
 ): PersonSeed => ({ key, fullName, jobTitle, team, manager, contactTopics });
 
 /** Les 42 personnes de l'organigramme. */
 export const PEOPLE: PersonSeed[] = [
   // Direction et responsables
-  p("jeanne", "Jeanne Morel", "CEO", null, null, ["Vision", "Stratégie"]),
-  p("claire", "Claire Petit", "Responsable Produit", "Produit", "jeanne", ["Priorités produit", "Roadmap"]),
-  p("marc", "Marc Leroy", "Responsable Sales", "Sales", "jeanne", ["Clients", "Démos commerciales"]),
-  p("karim", "Karim Haddad", "Responsable IT et Ops", "Ops", "jeanne", ["Accès", "Matériel"]),
-  p("elodie", "Élodie Garnier", "Responsable Data", "Data", "jeanne", ["Tableaux de bord", "Données clients"]),
-  p("romain", "Romain Faure", "Responsable Marketing", "Marketing", "jeanne", ["Marque", "Campagnes"]),
-  p("laura", "Laura Nguyen", "Responsable RH", null, "jeanne", ["Congés", "Mutuelle", "Paie"]),
+  p("jeanne", "Jeanne Morel", "CEO", { team: null, manager: null, contactTopics: ["Vision", "Stratégie"] }),
+  p("claire", "Claire Petit", "Responsable Produit", { team: "Produit", manager: "jeanne", contactTopics: ["Priorités produit", "Roadmap"] }),
+  p("marc", "Marc Leroy", "Responsable Sales", { team: "Sales", manager: "jeanne", contactTopics: ["Clients", "Démos commerciales"] }),
+  p("karim", "Karim Haddad", "Responsable IT et Ops", { team: "Ops", manager: "jeanne", contactTopics: ["Accès", "Matériel"] }),
+  p("elodie", "Élodie Garnier", "Responsable Data", { team: "Data", manager: "jeanne", contactTopics: ["Tableaux de bord", "Données clients"] }),
+  p("romain", "Romain Faure", "Responsable Marketing", { team: "Marketing", manager: "jeanne", contactTopics: ["Marque", "Campagnes"] }),
+  p("laura", "Laura Nguyen", "Responsable RH", { team: null, manager: "jeanne", contactTopics: ["Congés", "Mutuelle", "Paie"] }),
 
   // Équipe Produit
-  p("sarah", "Sarah Benali", "Product designer", "Produit", "claire", ["Maquettes", "UI"]),
-  p("yanis", "Yanis Roux", "Développeur back-end", "Produit", "claire", ["API", "Base de données"]),
-  p("lucie", "Lucie Perrin", "Développeuse front-end", "Produit", "claire", ["Design system", "Accessibilité"]),
-  p("alexandre", "Alexandre Roy", "Tech lead", "Produit", "claire", ["Architecture", "Revue de code"]),
-  p("mathilde", "Mathilde Colin", "Product manager", "Produit", "claire", ["Specs", "Retours clients"]),
-  p("bastien", "Bastien Henry", "Ingénieur DevOps", "Produit", "claire", ["Déploiements", "Releases"]),
-  p("michel", "Michel Durand", "Développeur front-end", "Produit", "claire"),
-  p("amina", "Amina Diallo", "Product manager", "Produit", "claire"),
-  p("ines", "Inès Lambert", "Data analyst", "Produit", "claire"),
-  p("thomas", "Thomas Girard", "Développeur back-end", "Produit", "claire"),
-  p("nina", "Nina Rousseau", "Product designer", "Produit", "claire"),
-  p("paul", "Paul Lefèvre", "Développeur mobile", "Produit", "claire"),
-  p("sofia", "Sofia Martins", "QA engineer", "Produit", "claire"),
+  p("sarah", "Sarah Benali", "Product designer", { team: "Produit", manager: "claire", contactTopics: ["Maquettes", "UI"] }),
+  p("yanis", "Yanis Roux", "Développeur back-end", { team: "Produit", manager: "claire", contactTopics: ["API", "Base de données"] }),
+  p("lucie", "Lucie Perrin", "Développeuse front-end", { team: "Produit", manager: "claire", contactTopics: ["Design system", "Accessibilité"] }),
+  p("alexandre", "Alexandre Roy", "Tech lead", { team: "Produit", manager: "claire", contactTopics: ["Architecture", "Revue de code"] }),
+  p("mathilde", "Mathilde Colin", "Product manager", { team: "Produit", manager: "claire", contactTopics: ["Specs", "Retours clients"] }),
+  p("bastien", "Bastien Henry", "Ingénieur DevOps", { team: "Produit", manager: "claire", contactTopics: ["Déploiements", "Releases"] }),
+  p("michel", "Michel Durand", "Développeur front-end", { team: "Produit", manager: "claire" }),
+  p("amina", "Amina Diallo", "Product manager", { team: "Produit", manager: "claire" }),
+  p("ines", "Inès Lambert", "Data analyst", { team: "Produit", manager: "claire" }),
+  p("thomas", "Thomas Girard", "Développeur back-end", { team: "Produit", manager: "claire" }),
+  p("nina", "Nina Rousseau", "Product designer", { team: "Produit", manager: "claire" }),
+  p("paul", "Paul Lefèvre", "Développeur mobile", { team: "Produit", manager: "claire" }),
+  p("sofia", "Sofia Martins", "QA engineer", { team: "Produit", manager: "claire" }),
 
   // Data
-  p("sophie", "Sophie Marchand", "Data engineer", "Data", "elodie", ["Pipelines", "Entrepôt de données"]),
-  p("quentin", "Quentin Dupuis", "Data scientist", "Data", "elodie", ["Modèles", "Expérimentations"]),
-  p("elsa", "Elsa Brun", "Analytics engineer", "Data", "elodie", ["dbt", "Métriques"]),
-  p("manon", "Manon Chevalier", "Data analyst", "Data", "elodie"),
-  p("lucas", "Lucas Moreau", "Data engineer", "Data", "elodie"),
+  p("sophie", "Sophie Marchand", "Data engineer", { team: "Data", manager: "elodie", contactTopics: ["Pipelines", "Entrepôt de données"] }),
+  p("quentin", "Quentin Dupuis", "Data scientist", { team: "Data", manager: "elodie", contactTopics: ["Modèles", "Expérimentations"] }),
+  p("elsa", "Elsa Brun", "Analytics engineer", { team: "Data", manager: "elodie", contactTopics: ["dbt", "Métriques"] }),
+  p("manon", "Manon Chevalier", "Data analyst", { team: "Data", manager: "elodie" }),
+  p("lucas", "Lucas Moreau", "Data engineer", { team: "Data", manager: "elodie" }),
 
   // Sales
-  p("victor", "Victor Lemaire", "Account executive", "Sales", "marc", ["Grands comptes"]),
-  p("pauline", "Pauline Garcia", "Sales development rep", "Sales", "marc", ["Prospection"]),
-  p("adrien", "Adrien Fabre", "Customer success manager", "Sales", "marc", ["Renouvellements", "Onboarding clients"]),
-  p("hugo", "Hugo Martin", "Account executive", "Sales", "marc"),
-  p("julien", "Julien Bernard", "Sales development rep", "Sales", "marc"),
-  p("chloe", "Chloé Dubois", "Customer success manager", "Sales", "marc"),
-  p("theo", "Théo Gauthier", "Account executive", "Sales", "marc"),
+  p("victor", "Victor Lemaire", "Account executive", { team: "Sales", manager: "marc", contactTopics: ["Grands comptes"] }),
+  p("pauline", "Pauline Garcia", "Sales development rep", { team: "Sales", manager: "marc", contactTopics: ["Prospection"] }),
+  p("adrien", "Adrien Fabre", "Customer success manager", { team: "Sales", manager: "marc", contactTopics: ["Renouvellements", "Onboarding clients"] }),
+  p("hugo", "Hugo Martin", "Account executive", { team: "Sales", manager: "marc" }),
+  p("julien", "Julien Bernard", "Sales development rep", { team: "Sales", manager: "marc" }),
+  p("chloe", "Chloé Dubois", "Customer success manager", { team: "Sales", manager: "marc" }),
+  p("theo", "Théo Gauthier", "Account executive", { team: "Sales", manager: "marc" }),
 
   // Ops
-  p("clara", "Clara Vidal", "Office manager", "Ops", "karim", ["Locaux", "Badges"]),
-  p("helene", "Hélène Caron", "Comptable", "Ops", "karim", ["Notes de frais", "Factures"]),
-  p("mehdi", "Mehdi Amrani", "Administrateur systèmes", "Ops", "karim", ["Réseau", "VPN"]),
-  p("lea", "Léa Fontaine", "Chargée des opérations", "Ops", "karim"),
-  p("antoine", "Antoine Mercier", "Technicien support IT", "Ops", "karim"),
+  p("clara", "Clara Vidal", "Office manager", { team: "Ops", manager: "karim", contactTopics: ["Locaux", "Badges"] }),
+  p("helene", "Hélène Caron", "Comptable", { team: "Ops", manager: "karim", contactTopics: ["Notes de frais", "Factures"] }),
+  p("mehdi", "Mehdi Amrani", "Administrateur systèmes", { team: "Ops", manager: "karim", contactTopics: ["Réseau", "VPN"] }),
+  p("lea", "Léa Fontaine", "Chargée des opérations", { team: "Ops", manager: "karim" }),
+  p("antoine", "Antoine Mercier", "Technicien support IT", { team: "Ops", manager: "karim" }),
 
   // Marketing
-  p("jade", "Jade Morin", "Content manager", "Marketing", "romain", ["Blog", "Réseaux sociaux"]),
-  p("louis", "Louis Renard", "Growth marketer", "Marketing", "romain", ["Acquisition", "SEO"]),
-  p("zoe", "Zoé Barbier", "Product marketing manager", "Marketing", "romain", ["Lancements", "Messages clés"]),
-  p("emma", "Emma Robin", "Chargée de communication", "Marketing", "romain"),
-  p("nathan", "Nathan Blanc", "Growth marketer", "Marketing", "romain"),
+  p("jade", "Jade Morin", "Content manager", { team: "Marketing", manager: "romain", contactTopics: ["Blog", "Réseaux sociaux"] }),
+  p("louis", "Louis Renard", "Growth marketer", { team: "Marketing", manager: "romain", contactTopics: ["Acquisition", "SEO"] }),
+  p("zoe", "Zoé Barbier", "Product marketing manager", { team: "Marketing", manager: "romain", contactTopics: ["Lancements", "Messages clés"] }),
+  p("emma", "Emma Robin", "Chargée de communication", { team: "Marketing", manager: "romain" }),
+  p("nathan", "Nathan Blanc", "Growth marketer", { team: "Marketing", manager: "romain" }),
 ];
 
 /** E-mail `prenom.nom@nebula.example` (sans accents). */
