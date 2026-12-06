@@ -19,9 +19,12 @@ export type WikiBlock =
 
 const INLINE_PATTERN = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
 
-/** Liens autorisés : http(s) ou chemin de l'app. Tout le reste (javascript:, data:…) reste du texte. */
-export function isSafeHref(href: string): boolean {
-  return /^(https?:\/\/|\/(?!\/))/i.test(href);
+/**
+ * Liens autorisés : http(s) ou chemin de l'app. Tout le reste (javascript:, data:…) reste du texte.
+ * `//hôte` et `/\hôte` (lu `//` par les navigateurs) mènent vers un autre site : refusés.
+ */
+function isSafeHref(href: string): boolean {
+  return /^(https?:\/\/|\/(?![/\\]))/i.test(href);
 }
 
 function pushText(nodes: WikiInline[], value: string) {
@@ -37,7 +40,7 @@ function toInline(match: RegExpExecArray): WikiInline | null {
   return isSafeHref(href) ? { type: "link", text: label, href } : null;
 }
 
-export function parseInline(line: string): WikiInline[] {
+function parseInline(line: string): WikiInline[] {
   const nodes: WikiInline[] = [];
   let cursor = 0;
   for (const match of line.matchAll(INLINE_PATTERN)) {

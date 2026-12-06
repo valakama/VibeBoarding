@@ -62,7 +62,35 @@ describe("WikiReader", () => {
     expect(video).not.toHaveAttribute("autoplay");
     expect(within(reader).getByRole("heading", { name: "Le mot de Bado" })).toBeInTheDocument();
     expect(within(reader).getByRole("link", { name: "YouTube" })).toHaveAttribute("href", "https://youtu.be/dQw4w9WgXcQ");
+  });
+
+  it("n'interprète pas le HTML brut du contenu", () => {
+    render(<WikiReader pages={PAGES} initialPageId="p3" />);
+    const reader = screen.getByRole("article");
     expect(within(reader).getByText(/<b>demain<\/b>/)).toBeInTheDocument();
+    expect(reader.querySelector("b")).toBeNull();
+  });
+
+  it("affiche les encadrés, la check-list en lecture seule et les images", () => {
+    const content = [
+      "> [!NOTE]",
+      "> Badge prêt à l'accueil.",
+      "> [!WARNING]",
+      "> VPN obligatoire.",
+      "- [ ] Récupérer le badge",
+      "- [x] Signer le contrat",
+      "![Plan du 3e étage](/wiki/plan.png)",
+    ].join("\n");
+    render(<WikiReader pages={[{ id: "c", title: "Arrivée", content, source: "Notion", url: null }]} />);
+    const reader = screen.getByRole("article");
+
+    expect(within(reader).getByRole("complementary", { name: "À savoir" })).toHaveTextContent("Badge prêt à l'accueil.");
+    expect(within(reader).getByRole("complementary", { name: "Attention" })).toHaveTextContent("VPN obligatoire.");
+    const items = within(reader).getAllByRole("listitem");
+    expect(items[0]).toHaveTextContent("À faire : Récupérer le badge");
+    expect(items[1]).toHaveTextContent("Fait : Signer le contrat");
+    expect(within(reader).queryByRole("checkbox")).not.toBeInTheDocument();
+    expect(within(reader).getByRole("img", { name: "Plan du 3e étage" })).toHaveAttribute("src", "/wiki/plan.png");
   });
 
   it("intègre une vidéo YouTube dans un lecteur titré, sans lecture automatique", () => {

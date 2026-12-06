@@ -62,6 +62,19 @@ describe("parseWikiMarkdown : sécurité", () => {
       { type: "paragraph", lines: [[text("[clic](javascript:alert(1)) [img](data:text/html,x)")]] },
     ]);
   });
+
+  it("refuse les adresses vers un autre hôte (//hôte, /\\hôte)", () => {
+    expect(parseWikiMarkdown("[a](//evil.example/x) [b](/\\evil.example/x)")).toEqual([
+      { type: "paragraph", lines: [[text("[a](//evil.example/x) [b](/\\evil.example/x)")]] },
+    ]);
+    expect(parseWikiMarkdown("![x](/\\evil.example/x.png)")[0].type).toBe("paragraph");
+  });
+
+  it("ne transforme pas en lecteur un lien vidéo isolé dont l'adresse est refusée", () => {
+    for (const line of ["//evil.example/x.mp4", "/\\evil.example/x.mp4", "[clic](javascript:alert(1).mp4)"]) {
+      expect(parseWikiMarkdown(line)[0].type).toBe("paragraph");
+    }
+  });
 });
 
 describe("parseWikiMarkdown : vidéos", () => {
@@ -89,6 +102,12 @@ describe("parseWikiMarkdown : vidéos", () => {
     ]);
     expect(parseWikiMarkdown("https://cdn.nebula.example/tuto.webm")).toEqual([
       { type: "video", player: "file", src: "https://cdn.nebula.example/tuto.webm", title: "Vidéo" },
+    ]);
+  });
+
+  it("reconnaît un fichier vidéo dont l'adresse porte des paramètres", () => {
+    expect(parseWikiMarkdown("/wiki/tuto.mp4?t=30")).toEqual([
+      { type: "video", player: "file", src: "/wiki/tuto.mp4?t=30", title: "Vidéo" },
     ]);
   });
 
@@ -126,6 +145,13 @@ describe("parseWikiMarkdown : images, encadrés, check-lists", () => {
       { type: "paragraph", lines: [[text("Fin.")]] },
     ]);
     expect(parseWikiMarkdown("> [!WARNING]\n> VPN obligatoire.")[0]).toMatchObject({ type: "callout", variant: "warning" });
+  });
+
+  it("garde en texte une citation `>` qui n'ouvre pas d'encadré", () => {
+    expect(parseWikiMarkdown("> Une citation.\n> Suite.")).toEqual([
+      { type: "paragraph", lines: [[text("Une citation.")]] },
+      { type: "paragraph", lines: [[text("Suite.")]] },
+    ]);
   });
 
   it("affiche une check-list en lecture seule", () => {
