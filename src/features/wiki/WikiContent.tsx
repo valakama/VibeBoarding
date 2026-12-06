@@ -53,8 +53,8 @@ function Video({ block }: { block: Extract<WikiBlock, { type: "video" }> }) {
 }
 
 const CALLOUTS = {
-  note: { label: "À savoir", Icon: Info, className: "border-primary/30 bg-secondary" },
-  warning: { label: "Attention", Icon: CircleAlert, className: "border-destructive/30 bg-destructive/5" },
+  note: { label: "À savoir", Icon: Info, className: "border-border bg-muted" },
+  warning: { label: "Attention", Icon: CircleAlert, className: "border-destructive/40 bg-destructive/10 [&>svg]:text-destructive" },
 } as const;
 
 function Callout({ block }: { block: Extract<WikiBlock, { type: "callout" }> }) {
