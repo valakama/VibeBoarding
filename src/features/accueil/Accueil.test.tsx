@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -21,7 +21,7 @@ import { AccueilHeader } from "./AccueilHeader";
 import { MissionsCard } from "./MissionsCard";
 import { ParcoursCard } from "./ParcoursCard";
 import { TourProvider } from "./TourContext";
-import { VisiteGuidee } from "./VisiteGuidee";
+import { TourTarget, VisiteGuidee } from "./VisiteGuidee";
 import {
   buildHeaderViewModel,
   buildMissionItems,
@@ -271,5 +271,73 @@ describe("VisiteGuidee", () => {
 
     await user.click(screen.getByRole("button", { name: "Passer" }));
     expect(screen.queryByRole("dialog", { name: "Visite guidée" })).not.toBeInTheDocument();
+  });
+
+  function renderTourOnCards() {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    const view = render(
+      <TourProvider initialTourCompletedAt={null}>
+        <TourTarget id="parcours">
+          <section>Carte Parcours</section>
+        </TourTarget>
+        <TourTarget id="missions">
+          <section>Carte Missions</section>
+        </TourTarget>
+        <TourTarget id="agenda">
+          <section>Carte Agenda</section>
+        </TourTarget>
+        <TourTarget id="qui-fait-quoi">
+          <section>Carte Qui fait quoi</section>
+        </TourTarget>
+      </TourProvider>,
+    );
+    const target = (id: string) => view.container.querySelector(`[data-tour="${id}"]`) as HTMLElement;
+    return { target, scrollIntoView };
+  }
+
+  it("à l'étape 2, la bulle « Tes missions » est contre la carte Missions, visée et amenée à l'écran", async () => {
+    const user = userEvent.setup();
+    const { target, scrollIntoView } = renderTourOnCards();
+
+    expect(target("parcours")).toHaveAttribute("data-tour-active", "true");
+
+    await user.click(screen.getByRole("button", { name: "Suivant" }));
+
+    const missions = target("missions");
+    expect(missions).toHaveAttribute("data-tour-active", "true");
+    expect(target("parcours")).not.toHaveAttribute("data-tour-active");
+    expect(within(missions).getByRole("dialog", { name: "Visite guidée" })).toBeInTheDocument();
+    expect(within(missions).getByText("Tes missions")).toBeInTheDocument();
+    expect(screen.getAllByRole("dialog", { name: "Visite guidée" })).toHaveLength(1);
+    expect(scrollIntoView).toHaveBeenCalled();
+  });
+
+  it("aux étapes 3 et 4, la bulle suit les cartes Agenda puis Qui fait quoi", async () => {
+    const user = userEvent.setup();
+    const { target } = renderTourOnCards();
+
+    await user.click(screen.getByRole("button", { name: "Suivant" }));
+    await user.click(screen.getByRole("button", { name: "Suivant" }));
+    expect(within(target("agenda")).getByText("Ton agenda")).toBeInTheDocument();
+    expect(target("agenda")).toHaveAttribute("data-tour-active", "true");
+
+    await user.click(screen.getByRole("button", { name: "Suivant" }));
+    expect(within(target("qui-fait-quoi")).getByText("Qui fait quoi")).toBeInTheDocument();
+    expect(target("qui-fait-quoi")).toHaveAttribute("data-tour-active", "true");
+  });
+
+  it("« C'est parti » ferme la visite, retire le contour et enregistre la fin une fois", async () => {
+    const user = userEvent.setup();
+    const { target } = renderTourOnCards();
+
+    for (let i = 0; i < 3; i++) await user.click(screen.getByRole("button", { name: "Suivant" }));
+    await user.click(screen.getByRole("button", { name: "C'est parti" }));
+
+    expect(screen.queryByRole("dialog", { name: "Visite guidée" })).not.toBeInTheDocument();
+    expect(document.querySelector("[data-tour-active]")).toBeNull();
+    expect(target("qui-fait-quoi")).toBeInTheDocument();
+    expect(completeTourActionMock).toHaveBeenCalledTimes(1);
   });
 });
