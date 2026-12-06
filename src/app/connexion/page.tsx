@@ -2,6 +2,7 @@ import { Suspense } from "react";
 
 import { IntroPanel } from "./intro-panel";
 import { InviteBanner } from "./invite-banner";
+import { SsoError } from "./sso-error";
 import { SsoButtons } from "./sso-buttons";
 
 export const metadata = { title: "Connexion · Viboarding" };
@@ -10,7 +11,7 @@ export const metadata = { title: "Connexion · Viboarding" };
 export default function ConnexionPage({
   searchParams,
 }: {
-  searchParams: Promise<{ invite?: string | string[] }>;
+  searchParams: Promise<{ invite?: string | string[]; error?: string | string[] }>;
 }) {
   return (
     <div className="flex min-h-screen flex-wrap bg-background text-[15px] text-foreground">
@@ -24,6 +25,9 @@ export default function ConnexionPage({
             <h1 className="font-heading text-[30px] leading-[1.15] font-bold tracking-[-0.02em]">Bienvenue chez Nébula</h1>
             <p className="leading-normal text-muted-foreground">Connecte-toi avec le compte professionnel de ton entreprise.</p>
           </div>
+          <Suspense>
+            <SsoError searchParams={searchParams} />
+          </Suspense>
           <Suspense fallback={<div className="h-48" />}>
             <SsoButtons />
           </Suspense>

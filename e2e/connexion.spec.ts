@@ -51,13 +51,13 @@ test.describe("Sans session", () => {
     await expect(page).toHaveURL(/\/connexion$/);
   });
 
-  test("/connexion reprend la planche et mène au sélecteur de personnages", async ({ page }) => {
+  test("/connexion reprend la planche et son bouton démo mène au sélecteur de personnages", async ({ page }) => {
     await page.goto("/connexion");
     await expect(page.getByRole("heading", { name: "Bienvenue chez Nébula" })).toBeVisible();
     await expect(page.getByText("Ton arrivée,")).toBeVisible();
     await expect(page.getByText(/Pas d'inscription libre/)).toBeVisible();
 
-    await page.getByRole("link", { name: "Continuer avec Google" }).click();
+    await page.getByRole("link", { name: /Mode démo/ }).click();
     await expect(page).toHaveURL(/\/demo\/login$/);
     await expect(page.getByRole("heading", { name: "Choisis un personnage" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Personnages clés de la démo" })).toBeVisible();
