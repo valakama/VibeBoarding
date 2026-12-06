@@ -10,9 +10,9 @@ import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import * as schema from "@/db/schema";
-import { seed, type SeedDb } from "@/db/seed/seed";
+import { seed } from "@/db/seed/seed";
 
-import { resetDemo } from "./reset-demo";
+import { resetDemo, type ResettableDb } from "./reset-demo";
 
 const BASE_URL =
   process.env.DATABASE_URL ??
@@ -49,7 +49,7 @@ const INTRUDER = "camille.laurent@nebula.example";
 
 describe.skipIf(!available)("resetDemo", () => {
   let client: ReturnType<typeof postgres>;
-  let db: SeedDb;
+  let db: ResettableDb;
 
   const countPeople = async () => (await db.select({ n: count() }).from(schema.person))[0].n;
   const countByStatus = async () => {
