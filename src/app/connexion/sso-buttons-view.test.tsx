@@ -25,10 +25,19 @@ describe("SsoButtonsView : chaque bouton fait ce qu'il annonce", () => {
     expect(screen.getByRole("button", { name: /Autre SSO/ })).toBeDisabled();
   });
 
-  it("mode démo : un bouton dédié ouvre le sélecteur de personnages", () => {
+  it("mode démo : un bouton pilule dédié ouvre le sélecteur de personnages", () => {
     render(<SsoButtonsView googleEnabled demoMode />);
 
-    expect(screen.getByRole("link", { name: /Mode démo/ })).toHaveAttribute("href", "/demo/login");
+    const demoLink = screen.getByRole("link", { name: /Mode démo/ });
+    expect(demoLink).toHaveAttribute("href", "/demo/login");
+    expect(demoLink.className).toContain("rounded-full");
+  });
+
+  it("les boutons SSO utilisent la forme pilule du design system", () => {
+    render(<SsoButtonsView googleEnabled demoMode />);
+
+    expect(screen.getByRole("button", { name: "Continuer avec Google" }).className).toContain("rounded-full");
+    expect(screen.getByRole("button", { name: "Continuer avec Microsoft" }).className).toContain("rounded-full");
   });
 
   it("hors mode démo : pas de bouton démo", () => {

@@ -1,10 +1,13 @@
+import Link from "next/link";
+
 import { Bado } from "@/components/bado/bado";
+import { BrandLogo } from "@/components/shell/BrandLogo";
 import { cn } from "@/lib/utils";
 
 const EXAMPLES = [
   { title: "Configurer ton poste", meta: "Mission personnelle", tone: "done", offset: "" },
-  { title: "Rencontrer ton équipe", meta: "Point d'équipe · lundi 09:30", tone: "current", offset: "ml-8" },
-  { title: "Première contribution", meta: "Mission d'équipe", tone: "upcoming", offset: "ml-16" },
+  { title: "Rencontrer ton équipe", meta: "Point d'équipe · lundi 09:30", tone: "current", offset: "sm:ml-8" },
+  { title: "Première contribution", meta: "Mission d'équipe", tone: "upcoming", offset: "sm:ml-16" },
 ] as const;
 
 type Tone = (typeof EXAMPLES)[number]["tone"];
@@ -16,15 +19,15 @@ export function IntroPanel() {
       aria-label="Présentation"
       className="flex flex-[1_1_480px] flex-col gap-10 overflow-hidden bg-tint px-8 py-12 text-tint-foreground sm:px-14"
     >
-      <div className="flex items-center gap-2.5">
-        <span className="grid size-[34px] place-items-center rounded-[10px] bg-primary">
-          <span className="size-3.5 rounded-full bg-primary-foreground" />
-        </span>
-        <span className="font-heading text-[19px] font-bold tracking-[-0.01em]">viboarding</span>
-      </div>
+      <Link
+        href="/"
+        className="w-fit rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+      >
+        <BrandLogo size="lg" className="px-0" />
+      </Link>
       <div className="flex max-w-[520px] flex-col gap-[18px]">
-        <p className="font-heading text-4xl leading-[1.1] font-bold tracking-[-0.03em] sm:text-[46px]">
-          Ton arrivée, <span className="text-tint-accent">sans te perdre.</span>
+        <p className="font-heading text-3xl leading-[1.12] font-bold tracking-[-0.03em] sm:text-[42px]">
+          Ton arrivée, <span className="text-tint-accent sm:whitespace-nowrap">sans te perdre.</span>
         </p>
         <p className="text-lg leading-normal text-tint-muted-foreground">
           Un parcours d&apos;intégration taillé pour toi : tes missions, les bonnes personnes et la bonne doc, au
@@ -37,7 +40,14 @@ export function IntroPanel() {
             <ExampleCard key={example.title} {...example} />
           ))}
         </ul>
-        <Bado state="accueil" animated size={140} loading="eager" alt="Bado, la mascotte, te souhaite la bienvenue" />
+        <Bado
+          state="accueil"
+          animated
+          size={140}
+          loading="eager"
+          alt="Bado, la mascotte, te souhaite la bienvenue"
+          className="hidden sm:block"
+        />
       </div>
     </section>
   );

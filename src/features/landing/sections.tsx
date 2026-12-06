@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Brain, Lightbulb, Sparkles } from "lucide-react";
-import { BadoLogoIcon, BadoMascot } from "./bado-icons";
+import { BrandLogo } from "@/components/shell/BrandLogo";
+import { BadoMascot } from "./bado-icons";
 
 const STATS = [
   { value: "12 %", label: "Jugent l'accueil réussi", source: "Gallup", positive: false },
@@ -46,12 +47,9 @@ export function LandingNavbar() {
       <div className="max-w-[1140px] mx-auto px-6 h-[72px] flex items-center justify-between gap-4">
         <a
           href="#"
-          className="inline-flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EC5638] rounded-[8px]"
+          className="inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EC5638] rounded-[8px]"
         >
-          <BadoLogoIcon className="w-7 h-7 shrink-0" />
-          <span className="text-[17px] leading-[24px] tracking-[-0.3px] font-semibold text-[#141414]">
-            Viboarding
-          </span>
+          <BrandLogo size="md" className="px-0 text-[#141414]" />
         </a>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -230,12 +228,9 @@ export function LandingFooter() {
       <div className="max-w-[1140px] mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <a
           href="#"
-          className="inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EC5638] rounded-[6px]"
+          className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EC5638] rounded-[6px]"
         >
-          <BadoLogoIcon className="w-5 h-5 shrink-0" />
-          <span className="text-[14px] leading-[20px] font-semibold text-[#141414]">
-            Viboarding
-          </span>
+          <BrandLogo size="sm" className="text-[#141414]" />
         </a>
 
         <div className="flex flex-wrap items-center gap-6">
