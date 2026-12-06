@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 
 import { requireRole } from "@/lib/auth/session";
 
+import { checkCvUpload } from "./cv-upload";
 import { EMPTY_PROFILE, LEARNING_PREFERENCES, nextOrigins, type ProfileValues } from "./fields";
 import {
   createEmptyProfile,
@@ -14,8 +15,6 @@ import {
   validateProfile,
   type ProfilePageData,
 } from "./store";
-
-const MAX_CV_BYTES = 5 * 1024 * 1024;
 
 export type ProfileActionState = { error: string | null; savedAt: string | null };
 
@@ -82,14 +81,15 @@ export async function uploadCv(_state: ProfileActionState, formData: FormData): 
   const journey = await editableJourney();
   if (!journey) redirect("/en-attente");
   const file = formData.get("cv");
-  if (!(file instanceof File) || file.size === 0) return { error: "Choisis un fichier PDF.", savedAt: null };
-  if (file.type && file.type !== "application/pdf") return { error: "Le CV doit être un PDF.", savedAt: null };
-  if (file.size > MAX_CV_BYTES) return { error: "Le CV ne doit pas dépasser 5 Mo.", savedAt: null };
+  if (!(file instanceof File)) return { error: "Choisis un fichier PDF.", savedAt: null };
+  const data = Buffer.from(await file.arrayBuffer());
+  const error = checkCvUpload({ size: file.size, type: file.type, data });
+  if (error) return { error, savedAt: null };
 
   await replaceCv(journey.data.onboardingId, {
     fileName: file.name,
     mimeType: "application/pdf",
-    data: Buffer.from(await file.arrayBuffer()),
+    data,
     uploadedByUserId: journey.userId,
   });
   refresh();
