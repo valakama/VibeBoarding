@@ -40,10 +40,18 @@ function firstNameOf(name: string): string {
   return name.trim().split(/\s+/)[0] ?? name;
 }
 
+type UserMenuVariant = "sidebar" | "compact";
+
+// Barre latérale : menu au-dessus de la carte. En-tête : menu sous le déclencheur, aligné à droite.
+const MENU_PLACEMENT = {
+  sidebar: { side: "top", align: "start" },
+  compact: { side: "bottom", align: "end" },
+} as const satisfies Record<UserMenuVariant, { side: "top" | "bottom"; align: "start" | "end" }>;
+
 type UserMenuProps = {
   user: CurrentUser;
   /** « sidebar » (défaut) : carte pleine largeur, menu vers le haut. « compact » : avatar et prénom, menu vers le bas. */
-  variant?: "sidebar" | "compact";
+  variant?: UserMenuVariant;
 };
 
 export function UserMenu({ user, variant = "sidebar" }: UserMenuProps) {
@@ -78,11 +86,7 @@ export function UserMenu({ user, variant = "sidebar" }: UserMenuProps) {
             <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           </DropdownMenuTrigger>
         )}
-        <DropdownMenuContent
-          side={variant === "compact" ? "bottom" : "top"}
-          align={variant === "compact" ? "end" : "start"}
-          className="w-60"
-        >
+        <DropdownMenuContent {...MENU_PLACEMENT[variant]} className="w-60">
           <DropdownMenuGroup>
             <DropdownMenuLabel className="flex items-center gap-2">
               <PaletteIcon className="size-3.5" aria-hidden="true" />
