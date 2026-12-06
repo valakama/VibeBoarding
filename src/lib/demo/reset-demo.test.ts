@@ -1,6 +1,7 @@
 // @vitest-environment node
 // (en jsdom, postgres ne reconnaît pas le Buffer du CV et l'envoie comme texte)
-// Teste la remise à zéro de la démo sur une base dédiée (`vibeboarding_test` par défaut).
+// Teste la remise à zéro de la démo sur sa propre base (`vibeboarding_test_reset`) :
+// `seed.test.ts` vide `vibeboarding_test` en parallèle, une base partagée ferait échouer l'un ou l'autre.
 // Ignoré si Postgres n'est pas joignable (`pnpm db:up` pour le lancer).
 import { execSync } from "node:child_process";
 
@@ -17,8 +18,7 @@ import { resetDemo, type ResettableDb } from "./reset-demo";
 const BASE_URL =
   process.env.DATABASE_URL ??
   "postgres://vibeboarding:vibeboarding@localhost:5432/vibeboarding";
-const TEST_URL =
-  process.env.TEST_DATABASE_URL ?? BASE_URL.replace(/\/[^/]+$/, "/vibeboarding_test");
+const TEST_URL = BASE_URL.replace(/\/[^/]+$/, "/vibeboarding_test_reset");
 const TEST_DB_NAME = new URL(TEST_URL).pathname.slice(1);
 
 /** Crée la base de test si besoin ; `false` si Postgres est injoignable. */
