@@ -27,8 +27,10 @@ function PageList({ pages, withVideo, selectedId, onSelect }: PageListProps) {
             aria-pressed={page.id === selectedId}
             onClick={() => onSelect(page.id)}
             className={cn(
-              "flex w-full items-start gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring",
-              page.id === selectedId && "bg-secondary font-semibold",
+              "flex w-full items-start gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-ring",
+              page.id === selectedId
+                ? "bg-secondary font-semibold hover:bg-secondary"
+                : "hover:bg-muted",
             )}
           >
             <FileText className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />

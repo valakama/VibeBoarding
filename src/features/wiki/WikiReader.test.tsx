@@ -100,4 +100,14 @@ describe("WikiReader", () => {
     expect(frame).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ");
     expect(frame.getAttribute("allow")).not.toMatch(/autoplay/);
   });
+
+  it("conserve le fond de la page sélectionnée au survol sans hover:bg-muted", () => {
+    render(<WikiReader pages={PAGES} initialPageId="p1" />);
+    const active = screen.getByRole("button", { name: /Charte front/ });
+    const inactive = screen.getByRole("button", { name: /Absences et congés/ });
+
+    expect(active.className).toContain("bg-secondary");
+    expect(active.className).not.toContain("hover:bg-muted");
+    expect(inactive.className).toContain("hover:bg-muted");
+  });
 });
