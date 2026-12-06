@@ -16,7 +16,7 @@ test.describe("Organigramme : page complète, import CSV et édition (#27)", () 
   }) => {
     await loginAs(page, PERSONAS.admin);
     await page.goto("/admin/organigramme");
-    await expect(page.getByRole("heading", { name: "Organigramme" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Organigramme", exact: true })).toBeVisible();
 
     // 1. Import CSV avec erreur « Manager introuvable » avant import
     await page.locator("#org-csv-input").setInputFiles(ERROR_CSV);
@@ -36,5 +36,15 @@ test.describe("Organigramme : page complète, import CSV et édition (#27)", () 
     await page.getByLabel("Rechercher dans l'organigramme").fill("accès");
     await expect(page.getByText("Karim Haddad")).toBeVisible();
     await expect(page.getByText("Directeur IT & Ops")).toBeVisible();
+  });
+
+  test("Michel ouvre la fiche de Claire Petit et lit sa bio (#121)", async ({ page }) => {
+    await loginAs(page, PERSONAS.michel);
+    await page.goto("/organigramme");
+    await page.getByRole("button", { name: /^Claire Petit/ }).click();
+
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByRole("heading", { name: "Claire Petit" })).toBeVisible();
+    await expect(dialog.getByText(/depuis la création de Nébula/)).toBeVisible();
   });
 });
