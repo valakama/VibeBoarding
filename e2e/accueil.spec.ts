@@ -50,12 +50,29 @@ test.describe("Accueil onboardé", () => {
     await expect(dialog.getByText("Visite guidée · 1/4")).toBeVisible();
 
     await dialog.getByRole("button", { name: "Suivant" }).click();
+
+    // Étape 2 : la carte Missions est à l'écran, entourée, et la bulle est collée à elle
+    await expect(dialog.getByText("Tes missions")).toBeVisible();
+    const missionsCard = page.locator('[data-tour="missions"]');
+    await expect(missionsCard).toHaveAttribute("data-tour-active", "true");
+    await expect(missionsCard).toBeInViewport();
+    await expect(dialog).toBeInViewport();
+    await expect
+      .poll(async () => {
+        const card = await missionsCard.boundingBox();
+        const bubble = await dialog.boundingBox();
+        if (!card || !bubble) return Number.POSITIVE_INFINITY;
+        return Math.abs(card.y - (bubble.y + bubble.height));
+      })
+      .toBeLessThan(40);
+
     await dialog.getByRole("button", { name: "Suivant" }).click();
     await dialog.getByRole("button", { name: "Suivant" }).click();
     await expect(dialog.getByText("Visite guidée · 4/4")).toBeVisible();
 
     await dialog.getByRole("button", { name: "C'est parti" }).click();
     await expect(dialog).toHaveCount(0);
+    await expect(page.locator("[data-tour-active]")).toHaveCount(0);
   });
 
   test("Sofia (brouillon) est redirigée vers /en-attente depuis /accueil", async ({ page }) => {

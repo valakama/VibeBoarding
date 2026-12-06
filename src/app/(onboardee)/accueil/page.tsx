@@ -4,7 +4,7 @@ import { AccueilHeader } from "@/features/accueil/AccueilHeader";
 import { MissionsCard } from "@/features/accueil/MissionsCard";
 import { ParcoursCard } from "@/features/accueil/ParcoursCard";
 import { TourProvider } from "@/features/accueil/TourContext";
-import { VisiteGuidee } from "@/features/accueil/VisiteGuidee";
+import { TourTarget } from "@/features/accueil/VisiteGuidee";
 import { getAccueilData } from "@/features/accueil/queries";
 import { AgendaCard } from "@/features/agenda/AgendaCard";
 import { CompletionGate } from "@/features/fin-de-parcours/CompletionGate";
@@ -25,17 +25,20 @@ export default async function AccueilPage() {
   return (
     <TourProvider initialTourCompletedAt={data.tourCompletedAt}>
       <AccueilHeader header={data.header} />
-      <div className="relative">
+      <TourTarget id="parcours">
         <ParcoursCard parcours={data.parcours} />
-        <VisiteGuidee />
-      </div>
+      </TourTarget>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+        <TourTarget id="missions" className="lg:col-span-2">
           <MissionsCard initialMissions={data.missions} />
-        </div>
+        </TourTarget>
         <div className="flex flex-col gap-6">
-          <AgendaCard />
-          <QuiFaitQuoiCard />
+          <TourTarget id="agenda">
+            <AgendaCard />
+          </TourTarget>
+          <TourTarget id="qui-fait-quoi">
+            <QuiFaitQuoiCard />
+          </TourTarget>
           <BuddyCard />
           <WikiTutorielCard />
         </div>
