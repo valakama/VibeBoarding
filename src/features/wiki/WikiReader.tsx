@@ -1,12 +1,14 @@
 "use client";
 
-import { FileText, Search } from "lucide-react";
+import { FileText, PlayCircle, Search } from "lucide-react";
 import { useState } from "react";
 
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
+import { hasVideo } from "./markdown";
 import { filterWikiPages, type WikiPage } from "./search";
+import { WikiContent } from "./WikiContent";
 
 function PageList({ pages, selectedId, onSelect }: { pages: readonly WikiPage[]; selectedId: string | null; onSelect: (id: string) => void }) {
   return (
@@ -23,10 +25,16 @@ function PageList({ pages, selectedId, onSelect }: { pages: readonly WikiPage[];
             )}
           >
             <FileText className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <span className="flex flex-col">
+            <span className="flex flex-1 flex-col">
               {page.title}
               <span className="text-xs font-normal text-muted-foreground">{page.source} · Référence</span>
             </span>
+            {hasVideo(page.content) && (
+              <>
+                <PlayCircle className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                <span className="sr-only"> · vidéo</span>
+              </>
+            )}
           </button>
         </li>
       ))}
@@ -42,7 +50,7 @@ function PageReader({ page }: { page: WikiPage }) {
       <h2 id={headingId} className="font-heading text-2xl font-bold">
         {page.title}
       </h2>
-      <p className="text-[15px] leading-relaxed whitespace-pre-line">{page.content ?? "Cette page est vide pour l'instant."}</p>
+      <WikiContent content={page.content} />
     </article>
   );
 }

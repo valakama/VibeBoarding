@@ -10,6 +10,13 @@ afterEach(cleanup);
 const PAGES: WikiPage[] = [
   { id: "p1", title: "Charte front", content: "Composants React accessibles.\nTests Playwright pour chaque écran.", source: "Notion", url: null },
   { id: "p2", title: "Absences et congés", content: "Pose tes congés dans Lucca.", source: "Notion", url: null },
+  {
+    id: "p3",
+    title: "Bienvenue chez Nébula en 2 minutes",
+    content: "## Le mot de Bado\n[Bienvenue chez Nébula](/wiki/bado-animations.mp4)\nAussi sur [YouTube](https://youtu.be/dQw4w9WgXcQ) <b>demain</b>.",
+    source: "Notion",
+    url: null,
+  },
 ];
 
 describe("WikiReader", () => {
@@ -39,5 +46,30 @@ describe("WikiReader", () => {
     await userEvent.clear(search);
     await userEvent.type(search, "kubernetes");
     expect(screen.getByText("Aucune page ne correspond à « kubernetes ».")).toBeInTheDocument();
+  });
+
+  it("lit la vidéo de la page de démo et la signale dans la liste", async () => {
+    render(<WikiReader pages={PAGES} />);
+    expect(screen.getByRole("button", { name: /Bienvenue chez Nébula en 2 minutes.*vidéo/i })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Charte front.*vidéo/i })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: /Bienvenue chez Nébula en 2 minutes/ }));
+    const reader = screen.getByRole("article");
+    const video = within(reader).getByLabelText("Bienvenue chez Nébula");
+    expect(video.tagName).toBe("VIDEO");
+    expect(video).toHaveAttribute("src", "/wiki/bado-animations.mp4");
+    expect(video).toHaveAttribute("controls");
+    expect(video).not.toHaveAttribute("autoplay");
+    expect(within(reader).getByRole("heading", { name: "Le mot de Bado" })).toBeInTheDocument();
+    expect(within(reader).getByRole("link", { name: "YouTube" })).toHaveAttribute("href", "https://youtu.be/dQw4w9WgXcQ");
+    expect(within(reader).getByText(/<b>demain<\/b>/)).toBeInTheDocument();
+  });
+
+  it("intègre une vidéo YouTube dans un lecteur titré, sans lecture automatique", () => {
+    const page = { id: "yt", title: "Mot du CEO", content: "[Mot du CEO](https://www.youtube.com/watch?v=dQw4w9WgXcQ)", source: "Notion", url: null };
+    render(<WikiReader pages={[page]} />);
+    const frame = screen.getByTitle("Mot du CEO");
+    expect(frame).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ");
+    expect(frame.getAttribute("allow")).not.toMatch(/autoplay/);
   });
 });
