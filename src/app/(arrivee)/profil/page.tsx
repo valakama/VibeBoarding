@@ -16,7 +16,7 @@ export default async function ProfilPage() {
 
   return (
     <>
-      <ArrivalHeader currentStep="profil" />
+      <ArrivalHeader currentStep="profil" user={user} />
       <main className="mx-auto max-w-[1180px] px-6 pt-10 pb-16 md:px-10">
         {data ? (
           <ProfileScreen data={data} email={user.email} />
