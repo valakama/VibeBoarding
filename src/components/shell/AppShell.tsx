@@ -21,9 +21,13 @@ export function AppShell({ user, notificationBell, children }: AppShellProps) {
 
   return (
     <div className="min-h-screen bg-background text-foreground md:flex">
-      <aside className="hidden md:flex md:w-[260px] md:shrink-0 md:flex-col md:justify-between md:gap-7 md:bg-sidebar md:text-sidebar-foreground md:px-4 md:py-6">
-        <SidebarNav role={user.role} />
-        <UserMenu user={user} />
+      <aside className="hidden md:sticky md:top-0 md:flex md:h-dvh md:w-[260px] md:shrink-0 md:flex-col md:justify-between md:gap-4 md:overflow-hidden md:bg-sidebar md:text-sidebar-foreground md:px-4 md:py-6">
+        <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+          <SidebarNav role={user.role} />
+        </div>
+        <div className="shrink-0">
+          <UserMenu user={user} />
+        </div>
       </aside>
 
       <header className="flex items-center justify-between border-b border-sidebar-border bg-sidebar text-sidebar-foreground px-4 py-3 md:hidden">

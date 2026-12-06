@@ -8,7 +8,7 @@ import type { CurrentUser, Role } from "@/lib/auth/session";
 
 import { ArrivalHeader, type ArrivalStep } from "./ArrivalHeader";
 import { ComingSoon } from "./ComingSoon";
-import { NAV_BY_ROLE } from "./nav-config";
+import { isItemActive, NAV_BY_ROLE } from "./nav-config";
 import { SidebarNav } from "./SidebarNav";
 import { UserMenu } from "./UserMenu";
 
@@ -49,7 +49,54 @@ describe("SidebarNav", () => {
       label: link.textContent,
       href: link.getAttribute("href"),
     }));
-    expect(rendered).toEqual(NAV_BY_ROLE[role].map(({ label, href }) => ({ label, href })));
+    const expected = NAV_BY_ROLE[role].flatMap((item) => [
+      { label: item.label, href: item.href },
+      ...(item.children ?? []).map((child) => ({ label: child.label, href: child.href })),
+    ]);
+    expect(rendered).toEqual(expected);
+  });
+
+  it("rattache chaque entrée ancre à sa page parente dans NAV_BY_ROLE", () => {
+    const parcours = NAV_BY_ROLE.onboardee.find((i) => i.href === "/parcours");
+    expect(parcours?.children?.map((c) => [c.label, c.href])).toEqual([
+      ["Missions", "/parcours#missions"],
+    ]);
+
+    const managerDashboard = NAV_BY_ROLE.manager.find((i) => i.href === "/manager");
+    expect(managerDashboard?.children?.map((c) => [c.label, c.href])).toEqual([
+      ["Mes onboardés", "/manager#onboardes"],
+      ["Missions en retard", "/manager#retards"],
+    ]);
+
+    const adminConfig = NAV_BY_ROLE.admin.find((i) => i.href === "/admin/configuration");
+    expect(adminConfig?.children?.map((c) => [c.label, c.href])).toEqual([
+      ["Sources connectées", "/admin/configuration#sources"],
+    ]);
+  });
+
+  it("isItemActive retourne toujours false pour une sous-entrée ancre", () => {
+    expect(isItemActive("/parcours", { href: "/parcours#missions" })).toBe(false);
+    expect(isItemActive("/manager", { href: "/manager#onboardes" })).toBe(false);
+    expect(isItemActive("/manager", { href: "/manager#retards" })).toBe(false);
+    expect(isItemActive("/admin/configuration", { href: "/admin/configuration#sources" })).toBe(false);
+    expect(isItemActive("/parcours", { href: "/parcours" })).toBe(true);
+  });
+
+  it.each<[Role, string, string[]]>([
+    ["onboardee", "Mon parcours", ["Missions"]],
+    ["manager", "Tableau de bord", ["Mes onboardés", "Missions en retard"]],
+    ["admin", "Configuration", ["Sources connectées"]],
+  ])("rôle %s : rend les sous-entrées dans une sous-liste de « %s »", (role, parentLabel, childLabels) => {
+    render(<SidebarNav role={role} />);
+
+    const nav = screen.getByRole("navigation", { name: "Navigation principale" });
+    const parentLink = within(nav).getByRole("link", { name: parentLabel });
+    const parentLi = parentLink.closest("li");
+    expect(parentLi).not.toBeNull();
+
+    const subList = within(parentLi as HTMLElement).getByRole("list");
+    const subLinks = within(subList).getAllByRole("link");
+    expect(subLinks.map((l) => l.textContent)).toEqual(childLabels);
   });
 
   it.each([
