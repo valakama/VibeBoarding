@@ -50,8 +50,8 @@ describe("PersonCard", () => {
   });
 
   it("peut afficher l'avatar d'initiales", () => {
-    render(<PersonCard name="Karim Haddad" role="IT et Ops" avatar />);
-    expect(screen.getByRole("img", { name: "Karim Haddad" })).toHaveTextContent("KH");
+    render(<PersonCard name="Camille Laurent" role="IT et Ops" avatar />);
+    expect(screen.getByRole("img", { name: "Camille Laurent" })).toHaveTextContent("CL");
   });
 });
 
