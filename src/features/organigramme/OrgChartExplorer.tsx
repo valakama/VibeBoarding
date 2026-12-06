@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { InitialsAvatar } from "@/components/vb/initials-avatar";
 import { SectionCard } from "@/components/vb/section-card";
 
+import { bioOf } from "./bios";
 import { buildOrgHierarchy, filterOrgPeople, type OrgPerson } from "./model";
 
 function PersonTile({
@@ -63,6 +64,7 @@ function PersonDetailDialog({
   person: OrgPerson | null;
   onClose: () => void;
 }) {
+  const bio = person ? bioOf(person.fullName) : null;
   return (
     <Dialog open={person !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="rounded-3xl p-7 sm:max-w-[480px]">
@@ -82,6 +84,11 @@ function PersonDetailDialog({
               </div>
             </DialogHeader>
             <div className="flex flex-col gap-4 pt-2 text-sm">
+              {bio ? (
+                <p data-testid="person-bio" className="leading-relaxed text-foreground">
+                  {bio}
+                </p>
+              ) : null}
               {person.managerName ? (
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <Users className="size-4 shrink-0" aria-hidden="true" />
