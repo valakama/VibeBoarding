@@ -301,4 +301,11 @@
   h2 {
     @apply font-heading tracking-tight;
   }
+  button:not(:disabled):not([aria-disabled="true"]),
+  [role="button"]:not(:disabled):not([aria-disabled="true"]),
+  summary:not([aria-disabled="true"]),
+  label[for]:not([aria-disabled="true"]),
+  select:not(:disabled):not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
 }
