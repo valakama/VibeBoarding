@@ -112,10 +112,13 @@ describe("UserMenu", () => {
     fireEvent.click(screen.getByRole("button", { name: /Michel Durand/ }));
   }
 
-  it("montre les initiales, le nom et le rôle", () => {
+  it("montre l'avatar, le nom et le rôle", () => {
     render(<UserMenu user={MICHEL} />);
     const trigger = screen.getByRole("button", { name: /Michel Durand/ });
-    expect(within(trigger).getByText("MD")).toBeInTheDocument();
+    expect(within(trigger).getByRole("img", { name: "Michel Durand" })).toHaveAttribute(
+      "src",
+      "/avatars/michel-durand.jpg",
+    );
     expect(within(trigger).getByText("Onboardé · Nébula")).toBeInTheDocument();
   });
 

@@ -30,8 +30,17 @@ describe("avatarToneFor", () => {
 });
 
 describe("InitialsAvatar", () => {
-  it("affiche les initiales et donne le nom complet aux lecteurs d'écran", () => {
+  it("affiche la photo locale avec le bon alt pour une personne connue du seed", () => {
     render(<InitialsAvatar name="Claire Petit" />);
-    expect(screen.getByRole("img", { name: "Claire Petit" })).toHaveTextContent("CP");
+    const img = screen.getByRole("img", { name: "Claire Petit" });
+    expect(img.tagName).toBe("IMG");
+    expect(img).toHaveAttribute("src", "/avatars/claire-petit.jpg");
+  });
+
+  it("garde les initiales et donne le nom complet aux lecteurs d'écran pour un nom sans photo", () => {
+    render(<InitialsAvatar name="Camille Laurent" />);
+    const fallback = screen.getByRole("img", { name: "Camille Laurent" });
+    expect(fallback.tagName).toBe("SPAN");
+    expect(fallback).toHaveTextContent("CL");
   });
 });

@@ -1,4 +1,8 @@
+import Image from "next/image";
+
 import { cn } from "@/lib/utils";
+
+import { avatarPhotoFor } from "./avatar-photos";
 
 export type AvatarTone = "tint" | "accent" | "brand" | "neutral";
 
@@ -13,6 +17,12 @@ const SIZE_CLASSES = {
   sm: "size-7 text-[11px]",
   md: "size-[38px] text-[13px]",
   lg: "size-12 text-base",
+} as const;
+
+const SIZE_PX = {
+  sm: 28,
+  md: 38,
+  lg: 48,
 } as const;
 
 const AUTO_TONES: AvatarTone[] = ["tint", "accent", "brand"];
@@ -40,6 +50,21 @@ type InitialsAvatarProps = {
 };
 
 export function InitialsAvatar({ name, size = "md", tone = "auto", className }: InitialsAvatarProps) {
+  const photo = avatarPhotoFor(name);
+  if (photo) {
+    const px = SIZE_PX[size];
+    return (
+      <Image
+        src={photo}
+        alt={name}
+        width={px}
+        height={px}
+        unoptimized
+        className={cn("inline-block shrink-0 rounded-full object-cover", SIZE_CLASSES[size], className)}
+      />
+    );
+  }
+
   const resolvedTone = tone === "auto" ? avatarToneFor(name) : tone;
   return (
     <span
