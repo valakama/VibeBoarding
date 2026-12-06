@@ -14,7 +14,7 @@ const ONBOARDEE_NAV = [
 const MANAGER_NAV = [
   { label: "Tableau de bord", href: "/manager" },
   { label: "Mes onboardés", href: "/manager#onboardes" },
-  { label: "Missions", href: "/manager#retards" },
+  { label: "Missions en retard", href: "/manager#retards" },
   { label: "Mon équipe", href: "/manager/equipe" },
   { label: "Organigramme", href: "/organigramme" },
   { label: "Agenda", href: "/agenda" },
@@ -137,5 +137,32 @@ test.describe("Navigation par rôle", () => {
     const cookies = await context.cookies();
     const paletteCookie = cookies.find((c) => c.name === "vb-palette");
     expect(paletteCookie?.value).toBe("lilas");
+  });
+
+  test("Menu fixe (1280×800) et sous-entrée Missions vers /parcours#missions", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await loginAs(page, PERSONAS.onboardee);
+    await page.goto("/accueil");
+
+    const profileButton = page.getByRole("button", { name: /Michel Durand/i });
+    await expect(profileButton).toBeInViewport();
+
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(profileButton).toBeInViewport();
+
+    const nav = page.getByRole("navigation", { name: "Navigation principale" });
+    await nav.getByRole("link", { name: "Missions" }).click();
+
+    await expect(page).toHaveURL(/\/parcours#missions/);
+    await expect(nav.getByRole("link", { name: "Mon parcours" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expect(nav.getByRole("link", { name: "Missions" })).not.toHaveAttribute(
+      "aria-current",
+      "page",
+    );
   });
 });
